@@ -1,0 +1,21 @@
+{
+  "title": "Dulse & Whey",
+  "blurb": "Fourteen seats open for ninety minutes on each fortnightly spring low tide, and locked until the next moon.",
+  "hero": "assets/dulse-and-whey-birch-counter.webp",
+  "layoutFamily": "editorial magazine",
+  "styleFamily": "nordic daylight",
+  "tone": "dry expert",
+  "sector": "food / hospitality",
+  "tags": [
+    "provenance",
+    "tasting",
+    "fermentation"
+  ],
+  "created": "2026-11-29",
+  "wordFloor": 1900,
+  "video": "assets/dulse-and-whey-hero-inset-frame.webm",
+  "videoPlacement": "hero inset frame",
+  "signatureEffect": "CSS 3D card tilt",
+  "standard": "v2",
+  "qa": "v2-pass"
+}

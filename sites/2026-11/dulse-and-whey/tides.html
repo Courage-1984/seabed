@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tide Ledger &amp; Sitting Reservations | Dulse &amp; Whey</title>
+  <meta name="description" content="Official spring-tide sitting schedule, Milsey Bay harvest ledger, and seat reservation registry for Dulse &amp; Whey, North Berwick.">
+  <meta property="og:title" content="Tide Ledger &amp; Sitting Reservations | Dulse &amp; Whey">
+  <meta property="og:description" content="View the fortnightly spring low-water sitting calendar and reserve your seat at the fourteen-stool birch counter.">
+  <meta property="og:image" content="./assets/dulse-and-whey-birch-counter.webp">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,600..700;1,6..12,600..700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js" defer></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="./index.html" class="brand-link" aria-label="Dulse &amp; Whey Home">
+        <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M14 54 C24 59, 40 59, 50 54 C38 56, 26 55, 14 54 Z" fill="currentColor" opacity="0.85"/>
+          <path d="M18 48 C25 50.5, 39 50.5, 46 48" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+          <path d="M12 30 C13 44, 21 47, 32 47 C43 47, 51 44, 52 30 Z" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="2.5"/>
+          <path d="M10 29.5 C10 28, 54 28, 54 29.5 C54 31, 10 31, 10 29.5 Z" fill="currentColor"/>
+          <path d="M32 28 C31 22, 29 17, 32 10 C34 16, 36 21, 32 28 Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M30 23 C25 19, 21 17, 20 12 C24 13, 28 17, 30 21" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M34 23 C39 19, 43 17, 44 12 C40 13, 36 17, 34 21" stroke="currentColor" stroke-width="1.8"/>
+        </svg>
+        <div>
+          <span>Dulse &amp; Whey</span>
+          <span class="brand-subtext">North Berwick · 0.4m Chart Datum</span>
+        </div>
+      </a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="./index.html" class="nav-link">Counter</a></li>
+          <li><a href="./tides.html" class="nav-link active" aria-current="page">Tide Ledger</a></li>
+          <li><a href="./larder.html" class="nav-link">Larder</a></li>
+        </ul>
+        <a href="#reservation-section" class="btn btn-primary">Book a Sitting</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1: Page Opener -->
+    <section class="section-spacing" aria-labelledby="tides-opener-heading" style="border-bottom: 1px solid var(--color-divider);">
+      <div class="content-container">
+        <div class="section-header reveal-init">
+          <span class="eyebrow">Lunar Calendar &amp; Service Hours</span>
+          <h1 id="tides-opener-heading">The Fortnightly Spring Tide Ledger.</h1>
+          <p class="subhead">Our stove does not recognize standard dining shifts. We gather and cook only when the lunar syzygy empties Milsey Bay.</p>
+          <p>Twice each month, when the sun, earth, and moon align at either the new or full moon, gravitational pull creates extreme spring tides along the Firth of Forth. The water recedes below 0.4 metres chart datum, exposing the dark volcanic dolerite ledges where wild pepper dulse and kelp holdfasts thrive.</p>
+          <p>Service begins forty-five minutes before lowest astronomical water and concludes forty-five minutes after. Once the tide begins its inward rush past the Bass Rock, our doors are locked and the copper vat is scrubbed with cold salt brine.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Seasonal Tide Table -->
+    <section class="section-spacing" aria-labelledby="tide-table-heading" style="background-color: var(--color-bg); border-bottom: 1px solid var(--color-divider);">
+      <div class="content-container">
+        <div class="section-header reveal-init">
+          <span class="eyebrow">Upcoming Service Windows</span>
+          <h2 id="tide-table-heading">Next six North Berwick spring sittings.</h2>
+          <p class="subhead">Tide calculations derived from UK Hydrographic Office chart datum for North Berwick Harbour (56°03'32" N, 02°43'05" W).</p>
+        </div>
+
+        <div class="table-wrapper reveal-init">
+          <table class="tide-table">
+            <caption style="text-align: left; padding: 1rem 1.25rem; font-family: var(--font-sans); font-size: 0.8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-primary);">Confirmed Spring Low-Water Sittings (14 Seats Maximum Per Tide)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Date (UTC)</th>
+                <th scope="col">Lunar Phase</th>
+                <th scope="col">Low Water (UTC)</th>
+                <th scope="col">Chart Height</th>
+                <th scope="col">90-Minute Sitting Window</th>
+                <th scope="col">Sitting Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>14 December 2026</strong></td>
+                <td>New Moon (Cold Syzygy)</td>
+                <td>08:14 UTC</td>
+                <td>0.38 m</td>
+                <td>07:30 – 09:00 UTC</td>
+                <td><span class="status-badge open">4 Seats Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>29 December 2026</strong></td>
+                <td>Full Wolf Moon</td>
+                <td>19:42 UTC</td>
+                <td>0.34 m</td>
+                <td>19:00 – 20:30 UTC</td>
+                <td><span class="status-badge limited">2 Seats Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>13 January 2027</strong></td>
+                <td>New Moon</td>
+                <td>08:52 UTC</td>
+                <td>0.40 m</td>
+                <td>08:05 – 09:35 UTC</td>
+                <td><span class="status-badge open">7 Seats Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>28 January 2027</strong></td>
+                <td>Full Snow Moon</td>
+                <td>20:18 UTC</td>
+                <td>0.31 m</td>
+                <td>19:35 – 21:05 UTC</td>
+                <td><span class="status-badge full">Full (Waitlist)</span></td>
+              </tr>
+              <tr>
+                <td><strong>11 February 2027</strong></td>
+                <td>New Moon</td>
+                <td>08:06 UTC</td>
+                <td>0.36 m</td>
+                <td>07:20 – 08:50 UTC</td>
+                <td><span class="status-badge open">6 Seats Open</span></td>
+              </tr>
+              <tr>
+                <td><strong>26 February 2027</strong></td>
+                <td>Full Worm Moon</td>
+                <td>19:30 UTC</td>
+                <td>0.29 m</td>
+                <td>18:45 – 20:15 UTC</td>
+                <td><span class="status-badge open">8 Seats Open</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--color-text-muted); font-family: var(--font-sans);">Note on arrival: Doors unlock promptly at the start of the ninety-minute sitting window. Due to the strict cooking schedule, late admissions cannot be accommodated once the dulse is dropped into the broth vat.</p>
+      </div>
+    </section>
+
+    <!-- Section 3: Multi-Column Foraging Essay -->
+    <section class="section-spacing" aria-labelledby="foraging-essay-heading" style="border-bottom: 1px solid var(--color-divider);">
+      <div class="content-container">
+        <div class="editorial-spread reveal-init">
+          <div class="editorial-spread-header">
+            <span class="eyebrow">Botanical Stewardship</span>
+            <h2 id="foraging-essay-heading">Reef-cutting rotation and holdfast conservation.</h2>
+          </div>
+          <div class="editorial-columns-2">
+            <div>
+              <p class="drop-cap">The intertidal reef extending eastward from Milsey Bay toward Canty Bay is an ancient volcanic outcrop composed of quartz-dolerite sills. Within the deep rock gullies and surge channels, <em>Palmaria palmata</em> (red dulse) and <em>Osmundea pinnatifida</em> (pepper dulse) form dense, miniature forests beneath the tide line.</p>
+              <p>Commercial harvesting operations frequently strip entire beds with rakes or scrapers, tearing the disc-shaped holdfasts from the basalt bedrock. Once a holdfast is destroyed, that stone surface requires three to five years to be recolonized by juvenile sporelings. In winter, when violent North Sea storms scour the exposed shelf, stripped rocks are often choked by opportunistic green algae (<em>Ulva lactuca</em>) before dulse spores can settle.</p>
+            </div>
+            <div>
+              <p>Our kitchen practices a strict shear-cut method established in cooperation with local marine ecologists. Gatherers work on hands and knees armed with curved surgical shears, cutting exclusively the distal two-thirds of each frond. The basal stalk and attachment disk are left untouched on the rock, bathed in cool tidal spray.</p>
+              <p>Furthermore, our harvest rotates across five designated reef zones (Zones Alpha through Epsilon). A single reef sector is visited only once every seventy-five days, ensuring that fronds complete a full vegetative regrowth cycle and release their winter tetraspores before our willow baskets return. This protocol ensures that our kitchen consumes less than four percent of the annual standing biomass of Milsey Bay.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Seat Reservation Form -->
+    <section id="reservation-section" class="section-spacing" aria-labelledby="booking-heading" style="background-color: var(--color-surface); border-bottom: 1px solid var(--color-divider);">
+      <div class="content-container">
+        <div class="section-header text-center reveal-init">
+          <span class="eyebrow">Registry of Sittings</span>
+          <h2 id="booking-heading">Reserve a counter place for the next tide.</h2>
+          <p class="subhead">Because we seat only fourteen diners per tidal window, sittings are confirmed in the order requests are received.</p>
+        </div>
+
+        <div class="reservation-card reveal-init">
+          <form id="seat-reservation-form" novalidate>
+            <div class="form-grid two-col">
+              <div class="form-group">
+                <label for="guest-name" class="form-label">Full Name</label>
+                <input type="text" id="guest-name" name="guest-name" class="form-input" placeholder="e.g. Fiona Sutherland" required autocomplete="name">
+                <span class="form-hint">Lead guest name for boathouse entry.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="guest-email" class="form-label">Email Address</label>
+                <input type="email" id="guest-email" name="guest-email" class="form-input" placeholder="e.g. fiona@coastal-edinburgh.scot" required autocomplete="email">
+                <span class="form-hint">Tide arrival dispatch and confirmation sent here.</span>
+              </div>
+            </div>
+
+            <div class="form-grid two-col" style="margin-top: 1.5rem;">
+              <div class="form-group">
+                <label for="sitting-date" class="form-label">Select Spring Tide Sitting</label>
+                <select id="sitting-date" name="sitting-date" class="form-select" required>
+                  <option value="" disabled selected>Choose an upcoming date...</option>
+                  <option value="14 December 2026 (07:30 UTC)">14 December 2026 — 07:30 UTC (New Moon)</option>
+                  <option value="29 December 2026 (19:00 UTC)">29 December 2026 — 19:00 UTC (Full Moon)</option>
+                  <option value="13 January 2027 (08:05 UTC)">13 January 2027 — 08:05 UTC (New Moon)</option>
+                  <option value="11 February 2027 (07:20 UTC)">11 February 2027 — 07:20 UTC (New Moon)</option>
+                  <option value="26 February 2027 (18:45 UTC)">26 February 2027 — 18:45 UTC (Full Moon)</option>
+                </select>
+                <span class="form-hint">All windows run for precisely ninety minutes.</span>
+              </div>
+
+              <div class="form-group">
+                <label for="party-size" class="form-label">Party Size (Maximum 4)</label>
+                <select id="party-size" name="party-size" class="form-select" required>
+                  <option value="1">1 Counter Seat (£41 per person)</option>
+                  <option value="2" selected>2 Counter Seats (£41 per person)</option>
+                  <option value="3">3 Counter Seats (£41 per person)</option>
+                  <option value="4">4 Counter Seats (£41 per person)</option>
+                </select>
+                <span class="form-hint">Includes three courses, broth pour, and warm bere bannock.</span>
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 1.5rem;">
+              <label for="dietary-notes" class="form-label">Dietary Considerations &amp; Shellfish Notes</label>
+              <textarea id="dietary-notes" name="dietary-notes" class="form-textarea" rows="3" placeholder="Please specify if any guest avoids dairy whey or bivalves. (See FAQ for substitutions)."></textarea>
+              <span class="form-hint">Vegetarian broth variations must be requested during booking.</span>
+            </div>
+
+            <div style="margin-top: 2rem;">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">Confirm Sitting Registration</button>
+            </div>
+          </form>
+
+          <div id="reservation-receipt" class="form-receipt" role="status" aria-live="polite">
+            <h3 class="receipt-title">Sitting Place Registered</h3>
+            <div class="receipt-body"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Boathouse Arrival & Footpath Notes -->
+    <section class="section-spacing" aria-labelledby="arrival-heading">
+      <div class="content-container">
+        <div class="section-header reveal-init">
+          <span class="eyebrow">Visitor Logistics</span>
+          <h2 id="arrival-heading">Arrival by rail, road, and coastal footpath.</h2>
+          <p class="subhead">How to reach the Victoria Road boathouse in time for the low-water window.</p>
+        </div>
+
+        <div class="editorial-spread reveal-init">
+          <div class="editorial-columns-2">
+            <div>
+              <h3 class="font-heading">Walking from North Berwick Railway Station</h3>
+              <p>ScotRail runs regular thirty-three minute services from Edinburgh Waverley to North Berwick. From the station platform, walk north along Station Road to Quality Street, turning right past the old harbour master’s office onto Victoria Road. The walk requires approximately twelve minutes at a gentle pace.</p>
+              <p>Look for Boathouse 2: a whitewashed stone building with weathered larch doors and a small iron bell beside the lintel. If the tide has not yet reached chart datum low water, please wait on the harbour slipway bench; our team is down on the reef cutting fronds until forty-five minutes before service.</p>
+            </div>
+            <div>
+              <h3 class="font-heading">Coastal Footwear &amp; Weather Discipline</h3>
+              <p>East Lothian weather in winter is governed by brisk northeasterly breezes off the North Sea. We strongly advise sturdy, slip-resistant waterproof footwear, particularly if you intend to walk along Milsey Bay beach prior to taking your seat.</p>
+              <p>Upon entering the boathouse, guests hang heavy coats and wet walking boots on the heated limewashed peg rail beside the hearth. Hand-knitted felt slippers made from Scottish wool are provided for the duration of the ninety-minute meal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="./index.html" class="footer-logo-row">
+          <svg class="brand-logo" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width: 24px; height: 24px;">
+            <path d="M12 30 C13 44, 21 47, 32 47 C43 47, 51 44, 52 30 Z" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2"/>
+            <path d="M32 28 C31 22, 29 17, 32 10 C34 16, 36 21, 32 28 Z" fill="currentColor"/>
+          </svg>
+          <span>Dulse &amp; Whey</span>
+        </a>
+        <p class="footer-desc">Fourteen-seat tidal broth counter &amp; coastal larder operating exclusively on fortnightly spring low tides in East Lothian.</p>
+        <address class="footer-address">
+          Boathouse 2, Victoria Road<br>
+          North Berwick, East Lothian EH39 4JL<br>
+          Firth of Forth, Scotland
+        </address>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Navigation</h3>
+        <ul class="footer-links">
+          <li><a href="./index.html" class="footer-link">Counter Service</a></li>
+          <li><a href="./tides.html" class="footer-link">Tide Ledger &amp; Sittings</a></li>
+          <li><a href="./larder.html" class="footer-link">Larder Methods &amp; FAQ</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h3 class="footer-heading">Tidal Governance</h3>
+        <p class="footer-desc" style="font-size: 0.875rem;">Doors unlock 45 minutes prior to chart datum low water and lock 45 minutes after. Service is governed strictly by the lunar tide tables of North Berwick harbour.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 Dulse &amp; Whey. All rights reserved. Built in British English (en-GB).</p>
+      <p>Milsey Bay Reef Harvest Protocol · Strictly Spring Low Water Windows</p>
+    </div>
+  </footer>
+</body>
+</html>
