@@ -1,0 +1,21 @@
+{
+  "title": "Peat & Pollen",
+  "blurb": "Wet-mounted Holocene pollen reference slides and anaerobic peat slices held at +2.0 °C for university teaching benches.",
+  "hero": "assets/peat-and-pollen-hero-slide.webp",
+  "layoutFamily": "ultra-minimal full-bleed",
+  "styleFamily": "cyanotype blueprint",
+  "tone": "calm clinical",
+  "sector": "education / research & archives",
+  "tags": [
+    "laboratory",
+    "curriculum",
+    "field-study"
+  ],
+  "created": "2026-12-05",
+  "wordFloor": 1100,
+  "video": "assets/peat-and-pollen-hero-background.webm",
+  "videoPlacement": "hero background",
+  "signatureEffect": "animated SVG line-draw",
+  "standard": "v2",
+  "qa": "v2-pass"
+}
