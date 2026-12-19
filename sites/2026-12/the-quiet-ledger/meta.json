@@ -1,0 +1,20 @@
+{
+  "title": "The Quiet Ledger",
+  "blurb": "Physical splice-tray inspections, BGP/RPKI route-hygiene audits, and plain-prose post-mortems priced inversely to unplanned downtime.",
+  "hero": "assets/the-quiet-ledger-splice-bench.webp",
+  "layoutFamily": "bento",
+  "styleFamily": "noir monochrome film",
+  "tone": "wry editorial",
+  "sector": "tech / digital services",
+  "tags": [
+    "networking",
+    "analytics",
+    "security"
+  ],
+  "created": "2026-12-15",
+  "wordFloor": 1900,
+  "video": "assets/the-quiet-ledger-grid-tile.webm",
+  "videoPlacement": "grid tile",
+  "signatureEffect": "scroll-driven clip-path wipe",
+  "standard": "v2"
+}

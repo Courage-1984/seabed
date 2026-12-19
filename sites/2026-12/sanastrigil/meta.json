@@ -1,0 +1,21 @@
+{
+  "title": "SanaStrigil",
+  "blurb": "Classical bathhouse skin-clearance and fascial-sweep geometry, milled in solid brass to repeatable clinical tolerances.",
+  "hero": "assets/sanastrigil-blade-inset-poster.webp",
+  "layoutFamily": "horizontal-scroll band",
+  "styleFamily": "folk pattern craft",
+  "tone": "stoic technical",
+  "sector": "health / wellness",
+  "tags": [
+    "recovery",
+    "clinical",
+    "therapy"
+  ],
+  "created": "2026-12-18",
+  "wordFloor": 650,
+  "video": "assets/sanastrigil-marquee-strip.webm",
+  "videoPlacement": "marquee strip",
+  "signatureEffect": "text scramble decode on reveal",
+  "standard": "v2",
+  "qa": "v2-pass"
+}

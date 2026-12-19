@@ -2254,6 +2254,49 @@
     "siteFolder": "./sites/2026-11/scionbind"
   },
   {
+    "title": "A3-OUT",
+    "blurb": "Huge waterproof trail blueprints mailed flat to your hall carpet, ready to outlive a horizontal squall.",
+    "hero": "assets/a3-out-sheet-hero.webp",
+    "layoutFamily": "modular grid-break collage",
+    "styleFamily": "botanical plate",
+    "tone": "playful provocateur",
+    "sector": "leisure / outdoors",
+    "tags": [
+      "expedition",
+      "gear",
+      "recreation"
+    ],
+    "created": "2026-12-19",
+    "wordFloor": 1900,
+    "video": "assets/a3-out-section-transition-band.webm",
+    "videoPlacement": "section transition band",
+    "signatureEffect": "progressive blur focus-pull",
+    "standard": "v2",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/a3-out"
+  },
+  {
+    "title": "M-900",
+    "blurb": "Nine hundred cubic metres of quiet plywood air, reserved for one ribcage at a time.",
+    "hero": "assets/m-900-bay-hero-chiaroscuro.webp",
+    "layoutFamily": "index / ledger",
+    "styleFamily": "oxblood & brass luxe",
+    "tone": "playful provocateur",
+    "sector": "health / wellness",
+    "tags": [
+      "recovery",
+      "therapy",
+      "fitness"
+    ],
+    "created": "2026-12-18",
+    "wordFloor": 1100,
+    "video": "assets/m-900-hover-reveal.webm",
+    "videoPlacement": "hover reveal",
+    "signatureEffect": "sticky section pinning with cross-fade",
+    "standard": "v2",
+    "siteFolder": "./sites/2026-12/m-900"
+  },
+  {
     "title": "Peat & Pollen",
     "blurb": "Wet-mounted Holocene pollen reference slides and anaerobic peat slices held at +2.0 °C for university teaching benches.",
     "hero": "assets/peat-and-pollen-hero-slide.webp",
@@ -2274,5 +2317,48 @@
     "standard": "v2",
     "qa": "v2-pass",
     "siteFolder": "./sites/2026-12/peat-and-pollen"
+  },
+  {
+    "title": "SanaStrigil",
+    "blurb": "Classical bathhouse skin-clearance and fascial-sweep geometry, milled in solid brass to repeatable clinical tolerances.",
+    "hero": "assets/sanastrigil-blade-inset-poster.webp",
+    "layoutFamily": "horizontal-scroll band",
+    "styleFamily": "folk pattern craft",
+    "tone": "stoic technical",
+    "sector": "health / wellness",
+    "tags": [
+      "recovery",
+      "clinical",
+      "therapy"
+    ],
+    "created": "2026-12-18",
+    "wordFloor": 650,
+    "video": "assets/sanastrigil-marquee-strip.webm",
+    "videoPlacement": "marquee strip",
+    "signatureEffect": "text scramble decode on reveal",
+    "standard": "v2",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/sanastrigil"
+  },
+  {
+    "title": "The Quiet Ledger",
+    "blurb": "Physical splice-tray inspections, BGP/RPKI route-hygiene audits, and plain-prose post-mortems priced inversely to unplanned downtime.",
+    "hero": "assets/the-quiet-ledger-splice-bench.webp",
+    "layoutFamily": "bento",
+    "styleFamily": "noir monochrome film",
+    "tone": "wry editorial",
+    "sector": "tech / digital services",
+    "tags": [
+      "networking",
+      "analytics",
+      "security"
+    ],
+    "created": "2026-12-15",
+    "wordFloor": 1900,
+    "video": "assets/the-quiet-ledger-grid-tile.webm",
+    "videoPlacement": "grid tile",
+    "signatureEffect": "scroll-driven clip-path wipe",
+    "standard": "v2",
+    "siteFolder": "./sites/2026-12/the-quiet-ledger"
   }
 ]

@@ -1,0 +1,354 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audit Method | The Quiet Ledger</title>
+  <meta name="description" content="Daylight street-cabinet inspections, dual-wavelength 1310/1550 nm OTDR bench diagnostics, BGP/RPKI hygiene, and blame-free post-mortems.">
+  <meta property="og:title" content="Audit Method — The Quiet Ledger">
+  <meta property="og:description" content="Physical splice-tray verification, OTDR reflection traces, and manual BGP routing diffs for Western Cape fibre rings.">
+  <meta property="og:image" content="./assets/the-quiet-ledger-daylight-cabinet.webp">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&amp;family=Six+Caps&amp;display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js" defer=""></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <a class="brand-link" href="./index.html">
+        <img class="brand-link__mark" src="./assets/favicon.svg" alt="" width="28" height="28" aria-hidden="true" loading="lazy">
+        <span class="brand-link__text">The Quiet Ledger</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <ul class="desktop-nav__list">
+          <li><a class="nav-link" href="./index.html">Ledger</a></li>
+          <li><a class="nav-link" href="./audit.html" aria-current="page">Audit Method</a></li>
+          <li><a class="nav-link" href="./retainer.html">Retainer Terms</a></li>
+        </ul>
+      </nav>
+
+      <button type="button" class="menu-toggle" data-menu-open="" aria-expanded="false" aria-controls="nav-drawer">
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <div id="nav-drawer" class="nav-drawer" role="dialog" aria-modal="true" aria-label="Site navigation" hidden="">
+    <div class="nav-drawer__top">
+      <span class="brand-link__text">The Quiet Ledger</span>
+      <button type="button" class="menu-toggle" data-menu-close="" aria-label="Close navigation menu">Close</button>
+    </div>
+    <nav aria-label="Mobile navigation">
+      <ul class="nav-drawer__list">
+        <li>
+          <a class="nav-drawer__link" href="./index.html">
+            <span>Ledger</span>
+            <span class="nav-drawer__meta">Reel 01</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer__link" href="./audit.html" aria-current="page">
+            <span>Audit Method</span>
+            <span class="nav-drawer__meta">Reel 02</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-drawer__link" href="./retainer.html">
+            <span>Retainer Terms</span>
+            <span class="nav-drawer__meta">Reel 03</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-drawer__foot">
+      14 Ryneveld Street, Stellenbosch, 7600 · Western Cape
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="audit-hero-heading">
+      <div class="shell">
+        <div class="hero__title-card">
+          <div class="hero__brand-line">
+            <span class="hero__brand-name">The Quiet Ledger</span>
+            <span class="reel-code reel-code--marked">Reel 02 · Physical Layer &amp; Routing Inspection</span>
+          </div>
+          <h1 id="audit-hero-heading" class="display-h1">Daylight Over Dark Rooms.</h1>
+          <p class="hero__subhead">Inspection beats speculation: every quarterly audit starts inside the roadside cabinet and finishes in the BGP routing table.</p>
+          <p class="hero__intro">Most outages blamed on mysterious software bugs begin as three millimetres of dust on an angled ferrule or a pigtail crushed beneath a tray lid. We carry calibrated bench instruments, polyester label stock, and plain notebooks—never black-box appliances that demand a licence renewal to tell you a jumper is loose.</p>
+          <div class="hero__actions">
+            <a class="btn" href="./retainer.html">
+              <span>See Pricing Rules</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="letterbox-plate">
+          <div class="letterbox-plate__viewport letterbox-plate__viewport--wide film-plate">
+            <img src="./assets/the-quiet-ledger-daylight-cabinet.webp" alt="Monochrome daylight inspection photograph of a pale municipal fibre street cabinet with neatly routed patch cords and open splice trays" width="1408" height="768" fetchpriority="high">
+          </div>
+          <figcaption class="letterbox-plate__caption">
+            <span>Plate 04 — Standardised cabinet dress during a quarterly Boland PoP walk</span>
+            <span class="reel-code">Zero Cloud Agents · On-Site Inspection</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Section 1: Inside the Street Cabinet (5-Tile Irregular Bento Grid) -->
+    <section class="band band--surface" aria-labelledby="cabinet-heading">
+      <div class="shell">
+        <div class="section-head" data-reveal="" style="--stagger: 0">
+          <span class="reel-code">Section 01 · Physical Layer Checklist</span>
+          <h2 id="cabinet-heading" class="display-h2">Inside the Street Cabinet</h2>
+          <p class="section-head__lead">Five physical checks executed on every roadside distribution cabinet and manhole joint before we touch a keyboard.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-tile bento-phys-a" data-reveal="" style="--stagger: 0">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">01</span>
+                <span class="reel-code">Bend-Radius Limits</span>
+              </div>
+              <h3 class="display-h3">G.652.D legacy vs. G.657.A1 jumpers</h3>
+              <p>Many municipal rings mix bend-insensitive G.657.A1 patch cords (safe down to a 10 mm radius) inside older street cabinets whose backhaul trays still carry standard G.652.D trunks that protest sharply below 30 mm. When a tight bend pinches an older pigtail, 1310 nm light often sneaks through while 1550 nm attenuation spikes quietly by several decibels—turning an ordinary hot afternoon into a flapping core trunk.</p>
+            </div>
+            <p class="reel-code">Pass threshold: delta &lt; 0.15 dB between 1310 nm and 1550 nm</p>
+          </article>
+
+          <article class="bento-tile bento-phys-b" data-reveal="" style="--stagger: 1">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">02</span>
+                <span class="reel-code">Splice-Tray Slack</span>
+              </div>
+              <h3 class="serif-h3">Coiled reserve &amp; heat-shrink seating</h3>
+              <p>Every fusion sleeve must sit flat inside its comb slot with at least 600 mm of uncrossed working slack per buffer tube. Crossed loops turn one future fault repair into three snapped neighbours.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-phys-c" data-reveal="" style="--stagger: 2">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">03</span>
+                <span class="reel-code">Moisture &amp; Salt Seals</span>
+              </div>
+              <h3 class="serif-h3">Gasket compression &amp; desiccant weight</h3>
+              <p>Coastal Overstrand cabinets ingest salt mist through flattened EPDM door seals. We replace hardened gaskets, clear weep holes, and log desiccant saturation weights at every quarterly visit.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-phys-d" data-reveal="" style="--stagger: 3">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">04</span>
+                <span class="reel-code">Port &amp; Duct Discipline</span>
+              </div>
+              <h3 class="serif-h3">Thermal polyester labels &amp; dust caps</h3>
+              <p>Unused bulkhead ports receive captive dust caps rather than sitting open to road grit. Every active pigtail carries matching near-end and far-end printed flags keyed directly to the laminated cabinet ledger inside the door.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-phys-e" data-reveal="" style="--stagger: 4">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">05</span>
+                <span class="reel-code">Microscopy</span>
+              </div>
+              <h3 class="serif-h3">IEC 61300-3-35 end-faces</h3>
+              <p>Every disconnected SC/APC or LC/UPC ferrule is inspected under a 400× probe and dry-cleaned before re-mating—never blown clean by mouth, never guessed by eye.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Bench & OTDR Walkthrough (5-Tile Diagnostic Bento with `grid tile` Video Slot) -->
+    <section class="band" aria-labelledby="bench-heading">
+      <div class="shell">
+        <div class="section-head" data-reveal="" style="--stagger: 0">
+          <span class="reel-code">Section 02 · Optical Diagnostics &amp; Grid Tile Reel</span>
+          <h2 id="bench-heading" class="display-h2">Bench &amp; OTDR Walkthrough</h2>
+          <p class="section-head__lead">Every audited ring gets dual-wavelength reflectometer baselines stored as raw Bellcore .sor traces in your own archive.</p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- Video Grid Tile Slot: identical border, spacing, and grid integration to siblings -->
+          <figure class="bento-tile bento-tile--video bento-otdr-video" data-video-slot="grid-tile" data-reveal="" style="--stagger: 0">
+            <div class="video-stage">
+              <video
+                class="site-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="./assets/the-quiet-ledger-grid-tile-poster.webp"
+                aria-label="Monochrome workshop footage of gloved hands wiping a bare single-mode optical fibre pigtail and placing it into a fusion splicer beside an OTDR reflectometer"
+              >
+                <source src="./assets/the-quiet-ledger-grid-tile.webm" type="video/webm">
+                <source src="./assets/the-quiet-ledger-grid-tile.mp4" type="video/mp4">
+              </video>
+            </div>
+            <figcaption class="video-tile-caption">
+              <span class="reel-code">Grid Tile Reel · Bench &amp; OTDR Trace Walkthrough</span>
+              <h3 class="serif-h3">Calibrated 1310 / 1550 nm splice bench verification</h3>
+              <p>A 500-metre launch lead isolates the first bulkhead connector from the dead zone, allowing clean measurement of connector reflectance (≤ −55 dB APC) and fusion loss (≤ 0.08 dB) before the cassette closes.</p>
+            </figcaption>
+          </figure>
+
+          <article class="bento-tile bento-otdr-b" data-reveal="" style="--stagger: 1">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">01</span>
+                <span class="reel-code">1310 nm Baseline</span>
+              </div>
+              <h3 class="serif-h3">Splice loss &amp; event map</h3>
+              <p>We record a clean 1310 nm Rayleigh backscatter trace across every inter-PoP span, tagging each manhole joint by exact optical metre so repair crews never dig thirty metres past the actual break.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-otdr-c" data-reveal="" style="--stagger: 2">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">02</span>
+                <span class="reel-code">1550 nm Bend Delta</span>
+              </div>
+              <h3 class="serif-h3">Spotting invisible mechanical pinch</h3>
+              <p>Overlaying the 1550 nm trace atop 1310 nm reveals macrobends immediately: a genuine fusion fault loses roughly equal power at both wavelengths, whereas a pinched fibre drops dramatically at 1550 nm alone.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-otdr-d" data-reveal="" style="--stagger: 3">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">03</span>
+                <span class="reel-code">Cleave &amp; Arc</span>
+              </div>
+              <h3 class="serif-h3">Sub-0.5° cleaves &amp; arc calibration</h3>
+              <p>Before re-splicing a degraded joint in Worcester or Paarl, we run a fresh atmospheric arc test at local elevation and reject any cleave exceeding half a degree—preventing brittle high-reflectance joins.</p>
+            </div>
+          </article>
+
+          <article class="bento-tile bento-otdr-e" data-reveal="" style="--stagger: 4">
+            <div class="bento-tile__body">
+              <div class="bento-tile__index">
+                <span class="bento-tile__num">04</span>
+                <span class="reel-code">Archival Ownership</span>
+              </div>
+              <h3 class="serif-h3">Raw .sor files belong to your trust</h3>
+              <p>Every quarterly trace is exported as an open Telcordia .sor file alongside a plain-text CSV event register committed directly to your own Git repository or municipal NAS. You never need a paid viewer subscription to compare last winter's attenuation against this summer's heatwave.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Routing Without Drama (BGP/RPKI Dossier + Scroll-Driven Clip-Path Wipe) -->
+    <section class="band band--surface" aria-labelledby="routing-heading">
+      <div class="shell">
+        <div class="section-head" data-reveal="" style="--stagger: 0">
+          <span class="reel-code">Section 03 · BGP &amp; RPKI Route Hygiene</span>
+          <h2 id="routing-heading" class="display-h2">Routing Without Drama</h2>
+          <p class="section-head__lead">Good glass is wasted if an unvalidated BGP announcement turns a regional ISP into a free transit bridge for half of Gauteng.</p>
+        </div>
+
+        <div class="dossier-prose" data-reveal="" style="--stagger: 1">
+          <p>Each quarter we export your border routers' full eBGP configuration and live routing information base, comparing every announced IPv4 and IPv6 prefix against AFRINIC's RPKI repository and your published IRR AS-SET objects. Using deterministic prefix-list generation via <code>bgpq4</code>, we verify that customer cones stay strictly bounded and that Route Origin Validation via Routinator or StayRTR drops RPKI-invalid announcements cleanly at NAPAfrica Cape Town and CINX peering edges.</p>
+          <p>Equally important is the boring plumbing nobody showcases at security conferences: dedicated out-of-band serial consoles over independent LTE sim paths, verified TACACS fallback accounts, and tested rollback timers so a mistyped route-map never requires a ninety-minute midnight drive down the N1 with a blue rollover cable.</p>
+        </div>
+
+        <aside class="bento-tile bento-tile--quote clip-wipe-stage" data-clip-wipe="" aria-label="Pull quote on route leaks">
+          <blockquote class="pull-quote">
+            “A route leak does not announce itself with dramatic sirens. It simply doubles your transit commit bill while your customers wonder why Stellenbosch packets are sightseeing through Frankfurt.”
+            <cite class="pull-quote__cite">Quarterly Routing Diff Note · AFRINIC RPKI &amp; IRR Audit</cite>
+          </blockquote>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 4: The One-Page Post-Mortem (Redacted Chronology Dossier) -->
+    <section class="band" aria-labelledby="postmortem-heading">
+      <div class="shell">
+        <div class="section-head" data-reveal="" style="--stagger: 0">
+          <span class="reel-code">Section 04 · Sample Incident Dossier (Redacted)</span>
+          <h2 id="postmortem-heading" class="display-h2">The One-Page Post-Mortem</h2>
+          <p class="section-head__lead">When something does fail, your board receives one plain-prose chronology within 48 hours—no finger-pointing, no acronym fog, and the rebate line printed at the bottom.</p>
+        </div>
+
+        <div class="dossier-prose" data-reveal="" style="--stagger: 1">
+          <p><strong>Dossier Ref:</strong> SW-2026-04 (Malmesbury Ring East — PoP 03 Cabinet B) · <strong>Verified Core Impact:</strong> 19 minutes · <strong>Invoice Rebate Applied:</strong> R 7 980 deducted from Q2 retainer.</p>
+        </div>
+
+        <div class="ledger-table" data-reveal="" style="--stagger: 2">
+          <div class="ledger-row">
+            <div class="ledger-row__time">14:12 SAST</div>
+            <div class="ledger-row__tag">Optical Decay</div>
+            <div>Secondary ring leg between PoP 02 and PoP 03 drops from −14.2 dBm to −26.8 dBm as cabinet interior temperature crosses 47 °C during a dry berg-wind afternoon.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-row__time">14:14 SAST</div>
+            <div class="ledger-row__tag">Failover Stall</div>
+            <div>Primary OSPF ring converges cleanly in 420 ms, but an undocumented static customer route on Core-02 lacks BFD tracking, black-holing three agricultural packhouses for 19 minutes.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-row__time">14:33 SAST</div>
+            <div class="ledger-row__tag">Restored</div>
+            <div>Stellenbosch bench engineer reaches Core-02 via out-of-band console, shifts traffic onto the healthy western ring leg, and verifies end-to-end ICMP reachability across all affected prefixes.</div>
+          </div>
+          <div class="ledger-row">
+            <div class="ledger-row__time">Next Morning</div>
+            <div class="ledger-row__tag">Physical Root</div>
+            <div>Daylight cabinet visit uncovers a third-party installer's zip-tie compressing an older G.652.D pigtail against tray 02. Pigtail replaced with G.657.A1, BFD added to all static customer routes, and 19 minutes credited automatically at R 420/min.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="site-footer__grid">
+        <div>
+          <div class="site-footer__brand">
+            <img class="brand-link__mark" src="./assets/favicon.svg" alt="" width="28" height="28" aria-hidden="true" loading="lazy">
+            <span class="brand-link__text">The Quiet Ledger</span>
+          </div>
+          <p>Municipal and cooperative fibre network auditing priced inversely to unplanned downtime. Founded 2020 in Stellenbosch, Western Cape.</p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <ul class="site-footer__nav">
+            <li><a href="./index.html">Ledger Overview</a></li>
+            <li><a href="./audit.html">Audit Method &amp; Bench</a></li>
+            <li><a href="./retainer.html">Retainer Pricing &amp; Intake</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <p class="reel-code">Stellenbosch Bench Desk</p>
+          <p>14 Ryneveld Street, Stellenbosch, 7600</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:desk@thequietledger.co.za">desk@thequietledger.co.za</a>
+            <a class="contact-link" href="tel:+27210047190">+27 21 004 7190</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="site-footer__colophon">
+        <span>© 2026 The Quiet Ledger (Pty) Ltd · Stellenbosch, Western Cape</span>
+        <span>R 420 / unplanned core minute rebated at source</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

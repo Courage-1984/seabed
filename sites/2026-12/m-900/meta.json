@@ -1,0 +1,20 @@
+{
+  "title": "M-900",
+  "blurb": "Nine hundred cubic metres of quiet plywood air, reserved for one ribcage at a time.",
+  "hero": "assets/m-900-bay-hero-chiaroscuro.webp",
+  "layoutFamily": "index / ledger",
+  "styleFamily": "oxblood & brass luxe",
+  "tone": "playful provocateur",
+  "sector": "health / wellness",
+  "tags": [
+    "recovery",
+    "therapy",
+    "fitness"
+  ],
+  "created": "2026-12-18",
+  "wordFloor": 1100,
+  "video": "assets/m-900-hover-reveal.webm",
+  "videoPlacement": "hover reveal",
+  "signatureEffect": "sticky section pinning with cross-fade",
+  "standard": "v2"
+}

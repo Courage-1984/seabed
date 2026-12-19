@@ -1,0 +1,21 @@
+{
+  "title": "A3-OUT",
+  "blurb": "Huge waterproof trail blueprints mailed flat to your hall carpet, ready to outlive a horizontal squall.",
+  "hero": "assets/a3-out-sheet-hero.webp",
+  "layoutFamily": "modular grid-break collage",
+  "styleFamily": "botanical plate",
+  "tone": "playful provocateur",
+  "sector": "leisure / outdoors",
+  "tags": [
+    "expedition",
+    "gear",
+    "recreation"
+  ],
+  "created": "2026-12-19",
+  "wordFloor": 1900,
+  "video": "assets/a3-out-section-transition-band.webm",
+  "videoPlacement": "section transition band",
+  "signatureEffect": "progressive blur focus-pull",
+  "standard": "v2",
+  "qa": "v2-pass"
+}
