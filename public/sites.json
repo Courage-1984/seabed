@@ -2297,6 +2297,28 @@
     "siteFolder": "./sites/2026-12/m-900"
   },
   {
+    "title": "N-17 Reedworks",
+    "blurb": "Municipal drainage engineers, wetland botanists, and retired canal lock-keepers retrofitting Sheffield's Don Valley overflow culverts into silt-trapping botanical beds.",
+    "hero": "assets/n-17-reedworks-hero-outfall-plate.webp",
+    "layoutFamily": "diagonal-cut",
+    "styleFamily": "riso spot-ink",
+    "tone": "sharp industrial",
+    "sector": "civic / infrastructure",
+    "tags": [
+      "water",
+      "infrastructure",
+      "conservation"
+    ],
+    "created": "2026-12-27",
+    "wordFloor": 1900,
+    "video": "assets/n-17-reedworks-masked-type-fill.webm",
+    "videoPlacement": "masked type fill",
+    "signatureEffect": "staggered letter-by-letter headline",
+    "standard": "v2",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/n-17-reedworks"
+  },
+  {
     "title": "Peat & Pollen",
     "blurb": "Wet-mounted Holocene pollen reference slides and anaerobic peat slices held at +2.0 °C for university teaching benches.",
     "hero": "assets/peat-and-pollen-hero-slide.webp",

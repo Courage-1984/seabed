@@ -6,7 +6,7 @@
   "scripts": {
     "predev": "node scripts/build-sites-json.js",
     "dev": "vite",
-    "prebuild": "node scripts/build-sites-json.js",
+    "prebuild": "node scripts/build-sites-json.js && node scripts/export-sites-index.js",
     "build": "vite build",
     "preview": "vite preview",
     "qa": "node scripts/qa_sweep.js",

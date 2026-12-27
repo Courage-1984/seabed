@@ -1,0 +1,1450 @@
+/* ==========================================================================
+   N-17 Reedworks — Style Family: riso spot-ink | Layout: diagonal-cut
+   Fonts: Bricolage Grotesque (display) + DM Mono (body / telemetry)
+   ========================================================================== */
+
+:root {
+  --color-bg: #F6F1DC;
+  --color-surface: #ECE5C7;
+  --color-primary: #1F47B8;
+  --color-accent: #AD0F63;
+  --color-accent-bright: #F43B96;
+  --color-text: #132A6B;
+  --color-muted: #2D4894;
+  --color-on-primary: #F8F4E3;
+  --color-on-accent: #FFF8FB;
+  --color-rule: rgba(31, 71, 184, 0.34);
+  --color-rule-strong: #1F47B8;
+  --color-hover: #173791;
+  --color-focus: #AD0F63;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', sans-serif;
+  --font-body: 'DM Mono', 'Courier New', monospace;
+
+  --cut-depth: 26px;
+  --container-max: 1240px;
+  --ease-riso: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 280ms;
+  --dur-cut: 560ms;
+  --header-h: 72px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --cut-depth: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --cut-depth: 64px;
+  }
+}
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 20px);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(rgba(31, 71, 184, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(244, 59, 150, 0.05) 1px, transparent 1px);
+  background-size: 18px 18px, 36px 36px;
+  background-position: 0 0, 9px 9px;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  transition: color var(--dur-fast) var(--ease-riso), opacity var(--dur-fast) var(--ease-riso);
+}
+
+a:hover {
+  color: var(--color-accent);
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  inset-block-start: -100px;
+  inset-inline-start: 1rem;
+  z-index: 1000;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  border: 2px solid var(--color-accent-bright);
+  transition: transform var(--dur-fast) var(--ease-riso);
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+/* Screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.025em;
+  margin-block: 0;
+}
+
+h1 {
+  font-size: clamp(2.15rem, 5.4vw, 4.35rem);
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3.4vw, 2.75rem);
+  line-height: 1.18;
+}
+
+h3 {
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  line-height: 1.24;
+}
+
+p {
+  margin-block: 0;
+  max-width: 64ch;
+}
+
+.plate-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.plate-stamp::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background: var(--color-accent-bright);
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+}
+
+.binomial {
+  font-style: italic;
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-block-end: 2px solid var(--color-primary);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-block-size: var(--header-h);
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  text-decoration: none;
+  color: var(--color-text);
+  min-block-size: 44px;
+  padding-block: 0.25rem;
+}
+
+.brand-mark:hover {
+  color: var(--color-primary);
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  display: block;
+}
+
+.brand-sub {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.nav-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-riso), background-color var(--dur-fast) var(--ease-riso), color var(--dur-fast) var(--ease-riso);
+}
+
+.nav-toggle:hover,
+.nav-toggle:focus-visible {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.nav-toggle:active {
+  transform: translate(2px, 2px);
+}
+
+.site-nav {
+  display: none;
+  position: fixed;
+  inset-block-start: var(--header-h);
+  inset-inline: 0;
+  background: var(--color-bg);
+  border-block-end: 2px solid var(--color-primary);
+  padding: 1.25rem clamp(1rem, 4vw, 3rem) 1.5rem;
+  z-index: 95;
+}
+
+.site-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  color: var(--color-text);
+  border: 1.5px solid transparent;
+  transition: transform var(--dur-fast) var(--ease-riso), border-color var(--dur-fast) var(--ease-riso), color var(--dur-fast) var(--ease-riso);
+}
+
+.nav-link:hover {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+  transform: translate(-2px, -1px);
+}
+
+.nav-link[aria-current="page"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+@media (min-width: 768px) {
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    position: static;
+    border: 0;
+    padding: 0;
+    background: transparent;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   Riso Spot-Ink Buttons & Interactive Controls (Zero Drop Shadows — Flat Offset Plates)
+   ========================================================================== */
+.btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+  align-items: center;
+}
+
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0.75rem 1.35rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  border: 2px solid var(--color-primary);
+  transition: transform var(--dur-fast) var(--ease-riso), background-color var(--dur-fast) var(--ease-riso), color var(--dur-fast) var(--ease-riso);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-inline-end: 5px solid var(--color-accent-bright);
+  border-block-end: 5px solid var(--color-accent-bright);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-hover);
+  color: var(--color-on-primary);
+  transform: translate(-2px, -2px);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+}
+
+.btn-secondary {
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translate(-2px, -2px);
+}
+
+.btn-secondary:active {
+  transform: translate(2px, 2px);
+}
+
+/* ==========================================================================
+   Diagonal-Cut Section Architecture (Mandatory Structural Signature)
+   ========================================================================== */
+.band {
+  position: relative;
+  padding-block: clamp(3.5rem, 6vw, 5.5rem);
+  overflow-x: clip;
+}
+
+.band--paper {
+  background-color: var(--color-bg);
+}
+
+.band--stock {
+  background-color: var(--color-surface);
+  background-image: radial-gradient(rgba(31, 71, 184, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+.band--ink {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  background-image: radial-gradient(rgba(246, 241, 220, 0.1) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.band--ink h2,
+.band--ink h3,
+.band--ink p {
+  color: var(--color-on-primary);
+}
+
+.band--ink .plate-stamp {
+  color: var(--color-on-primary);
+}
+
+/* Diagonal-cut polygons */
+.cut-top-down {
+  margin-block-start: calc(var(--cut-depth) * -1);
+  padding-block-start: calc(var(--cut-depth) + clamp(3rem, 5vw, 4.5rem));
+  clip-path: polygon(0 0, 100% var(--cut-depth), 100% 100%, 0 100%);
+}
+
+.cut-top-up {
+  margin-block-start: calc(var(--cut-depth) * -1);
+  padding-block-start: calc(var(--cut-depth) + clamp(3rem, 5vw, 4.5rem));
+  clip-path: polygon(0 var(--cut-depth), 100% 0, 100% 100%, 0 100%);
+}
+
+.cut-both-slant {
+  margin-block-start: calc(var(--cut-depth) * -1);
+  padding-block-start: calc(var(--cut-depth) + clamp(3rem, 5vw, 4.5rem));
+  padding-block-end: calc(var(--cut-depth) + clamp(3.25rem, 5vw, 4.75rem));
+  clip-path: polygon(0 var(--cut-depth), 100% 0, 100% calc(100% - var(--cut-depth)), 0 100%);
+}
+
+/* Diagonal-cut scroll entrance animation (Layout Family Signature Motion) */
+.js-ready [data-cut-reveal] {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  transition: clip-path var(--dur-cut) var(--ease-riso);
+}
+
+.js-ready [data-cut-reveal].cut-top-down.is-visible {
+  clip-path: polygon(0 0, 100% var(--cut-depth), 100% 100%, 0 100%);
+}
+
+.js-ready [data-cut-reveal].cut-top-up.is-visible {
+  clip-path: polygon(0 var(--cut-depth), 100% 0, 100% 100%, 0 100%);
+}
+
+.js-ready [data-cut-reveal].cut-both-slant.is-visible {
+  clip-path: polygon(0 var(--cut-depth), 100% 0, 100% calc(100% - var(--cut-depth)), 0 100%);
+}
+
+/* ==========================================================================
+   Hero Section (Brand-first, full-bleed plane + diagonal bleed-across image)
+   ========================================================================== */
+.hero-band {
+  position: relative;
+  padding-block-start: clamp(2.25rem, 4.5vw, 3.75rem);
+  padding-block-end: calc(var(--cut-depth) + clamp(2rem, 4vw, 3.5rem));
+  background-color: var(--color-bg);
+}
+
+.hero-stack {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero-copy {
+  display: grid;
+  gap: 1.15rem;
+  max-width: 56rem;
+}
+
+.hero-brand-lockup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.25rem;
+}
+
+.hero-brand-tag {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.65rem;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.hero-subhead {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  line-height: 1.38;
+  color: var(--color-primary);
+  max-width: 58ch;
+}
+
+.hero-intro {
+  font-size: 0.9375rem;
+  color: var(--color-text);
+  max-width: 68ch;
+}
+
+/* Bleeding hero media across the diagonal cut boundary */
+.hero-plate-bleed {
+  position: relative;
+  z-index: 5;
+  margin-block-end: calc(var(--cut-depth) * -1.4);
+}
+
+.riso-frame {
+  position: relative;
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: 0.5rem;
+}
+
+.riso-frame::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent-bright);
+  transform: translate(6px, 6px);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+  z-index: -1;
+}
+
+.riso-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.riso-caption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-block-start: 0.6rem;
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  border-block-start: 1px solid var(--color-rule);
+  margin-block-start: 0.5rem;
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero-plate-bleed {
+    margin-block-end: 0;
+  }
+}
+
+/* Signature Effect: Staggered Letter-by-Letter Headline */
+.stagger-headline .stagger-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.stagger-headline .stagger-char {
+  display: inline-block;
+  transition: transform 340ms var(--ease-riso), opacity 340ms var(--ease-riso);
+}
+
+.js-ready .stagger-headline:not(.is-revealed) .stagger-char {
+  opacity: 0;
+  transform: translateY(0.32em);
+}
+
+.js-ready .stagger-headline.is-revealed .stagger-char {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Section 2: The Three-Trade Chamber (Flagship Verbatim)
+   ========================================================================== */
+.flagship-band {
+  padding-block-start: calc(var(--cut-depth) * 1.9 + clamp(2.5rem, 4vw, 4rem));
+}
+
+.flagship-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 900px) {
+  .flagship-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+.flagship-header {
+  display: grid;
+  gap: 1rem;
+}
+
+.trade-ledger {
+  border-block-start: 2px solid var(--color-primary);
+  margin-block-start: 0.5rem;
+  padding-block-start: 1rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.trade-item {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 0.75rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--color-rule);
+  font-size: 0.8125rem;
+}
+
+.trade-code {
+  font-weight: 500;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.flagship-prose {
+  display: grid;
+  gap: 1.15rem;
+}
+
+.flagship-prose p {
+  font-size: 0.96875rem;
+  line-height: 1.72;
+}
+
+/* ==========================================================================
+   Section 3: Masked Type Fill Video Band (Video Placement Slot)
+   ========================================================================== */
+.masked-band {
+  background-color: var(--color-bg);
+}
+
+.masked-layout {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .masked-layout {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
+    gap: 2.5rem;
+  }
+}
+
+.masked-type-stage {
+  position: relative;
+  border: 2px solid var(--color-primary);
+  background-color: var(--color-surface);
+  padding: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.masked-type-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-accent-bright);
+  transform: translate(5px, 5px);
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* Masked Type Fill Video Frame (SVG knockout mask over live looping video) */
+.masked-video-frame {
+  position: relative;
+  margin-block-start: 0.75rem;
+  width: 100%;
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background-color: var(--color-primary);
+  background-image: url('./assets/n-17-reedworks-masked-type-fill-poster.webp');
+  background-size: cover;
+  background-position: center;
+}
+
+.masked-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.masked-type-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  display: block;
+}
+
+.masked-stage-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-start: 1rem;
+  padding-block-start: 0.75rem;
+  border-block-start: 1.5px solid var(--color-rule);
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+.telemetry-legend {
+  display: grid;
+  gap: 1rem;
+}
+
+.telemetry-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  border-block-start: 2px solid var(--color-primary);
+  padding-block-start: 1rem;
+}
+
+.telemetry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block-end: 0.65rem;
+  border-block-end: 1px solid var(--color-rule);
+}
+
+.telemetry-label {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.telemetry-val {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Section 4: Retrofit Anatomy Diagram (Inline SVG + Key Callouts)
+   ========================================================================== */
+.anatomy-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.anatomy-figure {
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.anatomy-svg {
+  width: 100%;
+  height: auto;
+}
+
+.callout-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .callout-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .callout-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.callout-item {
+  border: 1.5px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: 1.15rem;
+  display: grid;
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.callout-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Section 5 & Species Page: Specimen Plate Grid
+   ========================================================================== */
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-block-end: 2rem;
+}
+
+.section-head-copy {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.plate-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .plate-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .plate-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.specimen-plate {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.85rem;
+  background: var(--color-bg);
+  border: 2px solid var(--color-primary);
+  padding: 1rem;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%);
+  transition: transform var(--dur-mid) var(--ease-riso), border-color var(--dur-fast) var(--ease-riso);
+}
+
+.specimen-plate:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--color-accent);
+}
+
+.specimen-plate[hidden] {
+  display: none;
+}
+
+.specimen-media {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  background: var(--color-surface);
+}
+
+.specimen-media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  transition: transform 380ms var(--ease-riso);
+}
+
+.specimen-plate:hover .specimen-media img {
+  transform: scale(1.03);
+}
+
+.specimen-fig-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  border-block-end: 1.5px solid var(--color-rule);
+  padding-block-end: 0.45rem;
+}
+
+.specimen-fig {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--color-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.specimen-zone {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.specimen-specs {
+  margin: 0;
+  padding-block-start: 0.65rem;
+  border-block-start: 1px solid var(--color-rule);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 0.75rem;
+}
+
+.specimen-specs dt {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-muted);
+}
+
+.specimen-specs dd {
+  margin: 0.1rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Filter Bar (Species & Outfalls)
+   ========================================================================== */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-block: 2px solid var(--color-primary);
+}
+
+.filter-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  min-block-size: 44px;
+  padding: 0.5rem 0.95rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  border: 1.5px solid var(--color-primary);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-riso), background-color var(--dur-fast) var(--ease-riso), color var(--dur-fast) var(--ease-riso);
+}
+
+.filter-chip:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translate(-1px, -1px);
+}
+
+.filter-chip[aria-pressed="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+}
+
+.filter-count {
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Data Tables (Hydraulic Matrix & Outfall Register)
+   ========================================================================== */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84375rem;
+  font-variant-numeric: tabular-nums;
+  min-inline-size: 620px;
+}
+
+.data-table th,
+.data-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-block-end: 1px solid var(--color-rule);
+  vertical-align: top;
+}
+
+.data-table thead th {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.data-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--color-bg);
+  font-weight: 500;
+  color: var(--color-text);
+  border-inline-end: 1px solid var(--color-rule);
+}
+
+.data-table tbody tr:hover td,
+.data-table tbody tr:hover th {
+  background: var(--color-surface);
+}
+
+.data-table tbody tr[hidden] {
+  display: none;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.status-pill--commissioned {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.status-pill--monitoring {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   KPI Strip, Calendar Ledger, Limitations, Commission Form
+   ========================================================================== */
+.kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 560px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.kpi-cell {
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  line-height: 1.18;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi-label {
+  font-size: 0.78125rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.quarter-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .quarter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .quarter-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.quarter-block {
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.65rem;
+  align-content: start;
+}
+
+.two-col-ledger {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .two-col-ledger {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem;
+  }
+}
+
+.ledger-panel {
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: 1.5rem;
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+}
+
+.ledger-list {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+}
+
+/* Commission Strip on index */
+.commission-strip {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .commission-strip {
+    grid-template-columns: 1fr auto;
+  }
+}
+
+/* Commission Form */
+.commission-form {
+  display: grid;
+  gap: 1.25rem;
+  border: 2px solid var(--color-primary);
+  background: var(--color-bg);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.form-grid {
+  display: grid;
+  gap: 1.15rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .form-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-block-size: 46px;
+  padding: 0.65rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: #FCF9EE;
+  border: 2px solid var(--color-primary);
+  border-radius: 0;
+}
+
+.field textarea {
+  min-block-size: 120px;
+  resize: vertical;
+}
+
+.field-error {
+  font-size: 0.8125rem;
+  color: var(--color-accent);
+  min-block-size: 1.25em;
+}
+
+.form-status {
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--color-primary);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  display: none;
+}
+
+.form-status.is-visible {
+  display: block;
+}
+
+.form-status.is-error {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Scroll Reveal System (IntersectionObserver — Transform & Opacity Only)
+   ========================================================================== */
+.js-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 380ms var(--ease-riso), transform 380ms var(--ease-riso);
+}
+
+.js-ready [data-reveal].is-visible,
+.js-ready [data-reveal]:focus-within {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  margin-block-start: calc(var(--cut-depth) * -1);
+  padding-block-start: calc(var(--cut-depth) + 2.5rem);
+  padding-block-end: 2.5rem;
+  clip-path: polygon(0 var(--cut-depth), 100% 0, 100% 100%, 0 100%);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+}
+
+.site-footer h2,
+.site-footer h3 {
+  color: var(--color-on-primary);
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-block-end: 0.75rem;
+}
+
+.site-footer p,
+.site-footer li {
+  font-size: 0.8125rem;
+  color: var(--color-on-primary);
+}
+
+.site-footer a {
+  color: var(--color-on-primary);
+}
+
+.site-footer a:hover {
+  color: #FFD1E8;
+}
+
+.footer-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-block: 0.35rem;
+}
+
+.footer-bottom {
+  margin-block-start: 2rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid rgba(248, 244, 227, 0.3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+}
+
+/* ==========================================================================
+   Reduced Motion (Mandatory — Neutralises All Animations & Reveals)
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .js-ready [data-reveal],
+  .js-ready .stagger-headline .stagger-char {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js-ready [data-cut-reveal].cut-top-down {
+    clip-path: polygon(0 0, 100% var(--cut-depth), 100% 100%, 0 100%) !important;
+  }
+
+  .js-ready [data-cut-reveal].cut-top-up {
+    clip-path: polygon(0 var(--cut-depth), 100% 0, 100% 100%, 0 100%) !important;
+  }
+
+  .js-ready [data-cut-reveal].cut-both-slant {
+    clip-path: polygon(0 var(--cut-depth), 100% 0, 100% calc(100% - var(--cut-depth)), 0 100%) !important;
+  }
+
+  .masked-video {
+    opacity: 0 !important;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet (Flattens Cuts & Prints Clean Botanical Sheet)
+   ========================================================================== */
+@media print {
+  .site-header,
+  .nav-toggle,
+  .filter-bar,
+  .btn-group {
+    display: none !important;
+  }
+
+  .cut-top-down,
+  .cut-top-up,
+  .cut-both-slant,
+  .site-footer {
+    clip-path: none !important;
+    margin-block-start: 0 !important;
+    padding-block: 1.5rem !important;
+  }
+
+  .table-wrap {
+    overflow: visible !important;
+  }
+}

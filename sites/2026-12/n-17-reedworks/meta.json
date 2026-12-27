@@ -1,0 +1,21 @@
+{
+  "title": "N-17 Reedworks",
+  "blurb": "Municipal drainage engineers, wetland botanists, and retired canal lock-keepers retrofitting Sheffield's Don Valley overflow culverts into silt-trapping botanical beds.",
+  "hero": "assets/n-17-reedworks-hero-outfall-plate.webp",
+  "layoutFamily": "diagonal-cut",
+  "styleFamily": "riso spot-ink",
+  "tone": "sharp industrial",
+  "sector": "civic / infrastructure",
+  "tags": [
+    "water",
+    "infrastructure",
+    "conservation"
+  ],
+  "created": "2026-12-27",
+  "wordFloor": 1900,
+  "video": "assets/n-17-reedworks-masked-type-fill.webm",
+  "videoPlacement": "masked type fill",
+  "signatureEffect": "staggered letter-by-letter headline",
+  "standard": "v2",
+  "qa": "v2-pass"
+}

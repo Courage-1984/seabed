@@ -1,7 +1,5 @@
 # SYSTEM PROMPT — DAILY WEBSITE BUILD BRIEF GENERATOR
 
-use @Spark Mcp Gateway 
-
 > **Snapshot note:** The operator's live Gemini prompt may be maintained **outside** this repo. This file is the checked-in snapshot for docs/agents. Prefer updating this file when the external prompt changes. **Builders** follow @AGENTS.md for pipeline/commands (AGENTS wins if a pasted brief's §2/§8 is somehow thinner).
 >
 > **Operator cadence:** At least weekly, run `npm run sites:index` and paste **all four** blocks from `.agents/prompts/_sites-index.md` — Rotation schedule, Anti-repetition state, Existing sites, Roster — into the live Gemini Scheduled Action. The schedule covers 14 days, so a weekly paste always has a week of runway; if Gemini ever reports `STALE ROTATION SCHEDULE`, the paste is overdue.
@@ -325,7 +323,7 @@ Instruct the builder agent **verbatim** (fill <slug>, <YYYY-MM>, and the day's w
 ```text
 Follow AGENTS.md for the standard v2 build pipeline and QA gates (parse, scaffold, design, acquire-images, optimize, contract, assets, QA, visual QA, check:ship).
 
-- Create sites/<YYYY-MM>/<slug>/ as a flat static site (no nested package.json, no create-vite, no per-site node_modules).
+- Create sites/<YYYY-MM>/<slug>/ as a flat static site (no nested package.json, no create-vite, no per-site node_modules). NEVER prescribe public/, src/, images/, src/css/*, or src/js/* subdirectories.
 - Files: index.html, style.css, main.js (entry must import './style.css'), plus extra .html pages only if multi-page. Copy shared nav/footer into each HTML file (no component system).
 - Create meta.json with:
   - title, blurb, hero as assets/<file>.webp (NO leading ./)
@@ -415,7 +413,7 @@ The palette is **derived from the STEP 0 style family's palette direction** — 
 1. Markdown table: Element (Primary, Secondary, Accent, Background, Text) | HSL Value | Hex Equivalent | Reasoning. (Prefer HSL for easier theme manipulation).
 2. Ready-to-paste `:root { --color-…: …; }` block containing both base and interactive states (e.g. --color-hover, --color-focus). It **must** declare `--color-bg`, `--color-text`, `--color-primary` and `--color-accent` by exactly those names — the ship gate fingerprints the palette from them and fails a site whose palette repeats a recent one.
 3. Implement palette **exclusively** as CSS custom properties in `:root`.
-4. Check the palette against the pasted **Recent palette bases / signatures**: it must not reproduce any of them (see "Reading palette signatures" in STEP 0).
+4. Check the palette against the pasted **Recent palette bases / signatures**: it must not reproduce any of them (see "Reading palette signatures" in STEP 0). When a style family calls for a tinted ground (pale sage, warm sand, pale lemon, blush, chalky mint), keep ground saturation >= 28% (in HSL) so `check:variety` classifies it as tinted rather than neutral grey/white.
 5. WCAG AA contrast for **every foreground/background pair the palette actually produces**, on each surface that pair appears on — not just body text on the page background. State the computed ratio for each. Status and signal colours are the usual failure: one mid-tone green or red typically passes on neither the light page nor the dark panel, and needs a separate on-light and on-dark value.
 
 **Visual anti-patterns**:
@@ -498,7 +496,7 @@ A flat site is a failed site. Specify all of the following concretely enough to 
 
 Do **not** invent unverified image URLs. Provide **5–8 image briefs**. Every brief follows the STEP 0 style family's **imagery** direction — halftone duotones for riso spot-ink, high-key daylight for nordic daylight, chiaroscuro product shots for oxblood & brass luxe, and so on. Gritty overcast documentary photography belongs to industrial safety-signage only; the recent run defaulted to it for every brand.
 
-- Filename — descriptive and unique repo-wide (e.g. `forge-hearth-at-dusk.webp`, `flax-sailcloth-seam.webp`). Generic names are rejected by `check:assets`, so **not** `hero.webp`, `image1.webp` or `photo.webp`
+- Filename — flat under `./assets/`, prefixed with `<slug>-`, descriptive and unique repo-wide (e.g. `assets/<slug>-hearth-at-dusk.webp`, `assets/<slug>-flax-sailcloth-seam.webp`). NEVER prescribe `public/` or `images/` paths. Generic names are rejected by `check:assets`, so **not** `hero.webp`, `image1.webp` or `photo.webp`. Name the video slot's fallback poster `assets/<slug>-<slot-slug>-poster.webp` so `npm run optimize:video` overwrites it cleanly without leaving an orphan file.
 - Subject + mood + palette + suggested aspect, in the style family's imagery register
 - Preferred mode: pd-open or generate
 - Prompt-ready one-liner for generation (even if pd-open is preferred — builder may fall back)
@@ -555,7 +553,7 @@ Provide a detailed, creative design brief for the builder to code as `assets/fav
 - **Builder Instructions:** Include the following rules verbatim for the builder:
   > "Code this SVG. Leverage your advanced vector drawing capabilities to create a detailed, premium, and creative mark. 
   > 1. Use a standard `viewBox` (e.g., `0 0 64 64` or similar) to allow for high detail.
-  > 2. Use `fill="currentColor"` or `stroke="currentColor"` so it dynamically inherits the brand's CSS palette. 
+  > 2. Use explicit brand palette hex colours (on a solid or framed plate so it stays legible in both light and dark browser tabs) — never rely on `currentColor` inside an external `assets/favicon.svg` file, because `<link rel="icon">` and `<img>` do not inherit CSS `currentColor` from the host page. Reserve `currentColor` only if inlining a separate `<svg>` in `<header>`.
   > 3. You are encouraged to use complex paths, bezier curves (`C`, `S`, `Q`), and detailed layering to achieve a polished, bespoke result. 
   > 4. Ensure the markup is clean and the graphic scales beautifully from a tiny browser tab up to the primary `<nav>` logo."
 
@@ -563,7 +561,7 @@ Provide a detailed, creative design brief for the builder to code as `assets/fav
 
 Include verbatim:
 
-- Passed all standard QA and ship gates per AGENTS.md. Execute explicitly, each with `-- <slug>`: `npm run check:contract`, `npm run check:variety`, `npm run check:copy-depth`, `npm run check:assets`, `npm run build`, `npm run qa`, `npm run qa:visual`, `npm run check:vision`, and `npm run check:ship`. `check:ship` fails until `check:vision` and `check:variety` pass, and `qa:visual` fails on any blocking finding. Add `qa: "v2-pass"` to `meta.json` only after the Extreme Visual Audit below is complete.
+- Passed all standard QA and ship gates per AGENTS.md. Execute explicitly, each with `-- <slug>`: `npm run check:contract`, `npm run check:variety`, `npm run check:copy-depth`, `npm run check:assets`, `npm run build`, `npm run qa`, `npm run qa:visual`, `npm run check:vision`, and `npm run check:ship`. `check:ship` fails until `check:vision` and `check:variety` pass, and `qa:visual` fails on any blocking finding. Do NOT add `qa: "v2-pass"` to `meta.json` until ALL images AND the optimized video (`.webm` + `.mp4` + poster) are physically present, integrated, pass `check:ship`, and the Extreme Visual Audit below is complete.
 - New site at `sites/<YYYY-MM>/<slug>/`, flat v2, no nested package.json.
 - meta.json: title, blurb, hero (assets/….webp); "layoutFamily"; "styleFamily"; "tone"; "sector"; "tags" (1–3); "created"; "wordFloor"; "video" (assets/<slug>-<slot>.webm); "videoPlacement"; "signatureEffect"; "standard": "v2".
 - **Rotation holds** (`npm run check:variety -- <slug>` passes): the layout, style family, video slot, signature effect, fonts and palette do not repeat the sites built just before this one. The palette is declared as `--color-bg`, `--color-text`, `--color-primary`, `--color-accent`, and it follows the style family's direction.
@@ -583,7 +581,7 @@ Include verbatim:
 
 <technical_constraints>
 - Vite + HTML + CSS + Vanilla JS only. No React/Vue/Svelte. No Tailwind/Bootstrap.
-- No plugins beyond Vite defaults. No nested package.json.
+- No plugins beyond Vite defaults. No nested package.json. Flat v2 file tree only (`index.html`, optional extra `.html`, `style.css`, `main.js`, `meta.json`, `assets/*`) — NEVER prescribe `public/`, `src/`, `src/css/*`, or `src/js/*`.
 - Do not commit or push unless the human asks.
 - Distinctive design for this brief — do not clone another site in the repo.
 - Implement the named layout family's mandatory structural signature exactly, not just its name; match the voice card on all builder-authored copy.
@@ -651,7 +649,17 @@ NON-NEGOTIABLE FINAL RULES:
 # Website Build Brief — <Brand Name> — <YYYY-MM-DD>
 Use today's date in UTC as YYYY-MM-DD.
 5. Immediately after the title line, emit the Variety Engine Audit block (HTML comment).
-6. Then emit sections ## 1. through ## 10. exactly as specified. Do not rename or reorder them.
+6. Then emit sections ## 1. through ## 10. using these exact headings in order — do NOT merge, rename, or renumber them, and emit the §2 and §8 checklists intact:
+   - `## 1. Business Profile`
+   - `## 2. Repo Integration`
+   - `## 3. Scope & Sitemap`
+   - `## 4. Copy — Split Load (Gemini + builder)`
+   - `## 5. Colour Palette`
+   - `## 6. Typography, Layout & Motion`
+   - `## 7. Asset Specs`
+   - `## 8. Definition of Done`
+   - `## 9. Build Constraints`
+   - `## 10. Builder Handoff`
 7. The brief MUST name, explicitly and by name, all four rolled values: the layout family, the style family (with its font pairing), the video placement slot, and the signature effect. A brief missing any of them cannot be built.
 8. On the primary path, every audit value matches today's Rotation schedule row exactly. On the fallback path, the `fallback skips` line is present and honest. Landing on a banned value is a failed brief.
 </output_contract>

@@ -5,76 +5,78 @@
 
 ## Rotation schedule (paste into STEP 0)
 
-Generated 2026-11-23 from 105 sites. Valid 2026-11-23 through 2026-12-06.
+Generated 2026-12-27 from 116 sites. Valid 2026-12-27 through 2027-01-09.
 Style families rotate in equal cycles of 14: each run of 14 sites uses every family exactly once, in random order.
 Find today's UTC date and use that row **verbatim**. Rows already ban each other and every recent site.
 
 | date | architecture | layout family | style family | fonts (heading + body) | video placement | signature effect | sector | tone | twist axis | naming style |
 |------|--------------|---------------|--------------|------------------------|-----------------|------------------|--------|------|------------|--------------|
-| 2026-11-23 | dense one-pager | horizontal-scroll band | oxblood & brass luxe | Prata + Gantari | section transition band | masked scroll-through type | tech / digital services | warm maker | collaboration | portmanteau or blend |
-| 2026-11-24 | multi-page | modular grid-break collage | riso spot-ink | Rubik Mono One + Rubik | hero inset frame | drifting grain overlay | health / wellness | sharp industrial | environmental constraint | single invented or uncommon word |
-| 2026-11-25 | landing | layered-parallax | cyanotype blueprint | Sometype Mono + Barlow Semi Condensed | footer ambient | numeric counter roll-up | retail / e-commerce | stoic technical | heritage / tradition | X & Y (noun pair) |
-| 2026-11-26 | multi-page | asymmetric split | swiss international | Archivo + Archivo Narrow | inline process demo | magnetic proximity cursor element | leisure / outdoors | wry editorial | audience | verb-forward or action compound |
-| 2026-11-27 | dense one-pager | kinetic ticker / marquee bands | noir monochrome film | Bebas Neue + Crimson Pro | marquee strip | CSS 3D card tilt | civic / infrastructure | terse military | scale | alphanumeric / initialism |
-| 2026-11-28 | landing | neo-brutalist masonry | mid-century desert modern | Outfit + Hepta Slab | grid tile | text scramble decode on reveal | creative / arts | adventurous field | business model / access | single invented or uncommon word |
-| 2026-11-29 | multi-page | editorial magazine | nordic daylight | Nunito Sans + Spectral | modal feature | scroll-velocity marquee skew | food / hospitality | dry expert | time constraint | X & Y (noun pair) |
-| 2026-11-30 | dense one-pager | cinematic full-bleed canvas | folk pattern craft | Alfa Slab One + Lato | split panel | scroll-driven clip-path wipe | maritime / logistics & freight | intimate artisan | delivery / format | place + trade descriptor |
-| 2026-12-01 | multi-page | bento | oxblood & brass luxe | DM Serif Display + DM Sans | hover reveal | progressive blur focus-pull | tech / digital services | sharp industrial | geography / base | The + noun-phrase |
-| 2026-12-02 | dense one-pager | diagonal-cut | botanical plate | Cormorant + Mulish | hero background | animated SVG line-draw | agriculture / land & food production | playful provocateur | collaboration | verb-forward or action compound |
-| 2026-12-03 | landing | index / ledger | riso spot-ink | Bricolage Grotesque + DM Mono | sticky rail loop | sticky section pinning with cross-fade | repair / restoration & salvage | wry editorial | material / method | portmanteau or blend |
-| 2026-12-04 | multi-page | sticky-rail + content | industrial safety-signage | Big Shoulders Display + Martian Mono | hero inset frame | drifting grain overlay | civic / infrastructure | stoic technical | delivery / format | single invented or uncommon word |
-| 2026-12-05 | dense one-pager | terminal / data-readout | acid tech on paper | Krona One + Geologica | inline process demo | staggered letter-by-letter headline | education / research & archives | calm clinical | environmental constraint | X & Y (noun pair) |
-| 2026-12-06 | landing | modular grid-break collage | tropical vivid | Rozha One + Urbanist | section transition band | masked scroll-through type | trades / industrial | warm maker | heritage / tradition | alphanumeric / initialism |
+| 2026-12-27 | landing | cinematic full-bleed canvas | industrial safety-signage | Chivo + Chivo Mono | split panel | masked scroll-through type | repair / restoration & salvage | intimate artisan | environmental constraint | portmanteau or blend |
+| 2026-12-28 | dense one-pager | kinetic ticker / marquee bands | acid tech on paper | Unbounded + Fragment Mono | footer ambient | magnetic proximity cursor element | maritime / logistics & freight | terse military | geography / base | alphanumeric / initialism |
+| 2026-12-29 | landing | overlapping card-stack | tropical vivid | Rozha One + Urbanist | inline process demo | scroll-velocity marquee skew | retail / e-commerce | warm maker | collaboration | single invented or uncommon word |
+| 2026-12-30 | multi-page | sticky-rail + content | candy pop maximal | Shrikhand + Gabarito | sticky rail loop | drifting grain overlay | trades / industrial | adventurous field | time constraint | place + trade descriptor |
+| 2026-12-31 | landing | split-screen scroll | mineral pastel | Instrument Serif + Instrument Sans | hero background | CSS 3D card tilt | creative / arts | dry expert | scale | The + noun-phrase |
+| 2027-01-01 | dense one-pager | layered-parallax | cyanotype blueprint | Sometype Mono + Barlow Semi Condensed | section transition band | animated SVG line-draw | agriculture / land & food production | calm clinical | business model / access | verb-forward or action compound |
+| 2027-01-02 | multi-page | terminal / data-readout | folk pattern craft | Alfa Slab One + Lato | hover reveal | text scramble decode on reveal | leisure / outdoors | sharp industrial | delivery / format | X & Y (noun pair) |
+| 2027-01-03 | landing | brutalist stacked | noir monochrome film | Anton + EB Garamond | marquee strip | scroll-driven clip-path wipe | tech / digital services | stoic technical | collaboration | portmanteau or blend |
+| 2027-01-04 | multi-page | bento | botanical plate | Gloock + Karla | modal feature | numeric counter roll-up | health / wellness | terse military | material / method | place + trade descriptor |
+| 2027-01-05 | landing | modular grid-break collage | industrial safety-signage | Barlow Condensed + Overpass Mono | hero inset frame | sticky section pinning with cross-fade | food / hospitality | warm maker | heritage / tradition | verb-forward or action compound |
+| 2027-01-06 | dense one-pager | horizontal-scroll band | tropical vivid | Rozha One + Urbanist | grid tile | staggered letter-by-letter headline | education / research & archives | wry editorial | audience | alphanumeric / initialism |
+| 2027-01-07 | multi-page | neo-brutalist masonry | oxblood & brass luxe | Bodoni Moda + Tenor Sans | inline process demo | progressive blur focus-pull | maritime / logistics & freight | intimate artisan | scale | X & Y (noun pair) |
+| 2027-01-08 | dense one-pager | cinematic full-bleed canvas | mid-century desert modern | Jost + Bitter | masked type fill | magnetic proximity cursor element | repair / restoration & salvage | sharp industrial | collaboration | The + noun-phrase |
+| 2027-01-09 | landing | ultra-minimal full-bleed | nordic daylight | Onest + Literata | footer ambient | scroll-velocity marquee skew | agriculture / land & food production | playful provocateur | geography / base | single invented or uncommon word |
 
 ## Anti-repetition state (paste into STEP 0)
 
-Computed 2026-11-23 from the 105 sites below, newest first. Used only when today's date is not in the schedule.
+Computed 2026-12-27 from the 116 sites below, newest first. Used only when today's date is not in the schedule.
 
 ```text
 BANNED layout families (used in the last 8 sites):
-brutalist stacked, overlapping card-stack, sticky-rail + content, diagonal-cut, terminal / data-readout, index / ledger, split-screen scroll, neo-brutalist masonry
+diagonal-cut, modular grid-break collage, index / ledger, horizontal-scroll band, bento, ultra-minimal full-bleed, editorial magazine, neo-brutalist masonry
 
-Style rotation: cycle 1, 12/14 built. Every 14 sites use all 14 families once.
+Style rotation: cycle 2, 9/14 built. Every 14 sites use all 14 families once.
 Still to come this cycle, in planned order. Take the first one that is not marked "not yet":
-oxblood & brass luxe, riso spot-ink
+industrial safety-signage, acid tech on paper, tropical vivid, candy pop maximal, mineral pastel
 
 BANNED style families (used this cycle, or in the last 7 sites):
-candy pop maximal, acid tech on paper, industrial safety-signage, botanical plate, mineral pastel, nordic daylight, noir monochrome film, mid-century desert modern, folk pattern craft, tropical vivid, swiss international, cyanotype blueprint
+riso spot-ink, botanical plate, oxblood & brass luxe, folk pattern craft, noir monochrome film, cyanotype blueprint, nordic daylight, mid-century desert modern, swiss international
 
 BANNED video placements (used in the last 8 sites):
-masked type fill, hover reveal, split panel, hero background, grid tile, modal feature, sticky rail loop, inline process demo
+masked type fill, section transition band, hover reveal, marquee strip, grid tile, hero background, hero inset frame, modal feature
 
 BANNED signature effects (used in the last 9 sites):
-staggered letter-by-letter headline, progressive blur focus-pull, sticky section pinning with cross-fade, scroll-velocity marquee skew, scroll-driven clip-path wipe, text scramble decode on reveal, animated SVG line-draw, numeric counter roll-up, CSS 3D card tilt
+staggered letter-by-letter headline, progressive blur focus-pull, sticky section pinning with cross-fade, text scramble decode on reveal, scroll-driven clip-path wipe, animated SVG line-draw, CSS 3D card tilt, numeric counter roll-up, magnetic proximity cursor element
 
 BANNED fonts (used in the last 6 sites):
-Bagel Fat One, Nunito, Funnel Display, Funnel Sans, Fragment Mono, Atkinson Hyperlegible, Major Mono Display, Cormorant, Mulish, JetBrains Mono, Wix Madefor Text, Young Serif, Nunito Sans, Spectral
+Bricolage Grotesque, DM Mono, Libre Caslon Display, Libre Franklin, DM Sans, DM Serif Display, Cabin, Zilla Slab, Libre Caslon Text, Six Caps, Saira, Spline Sans Mono
 
 BANNED fonts (overused: 3+ of the last 20 sites):
-Chivo
+(none recorded yet)
 
 Recent palette bases (ground|primary, last 3) — do not reproduce:
-light-warm|red, light|pale-green, dark-blue|pale
+light-warm|blue, light-green|ink-green, dark-warm|red
 
 Recent palette signatures (ground|primary|accent, last 6) — do not reproduce:
-light-warm|red|blue, light|pale-green|neutral, dark-blue|pale|red, light-green|ink-green|red, light-green|ink-violet|orange, light|cyan|red
+light-warm|blue|pink, light-green|ink-green|pink, dark-warm|red|orange, mid-red|pale-warm|orange, dark|pale|red, dark-blue|pale-blue|orange
 
 Layout usage, last 25 sites (frequency cap: max 5):
-overlapping card-stack: 4
-brutalist stacked: 3
-neo-brutalist masonry: 3
-kinetic ticker / marquee bands: 2
-sticky-rail + content: 2
-terminal / data-readout: 2
+diagonal-cut: 2
+editorial magazine: 2
+horizontal-scroll band: 2
+index / ledger: 2
+modular grid-break collage: 2
+neo-brutalist masonry: 2
+overlapping card-stack: 2
+ultra-minimal full-bleed: 2
 asymmetric split: 1
 bento: 1
+brutalist stacked: 1
 cinematic full-bleed canvas: 1
-diagonal-cut: 1
-editorial magazine: 1
-horizontal-scroll band: 1
-index / ledger: 1
+kinetic ticker / marquee bands: 1
+layered-parallax: 1
 split-screen scroll: 1
-ultra-minimal full-bleed: 1
+sticky-rail + content: 1
+terminal / data-readout: 1
 
 ```
 
@@ -82,6 +84,17 @@ ultra-minimal full-bleed: 1
 
 | slug | title | layout-family | style-family | palette | fonts | video-placement | signature-effect | created |
 |------|-------|---------------|--------------|---------|-------|-----------------|------------------|---------|
+| n-17-reedworks | N-17 Reedworks | diagonal-cut | riso spot-ink | light-warm\|blue\|pink | Bricolage Grotesque + DM Mono | masked type fill | staggered letter-by-letter headline | 2026-12-27 |
+| a3-out | A3-OUT | modular grid-break collage | botanical plate | light-green\|ink-green\|pink | Libre Caslon Display + Libre Franklin | section transition band | progressive blur focus-pull | 2026-12-19 |
+| m-900 | M-900 | index / ledger | oxblood & brass luxe | dark-warm\|red\|orange | DM Sans + DM Serif Display | hover reveal | sticky section pinning with cross-fade | 2026-12-18 |
+| sanastrigil | SanaStrigil | horizontal-scroll band | folk pattern craft | mid-red\|pale-warm\|orange | Cabin + Zilla Slab | marquee strip | text scramble decode on reveal | 2026-12-18 |
+| the-quiet-ledger | The Quiet Ledger | bento | noir monochrome film | dark\|pale\|red | Libre Caslon Text + Six Caps | grid tile | scroll-driven clip-path wipe | 2026-12-15 |
+| peat-and-pollen | Peat & Pollen | ultra-minimal full-bleed | cyanotype blueprint | dark-blue\|pale-blue\|orange | Saira + Spline Sans Mono | hero background | animated SVG line-draw | 2026-12-05 |
+| dulse-and-whey | Dulse & Whey | editorial magazine | nordic daylight | light\|cyan\|red | Nunito Sans + Spectral | hero inset frame | CSS 3D card tilt | 2026-11-29 |
+| caliche | Caliche | neo-brutalist masonry | mid-century desert modern | light-warm\|teal\|orange | Hepta Slab + Outfit | modal feature | numeric counter roll-up | 2026-11-28 |
+| peglow | PegLow | asymmetric split | swiss international | light\|ink\|red | Archivo + Archivo Narrow | inline process demo | magnetic proximity cursor element | 2026-11-26 |
+| rule-and-trammel | Rule & Trammel | layered-parallax | riso spot-ink | light-warm\|blue\|pink | Bricolage Grotesque + DM Mono | footer ambient | drifting grain overlay | 2026-11-25 |
+| kedgelet | Kedgelet | modular grid-break collage | oxblood & brass luxe | dark-warm\|red\|orange | Gantari + Prata | section transition band | masked scroll-through type | 2026-11-23 |
 | cardiff-kerb-gully | Cardiff Kerb-Gully & Bollard Works | brutalist stacked | candy pop maximal | light-warm\|red\|blue | Bagel Fat One + Nunito | masked type fill | staggered letter-by-letter headline | 2026-11-18 |
 | ig-84 | IG-84 | overlapping card-stack | acid tech on paper | light\|pale-green\|neutral | Funnel Display + Funnel Sans + Fragment Mono | hover reveal | progressive blur focus-pull | 2026-11-09 |
 | compass-and-crowbar | Compass & Crowbar | sticky-rail + content | industrial safety-signage | dark-blue\|pale\|red | Atkinson Hyperlegible + Major Mono Display | split panel | sticky section pinning with cross-fade | 2026-11-06 |
@@ -192,29 +205,31 @@ ultra-minimal full-bleed: 1
 
 Replace the fenced slug list in your external Variety Engine **Roster** section with:
 ```
-78-north-supply, abyssal-crust-vaults, abyssal-data-recovery, abyssal-hardware,
+78-north-supply, a3-out, abyssal-crust-vaults, abyssal-data-recovery, abyssal-hardware,
 aegir-thermal-lugger, apex-altitude-lab, apiary-mesh-kinetics, archive-arcade,
 aseptic-cellars, ash-07-studio, astrolabe-treks, backhaul-field-co, brimstone-basalt,
-cardiff-kerb-gully, cedar-and-salt, centrifugal-larder, codex-parallax,
+caliche, cardiff-kerb-gully, cedar-and-salt, centrifugal-larder, codex-parallax,
 compass-and-crowbar, copper-cloche, cryotex-isolates, culvertrak, deep-crust-mycelial,
-defilade, dentdale-orthotic-castworks, drogue-and-crate, drosera-vault, flashcore,
-forge-and-fallow, forge-and-feather, gigaglyph, gimbal-and-hoist,
+defilade, dentdale-orthotic-castworks, drogue-and-crate, drosera-vault, dulse-and-whey,
+flashcore, forge-and-fallow, forge-and-feather, gigaglyph, gimbal-and-hoist,
 glaciermesh-infrastructure, govan-cold-stitch-marine-salvage, grainfold, halcyon-tare,
 halyard-and-hemp-sailmakers, harp-and-hawser, hearth-and-anvil, hull-and-hem-sailmenders,
 hverir-hearth, ig-84, imperivm-spqr, isocline-preservation, k-44-ordnance-canvas,
 k-92-maritime-victualling, k9-kinetic-recovery, kajak-lauget, karoo-brass-and-glass,
-katabatic-shelters, kestrel-heavy, knot-and-westerly, leafbind, lithic-fibre-dynamics,
-lithic-resonance, litho-acoustic-labs, lock-and-sluice, lv-74-marine-apothecary,
-m-28-lugger-and-loom-guild, magnaloom, mantlecut-geology, marion-fissure,
-marrow-and-manifold, mash-and-manifold, megabivvy, monolith-somatic, nadir-quartzware,
-nepenthes-forge, null-state-cryogenics, oxide-and-tide, patch-parcel, pellucid,
-pellucid-memory, pentland-acoustic-telemetry-works, sarek-bark-gear, scionbind,
-signal-and-silo, siloshield-capping-solutions, siloshield-dynamics, spiretrace,
-stake-and-bind, stave-and-hoops, sub-lithic-seals, sub-litho-kinetic, substratum-signals,
-tendonforge, the-brass-and-thistle, the-cryo-biome-crypt, the-cryo-pelagic-cell,
-the-fenland-yeast-guild, the-hardpan-outfitter, the-midnight-forager,
-the-outer-isles-kelp-weave-guild, the-pit-roast-hearthwrights, the-road-roller-press,
-the-salt-barrow-malt-shieling, the-slate-and-chisel, the-sub-oolite-salt-cellar,
-the-sub-solway-bismuth-foundries, the-tidal-vault, trace-and-tungsten, tracemend,
-uhv-74-precision, vapour-and-vault, verdigris-and-salt, xenon-arc
+katabatic-shelters, kedgelet, kestrel-heavy, knot-and-westerly, leafbind,
+lithic-fibre-dynamics, lithic-resonance, litho-acoustic-labs, lock-and-sluice,
+lv-74-marine-apothecary, m-28-lugger-and-loom-guild, m-900, magnaloom, mantlecut-geology,
+marion-fissure, marrow-and-manifold, mash-and-manifold, megabivvy, monolith-somatic,
+n-17-reedworks, nadir-quartzware, nepenthes-forge, null-state-cryogenics, oxide-and-tide,
+patch-parcel, peat-and-pollen, peglow, pellucid, pellucid-memory,
+pentland-acoustic-telemetry-works, rule-and-trammel, sanastrigil, sarek-bark-gear,
+scionbind, signal-and-silo, siloshield-capping-solutions, siloshield-dynamics,
+spiretrace, stake-and-bind, stave-and-hoops, sub-lithic-seals, sub-litho-kinetic,
+substratum-signals, tendonforge, the-brass-and-thistle, the-cryo-biome-crypt,
+the-cryo-pelagic-cell, the-fenland-yeast-guild, the-hardpan-outfitter,
+the-midnight-forager, the-outer-isles-kelp-weave-guild, the-pit-roast-hearthwrights,
+the-quiet-ledger, the-road-roller-press, the-salt-barrow-malt-shieling,
+the-slate-and-chisel, the-sub-oolite-salt-cellar, the-sub-solway-bismuth-foundries,
+the-tidal-vault, trace-and-tungsten, tracemend, uhv-74-precision, vapour-and-vault,
+verdigris-and-salt, xenon-arc
 ```
