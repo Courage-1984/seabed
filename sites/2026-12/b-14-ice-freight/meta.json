@@ -1,0 +1,21 @@
+{
+  "title": "B-14 Ice Freight",
+  "blurb": "Four PC6 ice-class coasters linking Karlstad to Gothenburg through six Trollhätte Canal locks year-round.",
+  "hero": "assets/b-14-ice-freight-hero-hull.webp",
+  "layoutFamily": "kinetic ticker / marquee bands",
+  "styleFamily": "acid tech on paper",
+  "tone": "terse military",
+  "sector": "maritime / logistics & freight",
+  "tags": [
+    "freight",
+    "harbour",
+    "cold-chain"
+  ],
+  "created": "2026-12-28",
+  "wordFloor": 1100,
+  "videoPlacement": "footer ambient",
+  "signatureEffect": "scroll-velocity marquee skew",
+  "standard": "v2",
+  "video": "assets/b-14-ice-freight-footer-ambient.webm",
+  "qa": "v2-pass"
+}

@@ -1,0 +1,504 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kajang — Fruit-Stained Linen &amp; Matched Stoneware</title>
+  <meta name="description" content="Fruit-stained linen and matched stoneware made by two studios sharing one recipe card.">
+  <meta property="og:title" content="Kajang — Fruit-Stained Linen &amp; Matched Stoneware">
+  <meta property="og:description" content="Fruit-stained linen and matched stoneware made by two studios sharing one recipe card.">
+  <meta property="og:image" content="./assets/kajang-hero-tabletop.webp">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Rozha+One&amp;family=Urbanist:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js" defer=""></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Kajang home">
+        <img src="./assets/favicon.svg" alt="" width="32" height="32" class="brand-mark" loading="lazy">
+        <span class="brand-name">Kajang</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <ul class="nav-list">
+          <li><a href="#shared-recipe">Our Recipe</a></li>
+          <li><a href="#collection">Batch 14</a></li>
+          <li><a href="#dye-bath-process">Dye Vat</a></li>
+          <li><a href="#reviews">Reviews</a></li>
+          <li><a href="#faq">Care &amp; FAQ</a></li>
+          <li><a href="#reserve">Reserve</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="bag-trigger" id="bag-trigger" aria-haspopup="dialog" aria-controls="bag-dialog" aria-expanded="false">
+          <span class="bag-label">Bag</span>
+          <span class="bag-count" id="bag-count">0</span>
+        </button>
+
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open menu">
+          <span class="nav-toggle-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer (focus-trapped, Escape returns focus to trigger) -->
+  <div class="drawer-backdrop" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation" hidden="">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <span class="drawer-title">Kajang · Batch 14</span>
+        <button type="button" class="icon-close-btn" id="mobile-nav-close" aria-label="Close navigation menu">
+          Close
+        </button>
+      </div>
+      <nav aria-label="Mobile links">
+        <ul class="drawer-links">
+          <li><a href="#shared-recipe" class="drawer-link">Our Recipe</a></li>
+          <li><a href="#collection" class="drawer-link">Batch 14</a></li>
+          <li><a href="#dye-bath-process" class="drawer-link">Dye Vat</a></li>
+          <li><a href="#reviews" class="drawer-link">Reviews</a></li>
+          <li><a href="#faq" class="drawer-link">Care &amp; FAQ</a></li>
+          <li><a href="#reserve" class="drawer-link">Reserve Batch 15</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Live Client-Side Bag Dialog (focus-trapped, Escape returns focus to trigger) -->
+  <div class="drawer-backdrop" id="bag-dialog" role="dialog" aria-modal="true" aria-labelledby="bag-dialog-title" hidden="">
+    <div class="drawer-panel bag-panel">
+      <div class="drawer-head">
+        <h2 class="drawer-title" id="bag-dialog-title">Your Batch 14 Bag</h2>
+        <button type="button" class="icon-close-btn" id="bag-dialog-close" aria-label="Close bag summary">
+          Close
+        </button>
+      </div>
+      <div class="bag-body" id="bag-items-container">
+        <p class="bag-empty">Your table bag is empty. Pick a dyed cloth or stoneware piece from Batch 14 below.</p>
+      </div>
+      <div class="bag-footer">
+        <div class="bag-total-row">
+          <span>Estimated total</span>
+          <strong id="bag-subtotal" class="tabular-nums">£0</strong>
+        </div>
+        <p class="bag-note">Small-batch studio orders are confirmed by lot card — no card charged on this preview.</p>
+        <a href="#reserve" class="btn btn-primary bag-cta" id="bag-reserve-link">Reserve these pieces</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Section 01: Hero -->
+    <section class="hero" id="top" aria-labelledby="hero-heading">
+      <div class="hero-media" aria-hidden="true">
+        <img src="./assets/kajang-hero-tabletop.webp" alt="Hibiscus-dyed cotton runner beside ripe mangoes, palm leaves, and a glazed stoneware bowl." width="1280" height="720" fetchpriority="high" class="hero-img">
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <p class="hero-brand-signal">Kajang · Penang × Bristol</p>
+        <h1 id="hero-heading" class="hero-title">Tableware stained with wet-market hibiscus and ripe mango peel.</h1>
+        <p class="hero-subhead">Two small studios—weavers in Penang and potters in Bristol—turning discarded fruit trimmings into matched dining sets.</p>
+        <p class="hero-intro">Most bright kitchen linen gets its colour from synthetic vats that wash flat after one summer. Kajang works the opposite way, boiling leftover hibiscus calyx, turmeric root, and mango skin behind George Town stalls before mailing the swatch to a kiln yard in Bristol. Every piece ships as a numbered dye-lot pair so your bowls and cloth actually belong on the same table.</p>
+        <div class="hero-actions">
+          <a href="#collection" class="btn btn-primary">Shop batch 14</a>
+          <a href="#dye-bath-process" class="btn btn-secondary">See dye process</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Organic dye-lot ribbon leading from Hero into Flagship -->
+    <div class="batch-ribbon" id="batch-ribbon" aria-hidden="true">
+      <div class="batch-ribbon-track">
+        <span class="ribbon-item">LOT 14-HB · HIBISCUS CALYX · 1,220°C STONEWARE · PENANG × BRISTOL · 340 PIECES</span>
+        <span class="ribbon-item">LOT 14-HB · HIBISCUS CALYX · 1,220°C STONEWARE · PENANG × BRISTOL · 340 PIECES</span>
+        <span class="ribbon-item">LOT 14-HB · HIBISCUS CALYX · 1,220°C STONEWARE · PENANG × BRISTOL · 340 PIECES</span>
+        <span class="ribbon-item">LOT 14-HB · HIBISCUS CALYX · 1,220°C STONEWARE · PENANG × BRISTOL · 340 PIECES</span>
+      </div>
+    </div>
+
+    <!-- Section 02: Flagship (§4a verbatim) -->
+    <section class="section flagship-section" id="shared-recipe" aria-labelledby="flagship-heading">
+      <div class="container">
+        <div class="flagship-stack reveal">
+          <div class="flagship-underlay flagship-underlay--back" aria-hidden="true"></div>
+          <div class="flagship-underlay flagship-underlay--mid" aria-hidden="true"></div>
+          <article class="flagship-card">
+            <p class="section-kicker">Shared Pigment Card · Est. 2021</p>
+            <h2 id="flagship-heading" class="section-title">One Swatch, Two Workshops</h2>
+            <div class="prose-body">
+              <p>In Penang, Mei-Ling and her aunt buy bruised calyx and peeled mango skins after the afternoon fruit stalls pack down. They simmer each basket in rainwater and alum until the cotton canvas drinks up a deep berry or warm marigold stain, then hang every length along the lane to cure in humid shade.</p>
+              <p>One dried swatch travels by post to St Werburghs, Bristol, where potter Owen tests iron, copper, and wood-ash slips until a 1,220°C stoneware glaze answers the cloth tone. When both pieces sit side by side under daylight, you can tell they grew from the same batch.</p>
+              <p>Because natural pigment shifts with rain and ripeness, Batch 14 stops at 340 pieces total. The reds soften slightly after a dozen cold washes; the bowls stay glossy forever.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: Batch 14 Collection Deck (Signature overlapping card-stack) -->
+    <section class="section collection-section" id="collection" aria-labelledby="collection-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">Numbered Dye-Lot Release · 340 Pieces Total</p>
+          <h2 id="collection-heading" class="section-title">Batch 14 / On the Table</h2>
+          <p class="section-lead">Four matched pieces stamped with the Penang dye-lot number and Bristol kiln curve. Step through the stacked deck below or tap any peeking card to bring it forward.</p>
+        </header>
+
+        <p id="bag-live-status" class="sr-only" aria-live="polite"></p>
+
+        <div class="deck-shell reveal" id="collection-deck" data-active="0">
+          <div class="deck-stage" role="region" aria-label="Batch 14 overlapping product card stack">
+            <!-- Card 1 -->
+            <article class="deck-card" data-index="0" data-sku="hibiscus-runner" data-name="Hibiscus Market Runner" data-price="68">
+              <div class="deck-card-media leaf-mask-a">
+                <img src="./assets/kajang-hibiscus-runner.webp" alt="Folded hibiscus-dyed cotton runner laid over green banana leaves." width="960" height="720" loading="lazy">
+              </div>
+              <div class="deck-card-body">
+                <div class="deck-meta-row">
+                  <span class="lot-code">LOT 14-HB</span>
+                  <span class="piece-price tabular-nums">£68</span>
+                </div>
+                <h3 class="deck-card-title">Hibiscus Market Runner</h3>
+                <p class="deck-card-spec">42 × 220 cm · 240 gsm unbleached cotton · dried hibiscus calyx &amp; alum mordant</p>
+                <p class="deck-card-copy">Woven with a slightly slubbed weft so the roselle bath settles unevenly into the yarn, leaving berry-red depth along the selvedge and twin-stitched ends.</p>
+                <div class="deck-card-actions">
+                  <button type="button" class="btn btn-primary add-to-bag-btn" data-add-sku="hibiscus-runner">Add to bag</button>
+                  <span class="stock-note">82 woven in Batch 14</span>
+                </div>
+              </div>
+              <div class="deck-card-edge" aria-hidden="true">
+                <span class="edge-lot">LOT 14-HB</span>
+                <span class="edge-name">Hibiscus Market Runner · £68</span>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="deck-card" data-index="1" data-sku="mango-napkins" data-name="Mango-Peel Napkin Set (4)" data-price="46">
+              <div class="deck-card-media leaf-mask-b">
+                <img src="./assets/kajang-mango-napkins.webp" alt="Stack of four mango-dyed cotton napkins tied with natural twine." width="960" height="720" loading="lazy">
+              </div>
+              <div class="deck-card-body">
+                <div class="deck-meta-row">
+                  <span class="lot-code">LOT 14-MG</span>
+                  <span class="piece-price tabular-nums">£46</span>
+                </div>
+                <h3 class="deck-card-title">Mango-Peel Napkin Set (4)</h3>
+                <p class="deck-card-spec">45 × 45 cm · hand-rolled hem · crushed mango skin &amp; iron modifier</p>
+                <p class="deck-card-copy">Four generous supper napkins steeped first in oak-gall tannin, then simmered with afternoon mango peel trimmings and a pinch of ferrous sulphate for warm saffron depth.</p>
+                <div class="deck-card-actions">
+                  <button type="button" class="btn btn-primary add-to-bag-btn" data-add-sku="mango-napkins">Add to bag</button>
+                  <span class="stock-note">96 sets in Batch 14</span>
+                </div>
+              </div>
+              <div class="deck-card-edge" aria-hidden="true">
+                <span class="edge-lot">LOT 14-MG</span>
+                <span class="edge-name">Mango-Peel Napkin Set (4) · £46</span>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="deck-card" data-index="2" data-sku="fruit-bowl" data-name="Footed Fruit Bowl" data-price="54">
+              <div class="deck-card-media leaf-mask-c">
+                <img src="./assets/kajang-fruit-bowl.webp" alt="Handmade stoneware fruit bowl with hibiscus-pink rim filled with passionfruit." width="960" height="720" loading="lazy">
+              </div>
+              <div class="deck-card-body">
+                <div class="deck-meta-row">
+                  <span class="lot-code">LOT 14-FB</span>
+                  <span class="piece-price tabular-nums">£54</span>
+                </div>
+                <h3 class="deck-card-title">Footed Fruit Bowl</h3>
+                <p class="deck-card-spec">26 cm diameter · speckled stoneware · 1,220°C hibiscus-ash rim glaze</p>
+                <p class="deck-card-copy">Thrown on the wheel in St Werburghs with a tall trimmed foot ring. Copper-red ash glaze breaks warmly around the lip over a dark iron-bearing interior well.</p>
+                <div class="deck-card-actions">
+                  <button type="button" class="btn btn-primary add-to-bag-btn" data-add-sku="fruit-bowl">Add to bag</button>
+                  <span class="stock-note">84 fired in Batch 14</span>
+                </div>
+              </div>
+              <div class="deck-card-edge" aria-hidden="true">
+                <span class="edge-lot">LOT 14-FB</span>
+                <span class="edge-name">Footed Fruit Bowl · £54</span>
+              </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="deck-card" data-index="3" data-sku="annatto-platter" data-name="Annatto Serving Platter" data-price="72">
+              <div class="deck-card-media leaf-mask-d">
+                <img src="./assets/kajang-annatto-platter.webp" alt="Handmade oval stoneware platter with warm amber-marigold glaze." width="960" height="720" loading="lazy">
+              </div>
+              <div class="deck-card-body">
+                <div class="deck-meta-row">
+                  <span class="lot-code">LOT 14-AP</span>
+                  <span class="piece-price tabular-nums">£72</span>
+                </div>
+                <h3 class="deck-card-title">Annatto Serving Platter</h3>
+                <p class="deck-card-spec">34 cm oval · oven-safe stoneware · 1,220°C warm marigold slip glaze</p>
+                <p class="deck-card-copy">Slab-built oval platter glazed to answer our mango and annatto textiles. Holds a whole roast squash or platter of grilled fish straight from a warming oven to the table.</p>
+                <div class="deck-card-actions">
+                  <button type="button" class="btn btn-primary add-to-bag-btn" data-add-sku="annatto-platter">Add to bag</button>
+                  <span class="stock-note">78 fired in Batch 14</span>
+                </div>
+              </div>
+              <div class="deck-card-edge" aria-hidden="true">
+                <span class="edge-lot">LOT 14-AP</span>
+                <span class="edge-name">Annatto Serving Platter · £72</span>
+              </div>
+            </article>
+          </div>
+
+          <div class="deck-controls" aria-label="Deck controls">
+            <button type="button" class="btn btn-deck" id="deck-prev" aria-label="Previous piece">
+              Previous piece
+            </button>
+
+            <div class="deck-pips" role="tablist" aria-label="Select Batch 14 piece">
+              <button type="button" class="deck-pip is-active" role="tab" aria-selected="true" data-go-index="0">01</button>
+              <button type="button" class="deck-pip" role="tab" aria-selected="false" data-go-index="1">02</button>
+              <button type="button" class="deck-pip" role="tab" aria-selected="false" data-go-index="2">03</button>
+              <button type="button" class="deck-pip" role="tab" aria-selected="false" data-go-index="3">04</button>
+            </div>
+
+            <button type="button" class="btn btn-deck" id="deck-next" aria-label="Next piece">
+              Next piece
+            </button>
+          </div>
+
+          <div class="deck-footer-cta">
+            <a href="#reserve" class="btn btn-secondary">Reserve full set</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Inline Dye-Bath Process Demo (inline process demo video slot) -->
+    <section class="section process-section" id="dye-bath-process" aria-labelledby="process-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">George Town Lane Vat · Recipe 14-HB</p>
+          <h2 id="process-heading" class="section-title">Inside the Dye Vat</h2>
+          <p class="section-lead">No pigment powder from a drum. Every litre starts as wet-market fruit trimmings simmered slowly in collected rainwater before a single metre of canvas goes in.</p>
+        </header>
+
+        <div class="vat-stage-wrap reveal">
+          <div class="organic-blob blob-mango" aria-hidden="true"></div>
+          <div class="organic-blob blob-hibiscus" aria-hidden="true"></div>
+
+          <figure class="vat-player-card">
+            <div class="vat-media-frame" id="vat-media-frame">
+              <video
+                class="vat-video"
+                id="vat-video"
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="./assets/kajang-inline-process-demo-poster.webp"
+                width="1280"
+                height="720"
+                aria-label="Wooden bamboo tongs lifting wet crimson hibiscus-dyed cotton cloth from a steaming enamel dye pot beside tropical banana leaves and stoneware test jars."
+              >
+                <source src="./assets/kajang-inline-process-demo.webm" type="video/webm">
+                <source src="./assets/kajang-inline-process-demo.mp4" type="video/mp4">
+              </video>
+              <div class="vat-frame-scrim" aria-hidden="true"></div>
+              <button type="button" class="vat-play-toggle" id="vat-play-toggle" aria-pressed="true">
+                Pause dye vat
+              </button>
+            </div>
+            <figcaption class="vat-caption">
+              Simmering dried hibiscus calyx at 85°C for 45 minutes before the first cotton dip — George Town lane vat
+            </figcaption>
+          </figure>
+        </div>
+
+        <ol class="recipe-steps reveal" aria-label="Three-step collaborative dye and glaze workflow">
+          <li class="recipe-step-card">
+            <span class="step-num tabular-nums">01</span>
+            <h3 class="step-title">Gather peel</h3>
+            <p class="step-copy">At 4 p.m. behind Lebuh Armenian, Mei-Ling collects bruised roselle calyces, ripe mango skins, and cut turmeric ends before stall sweep-down.</p>
+          </li>
+          <li class="recipe-step-card">
+            <span class="step-num tabular-nums">02</span>
+            <h3 class="step-title">Boil &amp; mordant</h3>
+            <p class="step-copy">Unbleached 240 gsm cotton is scoured in oak-gall tannin and alum, then steeped in 85°C rainwater infusion and shade-cured in humid air.</p>
+          </li>
+          <li class="recipe-step-card">
+            <span class="step-num tabular-nums">03</span>
+            <h3 class="step-title">Match stoneware glaze</h3>
+            <p class="step-copy">A cured cloth clipping flies to St Werburghs, where Owen blends wood-ash, iron, and copper test tiles until the 1,220°C reduction firing matches under daylight.</p>
+          </li>
+        </ol>
+
+        <div class="section-cta-row reveal">
+          <a href="#faq" class="btn btn-secondary">Read care notes</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Care, Reviews & Batch Proof (overlapping stacked slips) -->
+    <section class="section reviews-section" id="reviews" aria-labelledby="reviews-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">Daily Table Wear</p>
+          <h2 id="reviews-heading" class="section-title">Around Real Tables</h2>
+          <p class="batch-stat-line">340 pieces per seasonal release · 94% repeat lot buyers · £0 synthetic dye</p>
+        </header>
+
+        <div class="review-stack">
+          <blockquote class="review-slip review-slip--one reveal">
+            <p class="review-quote">“We run fourteen covers a night off two long tables, so our Batch 12 hibiscus runners get cold-washed every Sunday. Ten months in they have mellowed into a rich plum-berry that still matches the rims on our fruit bowls.”</p>
+            <footer class="review-author">
+              <strong>Priya Nair</strong> — Supper-club host, Brixton
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-slip review-slip--two reveal">
+            <p class="review-quote">“The mango napkins carry real weight in the hand—nothing like thin restaurant squares—and the annatto platter comes straight out of our proving oven warm enough to hold flatbreads through service.”</p>
+            <footer class="review-author">
+              <strong>Tomos Pritchard</strong> — Sourdough baker, Falmouth
+            </footer>
+          </blockquote>
+
+          <blockquote class="review-slip review-slip--three reveal">
+            <p class="review-quote">“Having the actual dye-lot number stamped under the bowl foot makes it feel like two real kitchens collaborated on my dinner table. Even tomato oil lifted cleanly with gentle soap.”</p>
+            <footer class="review-author">
+              <strong>Fiona MacLeod</strong> — Home cook, Edinburgh
+            </footer>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Batch FAQ -->
+    <section class="section faq-section" id="faq" aria-labelledby="faq-heading">
+      <div class="container">
+        <header class="section-header reveal">
+          <p class="section-kicker">Honest Material Care</p>
+          <h2 id="faq-heading" class="section-title">Wash, Glaze &amp; Postage</h2>
+          <p class="section-lead">Straight answers on botanical colour shifts, stoneware heat limits, and how parcels leave our Bristol yard.</p>
+        </header>
+
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary class="faq-summary">Does the hibiscus dye run or fade in the wash?</summary>
+            <div class="faq-answer">
+              <p>Every metre is pre-treated with oak-gall tannin and alum so the pigment binds tightly into the 240 gsm cotton fibres. Wash cold at 30°C with a pH-neutral liquid soap and dry in shade rather than direct midday sun. Expect the sharpest crimson to soften gradually into a warmer plum-berry over a dozen washes—that living shift is normal for real roselle calyx.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Can the stoneware bowls and platters go in the dishwasher or oven?</summary>
+            <div class="faq-answer">
+              <p>All Bristol pieces are vitrified at 1,220°C in reduction, so they are fully food-safe and happy on a gentle dishwasher cycle. Handwashing in warm soapy water keeps the wood-ash satin rim looking sharpest over decades. The Annatto Serving Platter is oven-safe up to 200°C as long as it warms up gradually with the oven rather than moving straight from the fridge onto a hot shelf.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">How quickly do parcels ship from Bristol, and do you post abroad?</summary>
+            <div class="faq-answer">
+              <p>Finished textiles arrive from George Town in consolidated sea-and-rail crates, so every Batch 14 order packs together from our St Werburghs yard within three working days. UK tracked postage takes two days in moulded pulp sleeves with zero plastic bubble wrap. We also ship to EU, North American, and Malaysian addresses via tracked courier in five to nine working days.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">Will Batch 14 match pieces I bought from an earlier release?</summary>
+            <div class="faq-answer">
+              <p>Within Batch 14 every textile and glazed bowl shares the exact same swatch card, so runners and stoneware ordered together match closely under natural daylight. Between harvests, monsoon rainfall and mango ripeness nudge the dye bath slightly warmer or deeper. Older lots still sit happily alongside new ones as a tonal family rather than a factory Pantone clone.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-summary">What happens if a bowl arrives chipped or cracked in transit?</summary>
+            <div class="faq-answer">
+              <p>We hold back twelve spare stoneware pieces from every 340-piece firing strictly for postal breakages. Email a quick phone photo of the box and damaged piece within seven days of delivery, and Owen will dispatch a matched replacement from the Batch 14 reserve at no cost. If the reserve runs dry, we refund the piece in full on the spot.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 07: Reserve a Lot & Twin-Studio Footer -->
+    <section class="section reserve-section" id="reserve" aria-labelledby="reserve-heading">
+      <div class="container">
+        <div class="reserve-stack reveal">
+          <div class="reserve-underlay" aria-hidden="true"></div>
+          <div class="reserve-card">
+            <p class="section-kicker">Next Harvest · 340 Pieces</p>
+            <h2 id="reserve-heading" class="section-title">Catch Batch 15</h2>
+            <p class="reserve-intro">Small runs sell out between harvests. Leave your address for one plain email the morning the Bristol kiln cools—never weekly promos.</p>
+
+            <form class="reserve-form" id="reserve-form" novalidate="">
+              <div class="form-field">
+                <label for="reserve-email" class="form-label">Email address</label>
+                <input type="email" id="reserve-email" name="email" autocomplete="email" placeholder="cook@example.co.uk" required="" class="form-control">
+              </div>
+
+              <div class="form-field">
+                <label for="reserve-pref" class="form-label">Preferred release</label>
+                <select id="reserve-pref" name="preference" class="form-control">
+                  <option value="Complete Table Set">Complete Table Set</option>
+                  <option value="Textiles Only">Textiles Only</option>
+                  <option value="Stoneware Only">Stoneware Only</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary form-submit">Join lot list</button>
+              <p class="form-feedback" id="reserve-feedback" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand-block">
+        <a href="#top" class="brand footer-brand">
+          <img src="./assets/favicon.svg" alt="" width="30" height="30" class="brand-mark" loading="lazy">
+          <span class="brand-name">Kajang</span>
+        </a>
+        <p class="footer-tagline">Fruit-stained linen and matched stoneware made by two studios sharing one recipe card.</p>
+      </div>
+
+      <address class="footer-studios">
+        <div class="studio-block">
+          <span class="studio-label">Penang Vat</span>
+          <span>18 Lebuh Armenian, 10200 George Town</span>
+        </div>
+        <div class="studio-block">
+          <span class="studio-label">Bristol Kiln</span>
+          <span>Unit 4, Mina Road Yard, BS2 9YT</span>
+        </div>
+        <div class="studio-block">
+          <span class="studio-label">Studio Desk</span>
+          <a href="mailto:hello@kajangtable.example">hello@kajangtable.example</a>
+        </div>
+      </address>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#shared-recipe">Our Recipe</a>
+        <a href="#collection">Batch 14</a>
+        <a href="#dye-bath-process">Dye Vat</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">Care &amp; FAQ</a>
+        <a href="#reserve">Reserve</a>
+      </nav>
+
+      <p class="footer-legal">© 2026 Kajang Table Goods. Dye-lot 14-HB · Penang × Bristol.</p>
+    </div>
+  </footer>
+
+
+</body></html>

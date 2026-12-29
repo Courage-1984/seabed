@@ -2276,6 +2276,50 @@
     "siteFolder": "./sites/2026-12/a3-out"
   },
   {
+    "title": "B-14 Ice Freight",
+    "blurb": "Four PC6 ice-class coasters linking Karlstad to Gothenburg through six Trollhätte Canal locks year-round.",
+    "hero": "assets/b-14-ice-freight-hero-hull.webp",
+    "layoutFamily": "kinetic ticker / marquee bands",
+    "styleFamily": "acid tech on paper",
+    "tone": "terse military",
+    "sector": "maritime / logistics & freight",
+    "tags": [
+      "freight",
+      "harbour",
+      "cold-chain"
+    ],
+    "created": "2026-12-28",
+    "wordFloor": 1100,
+    "videoPlacement": "footer ambient",
+    "signatureEffect": "scroll-velocity marquee skew",
+    "standard": "v2",
+    "video": "assets/b-14-ice-freight-footer-ambient.webm",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/b-14-ice-freight"
+  },
+  {
+    "title": "Kajang",
+    "blurb": "Fruit-stained linen and matched stoneware made by two studios sharing one recipe card.",
+    "hero": "assets/kajang-hero-tabletop.webp",
+    "layoutFamily": "overlapping card-stack",
+    "styleFamily": "tropical vivid",
+    "tone": "warm maker",
+    "sector": "retail / e-commerce",
+    "tags": [
+      "homeware",
+      "direct-to-consumer",
+      "specialty-retail"
+    ],
+    "created": "2026-12-29",
+    "wordFloor": 650,
+    "videoPlacement": "inline process demo",
+    "signatureEffect": "drifting grain overlay",
+    "standard": "v2",
+    "video": "assets/kajang-inline-process-demo.webm",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/kajang"
+  },
+  {
     "title": "M-900",
     "blurb": "Nine hundred cubic metres of quiet plywood air, reserved for one ribcage at a time.",
     "hero": "assets/m-900-bay-hero-chiaroscuro.webp",

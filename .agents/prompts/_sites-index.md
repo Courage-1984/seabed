@@ -5,59 +5,59 @@
 
 ## Rotation schedule (paste into STEP 0)
 
-Generated 2026-12-27 from 116 sites. Valid 2026-12-27 through 2027-01-09.
+Generated 2026-12-29 from 118 sites. Valid 2026-12-29 through 2027-01-11.
 Style families rotate in equal cycles of 14: each run of 14 sites uses every family exactly once, in random order.
 Find today's UTC date and use that row **verbatim**. Rows already ban each other and every recent site.
 
 | date | architecture | layout family | style family | fonts (heading + body) | video placement | signature effect | sector | tone | twist axis | naming style |
 |------|--------------|---------------|--------------|------------------------|-----------------|------------------|--------|------|------------|--------------|
-| 2026-12-27 | landing | cinematic full-bleed canvas | industrial safety-signage | Chivo + Chivo Mono | split panel | masked scroll-through type | repair / restoration & salvage | intimate artisan | environmental constraint | portmanteau or blend |
-| 2026-12-28 | dense one-pager | kinetic ticker / marquee bands | acid tech on paper | Unbounded + Fragment Mono | footer ambient | magnetic proximity cursor element | maritime / logistics & freight | terse military | geography / base | alphanumeric / initialism |
-| 2026-12-29 | landing | overlapping card-stack | tropical vivid | Rozha One + Urbanist | inline process demo | scroll-velocity marquee skew | retail / e-commerce | warm maker | collaboration | single invented or uncommon word |
-| 2026-12-30 | multi-page | sticky-rail + content | candy pop maximal | Shrikhand + Gabarito | sticky rail loop | drifting grain overlay | trades / industrial | adventurous field | time constraint | place + trade descriptor |
-| 2026-12-31 | landing | split-screen scroll | mineral pastel | Instrument Serif + Instrument Sans | hero background | CSS 3D card tilt | creative / arts | dry expert | scale | The + noun-phrase |
-| 2027-01-01 | dense one-pager | layered-parallax | cyanotype blueprint | Sometype Mono + Barlow Semi Condensed | section transition band | animated SVG line-draw | agriculture / land & food production | calm clinical | business model / access | verb-forward or action compound |
-| 2027-01-02 | multi-page | terminal / data-readout | folk pattern craft | Alfa Slab One + Lato | hover reveal | text scramble decode on reveal | leisure / outdoors | sharp industrial | delivery / format | X & Y (noun pair) |
-| 2027-01-03 | landing | brutalist stacked | noir monochrome film | Anton + EB Garamond | marquee strip | scroll-driven clip-path wipe | tech / digital services | stoic technical | collaboration | portmanteau or blend |
-| 2027-01-04 | multi-page | bento | botanical plate | Gloock + Karla | modal feature | numeric counter roll-up | health / wellness | terse military | material / method | place + trade descriptor |
-| 2027-01-05 | landing | modular grid-break collage | industrial safety-signage | Barlow Condensed + Overpass Mono | hero inset frame | sticky section pinning with cross-fade | food / hospitality | warm maker | heritage / tradition | verb-forward or action compound |
-| 2027-01-06 | dense one-pager | horizontal-scroll band | tropical vivid | Rozha One + Urbanist | grid tile | staggered letter-by-letter headline | education / research & archives | wry editorial | audience | alphanumeric / initialism |
-| 2027-01-07 | multi-page | neo-brutalist masonry | oxblood & brass luxe | Bodoni Moda + Tenor Sans | inline process demo | progressive blur focus-pull | maritime / logistics & freight | intimate artisan | scale | X & Y (noun pair) |
-| 2027-01-08 | dense one-pager | cinematic full-bleed canvas | mid-century desert modern | Jost + Bitter | masked type fill | magnetic proximity cursor element | repair / restoration & salvage | sharp industrial | collaboration | The + noun-phrase |
-| 2027-01-09 | landing | ultra-minimal full-bleed | nordic daylight | Onest + Literata | footer ambient | scroll-velocity marquee skew | agriculture / land & food production | playful provocateur | geography / base | single invented or uncommon word |
+| 2026-12-29 | dense one-pager | split-screen scroll | industrial safety-signage | Big Shoulders Display + Martian Mono | sticky rail loop | numeric counter roll-up | agriculture / land & food production | adventurous field | collaboration | place + trade descriptor |
+| 2026-12-30 | multi-page | sticky-rail + content | candy pop maximal | Shrikhand + Gabarito | hero inset frame | magnetic proximity cursor element | trades / industrial | stoic technical | time constraint | alphanumeric / initialism |
+| 2026-12-31 | landing | cinematic full-bleed canvas | mineral pastel | Instrument Serif + Instrument Sans | split panel | masked scroll-through type | creative / arts | dry expert | scale | single invented or uncommon word |
+| 2027-01-01 | dense one-pager | layered-parallax | cyanotype blueprint | Sometype Mono + Barlow Semi Condensed | hero background | animated SVG line-draw | education / research & archives | intimate artisan | heritage / tradition | portmanteau or blend |
+| 2027-01-02 | multi-page | ultra-minimal full-bleed | noir monochrome film | Bebas Neue + Crimson Pro | modal feature | text scramble decode on reveal | repair / restoration & salvage | sharp industrial | delivery / format | X & Y (noun pair) |
+| 2027-01-03 | landing | brutalist stacked | nordic daylight | Red Hat Display + Red Hat Text | section transition band | scroll-driven clip-path wipe | tech / digital services | playful provocateur | collaboration | verb-forward or action compound |
+| 2027-01-04 | multi-page | horizontal-scroll band | oxblood & brass luxe | Bodoni Moda + Tenor Sans | marquee strip | CSS 3D card tilt | food / hospitality | terse military | material / method | The + noun-phrase |
+| 2027-01-05 | landing | modular grid-break collage | mid-century desert modern | Jost + Bitter | hover reveal | sticky section pinning with cross-fade | retail / e-commerce | warm maker | business model / access | portmanteau or blend |
+| 2027-01-06 | dense one-pager | overlapping card-stack | riso spot-ink | Rubik Mono One + Rubik | grid tile | staggered letter-by-letter headline | civic / infrastructure | wry editorial | geography / base | place + trade descriptor |
+| 2027-01-07 | multi-page | terminal / data-readout | tropical vivid | Abril Fatface + Figtree | sticky rail loop | progressive blur focus-pull | agriculture / land & food production | stoic technical | environmental constraint | X & Y (noun pair) |
+| 2027-01-08 | dense one-pager | neo-brutalist masonry | industrial safety-signage | Barlow Condensed + Overpass Mono | inline process demo | scroll-velocity marquee skew | repair / restoration & salvage | calm clinical | collaboration | The + noun-phrase |
+| 2027-01-09 | landing | bento | mineral pastel | Petrona + Golos Text | hero inset frame | magnetic proximity cursor element | education / research & archives | intimate artisan | audience | single invented or uncommon word |
+| 2027-01-10 | multi-page | editorial magazine | botanical plate | Libre Caslon Display + Libre Franklin | masked type fill | drifting grain overlay | trades / industrial | dry expert | time constraint | place + trade descriptor |
+| 2027-01-11 | landing | sticky-rail + content | candy pop maximal | Titan One + Lexend | split panel | masked scroll-through type | health / wellness | sharp industrial | scale | verb-forward or action compound |
 
 ## Anti-repetition state (paste into STEP 0)
 
-Computed 2026-12-27 from the 116 sites below, newest first. Used only when today's date is not in the schedule.
+Computed 2026-12-29 from the 118 sites below, newest first. Used only when today's date is not in the schedule.
 
 ```text
 BANNED layout families (used in the last 8 sites):
-diagonal-cut, modular grid-break collage, index / ledger, horizontal-scroll band, bento, ultra-minimal full-bleed, editorial magazine, neo-brutalist masonry
+overlapping card-stack, kinetic ticker / marquee bands, diagonal-cut, modular grid-break collage, index / ledger, horizontal-scroll band, bento, ultra-minimal full-bleed
 
-Style rotation: cycle 2, 9/14 built. Every 14 sites use all 14 families once.
+Style rotation: cycle 2, 11/14 built. Every 14 sites use all 14 families once.
 Still to come this cycle, in planned order. Take the first one that is not marked "not yet":
-industrial safety-signage, acid tech on paper, tropical vivid, candy pop maximal, mineral pastel
+industrial safety-signage, candy pop maximal, mineral pastel
 
 BANNED style families (used this cycle, or in the last 7 sites):
-riso spot-ink, botanical plate, oxblood & brass luxe, folk pattern craft, noir monochrome film, cyanotype blueprint, nordic daylight, mid-century desert modern, swiss international
+tropical vivid, acid tech on paper, riso spot-ink, botanical plate, oxblood & brass luxe, folk pattern craft, noir monochrome film, cyanotype blueprint, nordic daylight, mid-century desert modern, swiss international
 
 BANNED video placements (used in the last 8 sites):
-masked type fill, section transition band, hover reveal, marquee strip, grid tile, hero background, hero inset frame, modal feature
+inline process demo, footer ambient, masked type fill, section transition band, hover reveal, marquee strip, grid tile, hero background
 
 BANNED signature effects (used in the last 9 sites):
-staggered letter-by-letter headline, progressive blur focus-pull, sticky section pinning with cross-fade, text scramble decode on reveal, scroll-driven clip-path wipe, animated SVG line-draw, CSS 3D card tilt, numeric counter roll-up, magnetic proximity cursor element
+drifting grain overlay, scroll-velocity marquee skew, staggered letter-by-letter headline, progressive blur focus-pull, sticky section pinning with cross-fade, text scramble decode on reveal, scroll-driven clip-path wipe, animated SVG line-draw, CSS 3D card tilt
 
 BANNED fonts (used in the last 6 sites):
-Bricolage Grotesque, DM Mono, Libre Caslon Display, Libre Franklin, DM Sans, DM Serif Display, Cabin, Zilla Slab, Libre Caslon Text, Six Caps, Saira, Spline Sans Mono
+Rozha One, Urbanist, Fragment Mono, Unbounded, Bricolage Grotesque, DM Mono, Libre Caslon Display, Libre Franklin, DM Sans, DM Serif Display, Cabin, Zilla Slab
 
 BANNED fonts (overused: 3+ of the last 20 sites):
 (none recorded yet)
 
 Recent palette bases (ground|primary, last 3) — do not reproduce:
-light-warm|blue, light-green|ink-green, dark-warm|red
+dark-green|pink, light|ink, light-warm|blue
 
 Recent palette signatures (ground|primary|accent, last 6) — do not reproduce:
-light-warm|blue|pink, light-green|ink-green|pink, dark-warm|red|orange, mid-red|pale-warm|orange, dark|pale|red, dark-blue|pale-blue|orange
+dark-green|pink|orange, light|ink|lime, light-warm|blue|pink, light-green|ink-green|pink, dark-warm|red|orange, mid-red|pale-warm|orange
 
 Layout usage, last 25 sites (frequency cap: max 5):
 diagonal-cut: 2
@@ -84,6 +84,8 @@ terminal / data-readout: 1
 
 | slug | title | layout-family | style-family | palette | fonts | video-placement | signature-effect | created |
 |------|-------|---------------|--------------|---------|-------|-----------------|------------------|---------|
+| kajang | Kajang | overlapping card-stack | tropical vivid | dark-green\|pink\|orange | Rozha One + Urbanist | inline process demo | drifting grain overlay | 2026-12-29 |
+| b-14-ice-freight | B-14 Ice Freight | kinetic ticker / marquee bands | acid tech on paper | light\|ink\|lime | Fragment Mono + Unbounded | footer ambient | scroll-velocity marquee skew | 2026-12-28 |
 | n-17-reedworks | N-17 Reedworks | diagonal-cut | riso spot-ink | light-warm\|blue\|pink | Bricolage Grotesque + DM Mono | masked type fill | staggered letter-by-letter headline | 2026-12-27 |
 | a3-out | A3-OUT | modular grid-break collage | botanical plate | light-green\|ink-green\|pink | Libre Caslon Display + Libre Franklin | section transition band | progressive blur focus-pull | 2026-12-19 |
 | m-900 | M-900 | index / ledger | oxblood & brass luxe | dark-warm\|red\|orange | DM Sans + DM Serif Display | hover reveal | sticky section pinning with cross-fade | 2026-12-18 |
@@ -207,29 +209,30 @@ Replace the fenced slug list in your external Variety Engine **Roster** section 
 ```
 78-north-supply, a3-out, abyssal-crust-vaults, abyssal-data-recovery, abyssal-hardware,
 aegir-thermal-lugger, apex-altitude-lab, apiary-mesh-kinetics, archive-arcade,
-aseptic-cellars, ash-07-studio, astrolabe-treks, backhaul-field-co, brimstone-basalt,
-caliche, cardiff-kerb-gully, cedar-and-salt, centrifugal-larder, codex-parallax,
-compass-and-crowbar, copper-cloche, cryotex-isolates, culvertrak, deep-crust-mycelial,
-defilade, dentdale-orthotic-castworks, drogue-and-crate, drosera-vault, dulse-and-whey,
-flashcore, forge-and-fallow, forge-and-feather, gigaglyph, gimbal-and-hoist,
-glaciermesh-infrastructure, govan-cold-stitch-marine-salvage, grainfold, halcyon-tare,
-halyard-and-hemp-sailmakers, harp-and-hawser, hearth-and-anvil, hull-and-hem-sailmenders,
-hverir-hearth, ig-84, imperivm-spqr, isocline-preservation, k-44-ordnance-canvas,
-k-92-maritime-victualling, k9-kinetic-recovery, kajak-lauget, karoo-brass-and-glass,
-katabatic-shelters, kedgelet, kestrel-heavy, knot-and-westerly, leafbind,
-lithic-fibre-dynamics, lithic-resonance, litho-acoustic-labs, lock-and-sluice,
-lv-74-marine-apothecary, m-28-lugger-and-loom-guild, m-900, magnaloom, mantlecut-geology,
-marion-fissure, marrow-and-manifold, mash-and-manifold, megabivvy, monolith-somatic,
-n-17-reedworks, nadir-quartzware, nepenthes-forge, null-state-cryogenics, oxide-and-tide,
-patch-parcel, peat-and-pollen, peglow, pellucid, pellucid-memory,
-pentland-acoustic-telemetry-works, rule-and-trammel, sanastrigil, sarek-bark-gear,
-scionbind, signal-and-silo, siloshield-capping-solutions, siloshield-dynamics,
-spiretrace, stake-and-bind, stave-and-hoops, sub-lithic-seals, sub-litho-kinetic,
-substratum-signals, tendonforge, the-brass-and-thistle, the-cryo-biome-crypt,
-the-cryo-pelagic-cell, the-fenland-yeast-guild, the-hardpan-outfitter,
-the-midnight-forager, the-outer-isles-kelp-weave-guild, the-pit-roast-hearthwrights,
-the-quiet-ledger, the-road-roller-press, the-salt-barrow-malt-shieling,
-the-slate-and-chisel, the-sub-oolite-salt-cellar, the-sub-solway-bismuth-foundries,
-the-tidal-vault, trace-and-tungsten, tracemend, uhv-74-precision, vapour-and-vault,
-verdigris-and-salt, xenon-arc
+aseptic-cellars, ash-07-studio, astrolabe-treks, b-14-ice-freight, backhaul-field-co,
+brimstone-basalt, caliche, cardiff-kerb-gully, cedar-and-salt, centrifugal-larder,
+codex-parallax, compass-and-crowbar, copper-cloche, cryotex-isolates, culvertrak,
+deep-crust-mycelial, defilade, dentdale-orthotic-castworks, drogue-and-crate,
+drosera-vault, dulse-and-whey, flashcore, forge-and-fallow, forge-and-feather, gigaglyph,
+gimbal-and-hoist, glaciermesh-infrastructure, govan-cold-stitch-marine-salvage,
+grainfold, halcyon-tare, halyard-and-hemp-sailmakers, harp-and-hawser, hearth-and-anvil,
+hull-and-hem-sailmenders, hverir-hearth, ig-84, imperivm-spqr, isocline-preservation,
+k-44-ordnance-canvas, k-92-maritime-victualling, k9-kinetic-recovery, kajak-lauget,
+kajang, karoo-brass-and-glass, katabatic-shelters, kedgelet, kestrel-heavy,
+knot-and-westerly, leafbind, lithic-fibre-dynamics, lithic-resonance,
+litho-acoustic-labs, lock-and-sluice, lv-74-marine-apothecary,
+m-28-lugger-and-loom-guild, m-900, magnaloom, mantlecut-geology, marion-fissure,
+marrow-and-manifold, mash-and-manifold, megabivvy, monolith-somatic, n-17-reedworks,
+nadir-quartzware, nepenthes-forge, null-state-cryogenics, oxide-and-tide, patch-parcel,
+peat-and-pollen, peglow, pellucid, pellucid-memory, pentland-acoustic-telemetry-works,
+rule-and-trammel, sanastrigil, sarek-bark-gear, scionbind, signal-and-silo,
+siloshield-capping-solutions, siloshield-dynamics, spiretrace, stake-and-bind,
+stave-and-hoops, sub-lithic-seals, sub-litho-kinetic, substratum-signals, tendonforge,
+the-brass-and-thistle, the-cryo-biome-crypt, the-cryo-pelagic-cell,
+the-fenland-yeast-guild, the-hardpan-outfitter, the-midnight-forager,
+the-outer-isles-kelp-weave-guild, the-pit-roast-hearthwrights, the-quiet-ledger,
+the-road-roller-press, the-salt-barrow-malt-shieling, the-slate-and-chisel,
+the-sub-oolite-salt-cellar, the-sub-solway-bismuth-foundries, the-tidal-vault,
+trace-and-tungsten, tracemend, uhv-74-precision, vapour-and-vault, verdigris-and-salt,
+xenon-arc
 ```

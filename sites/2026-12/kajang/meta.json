@@ -1,0 +1,21 @@
+{
+  "title": "Kajang",
+  "blurb": "Fruit-stained linen and matched stoneware made by two studios sharing one recipe card.",
+  "hero": "assets/kajang-hero-tabletop.webp",
+  "layoutFamily": "overlapping card-stack",
+  "styleFamily": "tropical vivid",
+  "tone": "warm maker",
+  "sector": "retail / e-commerce",
+  "tags": [
+    "homeware",
+    "direct-to-consumer",
+    "specialty-retail"
+  ],
+  "created": "2026-12-29",
+  "wordFloor": 650,
+  "videoPlacement": "inline process demo",
+  "signatureEffect": "drifting grain overlay",
+  "standard": "v2",
+  "video": "assets/kajang-inline-process-demo.webm",
+  "qa": "v2-pass"
+}
