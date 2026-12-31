@@ -2341,6 +2341,28 @@
     "siteFolder": "./sites/2026-12/m-900"
   },
   {
+    "title": "Moray Tide-Welders",
+    "blurb": "Cut, weld, and clear the sill before the tide flips — emergency 4-hour spring-tide coastal welding crews along the Moray Firth.",
+    "hero": "assets/moray-tide-welders-hero-rig.webp",
+    "layoutFamily": "sticky-rail + content",
+    "styleFamily": "candy pop maximal",
+    "tone": "adventurous field",
+    "sector": "trades / industrial",
+    "tags": [
+      "welding",
+      "fabrication",
+      "tooling"
+    ],
+    "created": "2026-12-30",
+    "wordFloor": 1900,
+    "video": "assets/moray-tide-welders-sticky-rail-loop.webm",
+    "videoPlacement": "sticky rail loop",
+    "signatureEffect": "magnetic proximity cursor element",
+    "standard": "v2",
+    "qa": "v2-pass",
+    "siteFolder": "./sites/2026-12/moray-tide-welders"
+  },
+  {
     "title": "N-17 Reedworks",
     "blurb": "Municipal drainage engineers, wetland botanists, and retired canal lock-keepers retrofitting Sheffield's Don Valley overflow culverts into silt-trapping botanical beds.",
     "hero": "assets/n-17-reedworks-hero-outfall-plate.webp",
@@ -2405,6 +2427,27 @@
     "standard": "v2",
     "qa": "v2-pass",
     "siteFolder": "./sites/2026-12/sanastrigil"
+  },
+  {
+    "title": "The Plinth Yard",
+    "blurb": "Architectural ceramic plinths fired in one piece and rated for museum floor loads.",
+    "hero": "assets/the-plinth-yard-hero-background-poster.webp",
+    "layoutFamily": "split-screen scroll",
+    "styleFamily": "mineral pastel",
+    "tone": "dry expert",
+    "sector": "creative / arts",
+    "tags": [
+      "ceramics",
+      "gallery",
+      "studio"
+    ],
+    "created": "2026-12-31",
+    "wordFloor": 650,
+    "videoPlacement": "hero background",
+    "signatureEffect": "CSS 3D card tilt",
+    "standard": "v2",
+    "video": "assets/the-plinth-yard-hero-background.webm",
+    "siteFolder": "./sites/2026-12/the-plinth-yard"
   },
   {
     "title": "The Quiet Ledger",

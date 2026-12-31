@@ -1,0 +1,21 @@
+{
+  "title": "The Plinth Yard",
+  "blurb": "Architectural ceramic plinths fired in one piece and rated for museum floor loads.",
+  "hero": "assets/the-plinth-yard-hero-background-poster.webp",
+  "layoutFamily": "split-screen scroll",
+  "styleFamily": "mineral pastel",
+  "tone": "dry expert",
+  "sector": "creative / arts",
+  "tags": [
+    "ceramics",
+    "gallery",
+    "studio"
+  ],
+  "created": "2026-12-31",
+  "wordFloor": 650,
+  "videoPlacement": "hero background",
+  "signatureEffect": "CSS 3D card tilt",
+  "standard": "v2",
+  "video": "assets/the-plinth-yard-hero-background.webm",
+  "qa": "v2-pass"
+}

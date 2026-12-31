@@ -1,0 +1,330 @@
+<!DOCTYPE html><html lang="en-GB"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tide Windows &amp; Callout Booking | Moray Tide-Welders</title>
+  <meta name="description" content="Moray Firth harbour low-tide repair coverage from Inverness to Peterhead, flat-rate callout tiers, and direct spring-tide booking.">
+  <meta property="og:title" content="Tide Windows &amp; Callout Booking | Moray Tide-Welders">
+  <meta property="og:description" content="Check usable spring-tide sill windows between Inverness and Peterhead and book an emergency coastal welding crew.">
+  <meta property="og:image" content="./assets/moray-tide-welders-hero-rig.webp">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;700;800&amp;family=Shrikhand&amp;display=swap">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js" defer=""></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link magnetic-target" href="./index.html">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="" width="32" height="32" aria-hidden="true" loading="lazy">
+        <span class="brand-name">Moray Tide-Welders</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">Home</a>
+        <a class="nav-link" href="./kits.html">Repair Kits</a>
+        <a class="nav-link" href="./windows.html" aria-current="page">Tide Windows</a>
+        <a class="btn btn--primary btn--header magnetic-target" href="./windows.html#callout-form">Book low-tide callout</a>
+      </nav>
+
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+        <span>Menu</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="nav-drawer-backdrop" id="mobile-nav-backdrop" hidden="">
+    <div class="nav-drawer" id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-heading">
+      <div class="drawer-head">
+        <span class="drawer-title" id="drawer-heading">Moray Tide-Welders</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close navigation menu">Close</button>
+      </div>
+      <nav aria-label="Mobile navigation">
+        <ul class="drawer-links">
+          <li><a href="./index.html">Home</a></li>
+          <li><a href="./kits.html">Repair Kits</a></li>
+          <li><a href="./windows.html" aria-current="page">Tide Windows</a></li>
+          <li><a href="./windows.html#callout-form">Book low-tide callout</a></li>
+        </ul>
+      </nav>
+      <div class="drawer-meta">
+        Lossiemouth East Quay · VHF Ch 14 · +44 1343 019 440
+      </div>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Section 1: Page Header -->
+    <section class="page-masthead" aria-labelledby="windows-title">
+      <div class="container page-masthead-inner">
+        <span class="sticker-stamp">2027 Spring-Tide Schedule</span>
+        <h1 id="windows-title">Harbour Windows &amp; Dispatch</h1>
+        <p>
+          Both 4×4 welding trucks dispatch from our Lossiemouth East Quay shed to cover every slipway, fishing basin, and lifeboat ramp from Inverness and Nairn east through Buckie, Fraserburgh, and Peterhead. Pick your port sector below to check typical Admiralty spring-tide exposure and current low-water standby slots.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Filterable Harbour Coverage & Tide Matrix -->
+    <section class="section-band" aria-labelledby="harbour-matrix-heading">
+      <div class="container">
+        <div class="section-intro">
+          <h2 id="harbour-matrix-heading">Moray Firth Coverage &amp; Sill Matrix</h2>
+          <p class="section-lead">
+            Usable sill windows account for concrete ramp drain-down, setup, and a hard 20-minute pack-out buffer before the North Sea flood reaches truck tyres.
+          </p>
+        </div>
+
+        <div class="filter-toolbar" role="region" aria-label="Filter harbours by coastline sector">
+          <div class="filter-chips" role="group" aria-label="Coastline sectors">
+            <button type="button" class="filter-chip" data-port-filter="all" aria-pressed="true">All Ports</button>
+            <button type="button" class="filter-chip" data-port-filter="west" aria-pressed="false">Inverness–Nairn</button>
+            <button type="button" class="filter-chip" data-port-filter="central" aria-pressed="false">Lossiemouth–Buckie</button>
+            <button type="button" class="filter-chip" data-port-filter="east" aria-pressed="false">Fraserburgh–Peterhead</button>
+          </div>
+          <div class="filter-count tabular" id="port-count" aria-live="polite">Showing 6 of 6 ports</div>
+        </div>
+
+        <div class="table-scroll-wrap reveal-item">
+          <table class="spec-table tabular" id="harbour-table">
+            <caption>Admiralty spring-tide drop, usable dry-sill minutes, and Lossiemouth dispatch drive time</caption>
+            <thead>
+              <tr>
+                <th scope="col">Harbour</th>
+                <th scope="col">Spring Drop (m)</th>
+                <th scope="col">Usable Sill Window</th>
+                <th scope="col">Drive From Shed</th>
+                <th scope="col">Standby Slot</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-port-region="west">
+                <th scope="row">Inverness Marina &amp; Thornbush</th>
+                <td>4.1 m</td>
+                <td>235 min</td>
+                <td>58 min</td>
+                <td><span class="status-badge status-badge--open">Open · Next Ebb</span></td>
+              </tr>
+              <tr data-port-region="west">
+                <th scope="row">Nairn East Beach &amp; Basin</th>
+                <td>3.9 m</td>
+                <td>215 min</td>
+                <td>42 min</td>
+                <td><span class="status-badge status-badge--open">Open · Next Ebb</span></td>
+              </tr>
+              <tr data-port-region="central">
+                <th scope="row">Lossiemouth East Quay (HQ)</th>
+                <td>3.8 m</td>
+                <td>225 min</td>
+                <td>5 min</td>
+                <td><span class="status-badge status-badge--standby">24h Standby Truck</span></td>
+              </tr>
+              <tr data-port-region="central">
+                <th scope="row">Buckie Cluny Harbour</th>
+                <td>3.7 m</td>
+                <td>210 min</td>
+                <td>26 min</td>
+                <td><span class="status-badge status-badge--open">Open · Next Ebb</span></td>
+              </tr>
+              <tr data-port-region="east">
+                <th scope="row">Fraserburgh North Pier</th>
+                <td>3.5 m</td>
+                <td>195 min</td>
+                <td>64 min</td>
+                <td><span class="status-badge status-badge--tight">1 Slot Left</span></td>
+              </tr>
+              <tr data-port-region="east">
+                <th scope="row">Peterhead Port &amp; Slipway</th>
+                <td>3.4 m</td>
+                <td>185 min</td>
+                <td>78 min</td>
+                <td><span class="status-badge status-badge--standby">Twin-Truck Ready</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Three-Tier Callout Pricing -->
+    <section class="section-band section-band--crisp" aria-labelledby="pricing-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="sticker-stamp sticker-stamp--red">Flat Tide Rates</span>
+          <h2 id="pricing-heading">Three Clear Callout Tiers</h2>
+          <p class="section-lead">
+            No mystery marine day-rate surprises. Every tier covers mobile 300 A diesel welding plant, fuel, hot-work permit sign-off pack, and high-vis post-weld paint tagging.
+          </p>
+        </div>
+
+        <div class="tiers-grid">
+          <article class="tier-card reveal-item" style="--stagger: 0ms;">
+            <span class="sticker-stamp sticker-stamp--yellow">Planned Ebb</span>
+            <h3>Scheduled Low-Water Repair</h3>
+            <p class="tier-price tabular">£980 <small>/ tide</small></p>
+            <p>Booked 5+ days ahead against the next clean Admiralty spring tide. Ideal for ladder rung swaps, zinc anode runs, and planned slipway sole-plate checks.</p>
+            <ul class="tier-list">
+              <li>1 rig (Unit 01 or 02) + 2 coded marine welders</li>
+              <li>Up to 210 minutes active ramp time</li>
+              <li>Pre-cut hardware kit staged in Lossiemouth shed</li>
+              <li>Signed weld log + low-water photo pack</li>
+            </ul>
+            <a class="btn btn--secondary" href="#callout-form">Book scheduled window</a>
+          </article>
+
+          <article class="tier-card tier-card--featured reveal-item" style="--stagger: 60ms;">
+            <span class="sticker-stamp sticker-stamp--red">Fastest Dispatch</span>
+            <h3>Same-Week Storm Patch</h3>
+            <p class="tier-price tabular">£1,490 <small>/ tide</small></p>
+            <p>When a winter gale pops a toe-plate or tears a mooring ladder clear of the coping stone, we jump onto the very next safe ebb within 48 hours.</p>
+            <ul class="tier-list">
+              <li>Priority harbour hot-work &amp; VHF Ch 14 check-in</li>
+              <li>Air-arc gouging + 8 mm pre-bevelled patch plates</li>
+              <li>IP68 baked E7018 &amp; wet-stick backup rods onboard</li>
+              <li>Zero abort fee if swell breaks above 1.2 m on sill</li>
+            </ul>
+            <a class="btn btn--primary magnetic-target" href="#callout-form">Request storm patch</a>
+          </article>
+
+          <article class="tier-card reveal-item" style="--stagger: 120ms;">
+            <span class="sticker-stamp">Heavy Sill Job</span>
+            <h3>Full Spring-Tide Double Crew</h3>
+            <p class="tier-price tabular">£2,650 <small>/ tide</small></p>
+            <p>Both Unit 01 Red Buoy and Unit 02 Cobalt Rig rolling onto one slipway with four welders running dual leads simultaneously before the tide turns.</p>
+            <ul class="tier-list">
+              <li>2 trucks, 4 coded welders, 600 A combined output</li>
+              <li>Full lock-gate pin extraction &amp; slipway rail re-clamp</li>
+              <li>Dedicated top-of-ramp tide spotter &amp; wash-down crew</li>
+              <li>Council &amp; insurer photographic sign-off dossier</li>
+            </ul>
+            <a class="btn btn--accent magnetic-target" href="#callout-form">Reserve double crew</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Validated Callout Booking Form -->
+    <section class="section-band" id="callout-form" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-intro">
+          <span class="sticker-stamp">Direct Shed Dispatch</span>
+          <h2 id="booking-heading">Log a Low-Tide Callout</h2>
+          <p class="section-lead">
+            Drop your harbour name, fault type, and target spring-tide date below. Our Lossiemouth shed checks the tide curve, locks your hardware kit, and rings back within two hours.
+          </p>
+        </div>
+
+        <div class="callout-form-shell reveal-item">
+          <form class="callout-form" id="tide-booking-form" novalidate="">
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="harbour-name">Harbour Name</label>
+                <input type="text" id="harbour-name" name="harbourName" required="" autocomplete="organization" placeholder="e.g. Buckie Cluny Harbour, Berth 4" aria-describedby="err-harbour-name">
+                <span class="field-error" id="err-harbour-name" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="contact-email">Contact Email</label>
+                <input type="email" id="contact-email" name="contactEmail" required="" autocomplete="email" placeholder="harbourmaster@port-example.co.uk" aria-describedby="err-contact-email">
+                <span class="field-error" id="err-contact-email" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="fault-type">Fault Type</label>
+                <select id="fault-type" name="faultType" required="" aria-describedby="err-fault-type">
+                  <option value="">Choose steel repair job…</option>
+                  <option value="Quay ladder rung retrofit (316L)">Quay ladder rung retrofit (316L)</option>
+                  <option value="Slipway rail clamp &amp; toe-plate weld">Slipway rail clamp &amp; toe-plate weld</option>
+                  <option value="Lock-gate skin patch-plate (8 mm)">Lock-gate skin patch-plate (8 mm)</option>
+                  <option value="Sacrificial zinc anode run">Sacrificial zinc anode run</option>
+                  <option value="Seized sluice or gate clevis pin">Seized sluice or gate clevis pin</option>
+                </select>
+                <span class="field-error" id="err-fault-type" aria-live="polite"></span>
+              </div>
+
+              <div class="form-field">
+                <label for="tide-date">Target Tide Date</label>
+                <input type="date" id="tide-date" name="tideDate" required="" aria-describedby="err-tide-date">
+                <span class="field-error" id="err-tide-date" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="fault-notes">Structure Photo Note &amp; Access Description</label>
+              <textarea id="fault-notes" name="faultNotes" required="" placeholder="Note steel thickness, approximate height above chart datum, ramp access width for a 4x4 truck, and any active vessels nearby." aria-describedby="err-fault-notes"></textarea>
+              <span class="field-error" id="err-fault-notes" aria-live="polite"></span>
+            </div>
+
+            <div class="cta-group">
+              <button type="submit" class="btn btn--primary magnetic-target">Stamp callout dispatch ticket</button>
+              <button type="reset" class="btn btn--secondary">Clear form</button>
+            </div>
+
+            <div class="form-feedback" id="form-feedback" role="status" aria-live="polite" hidden=""></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Emergency Swell Safety Note -->
+    <section class="section-band section-band--bubblegum" aria-labelledby="swell-safety-heading">
+      <div class="container">
+        <div class="safety-slab reveal-item">
+          <h2 id="swell-safety-heading">Hard Swell Abort Limit: 1.2 m Breaking on Sill</h2>
+          <p>
+            If a northerly groundswell throws breaking waves over 1.2 m onto the slipway toe-wall, our crew chief calls a clean abort on VHF Channel 14 before cables leave the truck reel.
+          </p>
+          <p>
+            Nobody welds ankle-deep in surging whitewater and nobody loses a diesel rig to a freak set — aborted tide calls roll straight onto the next safe spring window at zero standby surcharge.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <img src="./assets/favicon.svg" alt="" width="30" height="30" aria-hidden="true" loading="lazy">
+            <span class="footer-brand-name">Moray Tide-Welders</span>
+          </div>
+          <p>Cut, weld, and clear the sill before the tide flips. Emergency 4-hour low-spring-tide structural welding across the Moray Firth since 2019.</p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Harbour Pages</h2>
+          <ul class="footer-links">
+            <li><a href="./index.html">Home &amp; Tide Sprint</a></li>
+            <li><a href="./kits.html">Pre-Cut Repair Kits</a></li>
+            <li><a href="./windows.html">Port Windows &amp; Booking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Boat Shed &amp; Radio</h2>
+          <address class="footer-contact">
+            <span>Unit 3, East Quay Boat Shed, Lossiemouth, IV31 6TW, Scotland</span>
+            <span>Working VHF: Channel 14 (Moray Ports)</span>
+            <span>Dispatch: <a href="tel:+441343019440">+44 1343 019 440</a></span>
+            <span>Email: <a href="mailto:shed@moraytidewelders.example">shed@moraytidewelders.example</a></span>
+          </address>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Moray Tide-Welders Ltd · 57.7219° N, 3.2815° W</span>
+        <span>Units 01 Red Buoy &amp; 02 Cobalt Rig · Admiralty Spring-Tide Operations</span>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>
