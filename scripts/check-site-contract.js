@@ -1,37 +1,37 @@
 #!/usr/bin/env node
 /**
  * Static site contract checks (no Puppeteer).
- * Usage: node scripts/check-site-contract.js [slug|--all]
+ * Usage: node scripts/check-site-contract.js <slug|--all> [--pre-video]
+ *   --pre-video  Turn 1 validation before the operator/Veo videos are generated and installed.
  * Exit 0 = pass, 1 = fail, 2 = usage.
  */
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LAYOUT_FAMILIES, LAYOUT_FAMILY_SET } from './lib/layout-families.js';
-import { VIDEO_PLACEMENTS, VIDEO_PLACEMENT_SET, PLACEMENT_BY_FAMILY } from './lib/video-placements.js';
+import {
+  VIDEO_PLACEMENTS,
+  VIDEO_PLACEMENT_SET,
+  PLACEMENT_BY_FAMILY,
+  HERO_VIDEO_SLOTS,
+} from './lib/video-placements.js';
 import { SIGNATURE_EFFECTS, SIGNATURE_EFFECT_SET } from './lib/signature-effects.js';
 import { findAllSiteDirs, resolveSlugPath } from './lib/resolve-slug.js';
 import { STYLE_FAMILIES, STYLE_FAMILY_SET } from './lib/style-families.js';
-import { SECTOR_NAMES, TONES } from './lib/brief-axes.js';
+import { ARCHITECTURE_BY_NAME, SECTOR_NAMES, TONES } from './lib/brief-axes.js';
 import { REQUIRED_PALETTE_TOKENS, readRootVars, parseColor } from './lib/site-fingerprint.js';
-import { ROTATION_CUTOFF } from './lib/rotation.js';
+import { ROTATION_CUTOFF, STYLE_V14_CUTOFF } from './lib/rotation.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 
-/**
- * Sites created on or after this date must carry the video + motion contract
- * (meta.video / meta.videoPlacement / meta.signatureEffect, IntersectionObserver
- * reveal system, prefers-reduced-motion block). Older sites predate the rule and
- * are checked against the original contract only -- until they are remediated,
- * at which point they declare `"contract": "v2.1"` in meta.json and are held to
- * the full contract regardless of age (see audit/REMEDIATION.md).
- */
 const CONTRACT_V2_1_CUTOFF = '2026-09-07';
 const CONTRACT_V2_1 = 'v2.1';
 
-const arg = process.argv[2];
+const argv = process.argv.slice(2);
+const preVideo = argv.includes('--pre-video');
+const arg = argv.find((a) => a === '--all' || !a.startsWith('--'));
 if (!arg) {
-  console.error('Usage: node scripts/check-site-contract.js <slug|--all>');
+  console.error('Usage: node scripts/check-site-contract.js <slug|--all> [--pre-video]');
   process.exit(2);
 }
 
@@ -52,29 +52,15 @@ function walkFiles(dir, pred, out = []) {
   return out;
 }
 
-/**
- * Document-structure rules from .agents/rules/04-accessibility.md, which have
- * been stated since the rules file was written and enforced by nothing. The
- * first run found four live defects: two h1s in litho-acoustic-labs, no h1 at
- * all on two nadir-quartzware pages, and a duplicate id in copper-cloche.
- *
- * Regex rather than a parser, to match the rest of this file and stay fast
- * enough to run over 151 pages on every gate.
- */
 function structuralIssues(html, rel) {
-  // `hard` breaks the page for someone; `soft` is a real but widespread
-  // hygiene problem. Heading-level skips are the latter: 39 of 89 sites have
-  // one, all pre-existing, and hard-failing them repo-wide overnight would say
-  // nothing new while burying the defects that actually block a user.
   const hard = [];
   const soft = [];
-  const found = hard;
   const stripped = html.replace(/<!--[\s\S]*?-->/g, '');
 
   const headings = [...stripped.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
   const h1s = headings.filter((level) => level === 1).length;
-  if (h1s === 0) found.push(`${rel}: no <h1>`);
-  else if (h1s > 1) found.push(`${rel}: ${h1s} <h1> elements (exactly one per page)`);
+  if (h1s === 0) hard.push(`${rel}: no <h1>`);
+  else if (h1s > 1) hard.push(`${rel}: ${h1s} <h1> elements (exactly one per page)`);
 
   let previous = 0;
   for (const level of headings) {
@@ -92,28 +78,41 @@ function structuralIssues(html, rel) {
     if (seen.has(id)) duplicates.add(id);
     seen.add(id);
   }
-  for (const id of duplicates) found.push(`${rel}: duplicate id="${id}"`);
+  for (const id of duplicates) hard.push(`${rel}: duplicate id="${id}"`);
 
-  // A dead in-page link looks fine to the link checker, which strips the
-  // fragment before its HEAD request and gets a 200 back from the page itself.
   const anchorNames = new Set([...stripped.matchAll(/\bname=["']([^"']+)["']/gi)].map((m) => m[1]));
   for (const m of stripped.matchAll(/href=["']#([^"']+)["']/gi)) {
     const target = m[1];
     if (target === 'top' || target === '!') continue;
     if (!seen.has(target) && !anchorNames.has(target)) {
-      found.push(`${rel}: href="#${target}" has no matching element`);
+      hard.push(`${rel}: href="#${target}" has no matching element`);
     }
   }
 
   return { hard, soft };
 }
 
+function checkVideoPlacementField(meta, fieldName, label, issues) {
+  const slot = meta[fieldName];
+  if (!slot || !VIDEO_PLACEMENT_SET.has(slot)) {
+    issues.push(`meta.${fieldName} (${label}) must be one of: ${VIDEO_PLACEMENTS.join(' | ')} (got ${JSON.stringify(slot)})`);
+    return;
+  }
+  if (LAYOUT_FAMILY_SET.has(meta.layoutFamily)) {
+    const allowed = PLACEMENT_BY_FAMILY[meta.layoutFamily] ?? [];
+    if (!allowed.includes(slot)) {
+      issues.push(
+        `meta.${fieldName} "${slot}" is not compatible with layoutFamily "${meta.layoutFamily}" (allowed: ${allowed.join(' | ')})`
+      );
+    }
+  }
+}
+
 function checkSite(site) {
   const issues = [];
   const warnings = [];
-  /** Video/motion findings are hard failures for versioned sites, advisory for legacy ones. */
-  const noteVersioned = (msg) => (versioned ? issues : warnings).push(msg);
   let versioned = false;
+  const noteVersioned = (msg) => (versioned ? issues : warnings).push(msg);
   const siteDir = site.absolutePath;
   const metaPath = join(siteDir, 'meta.json');
 
@@ -140,6 +139,8 @@ function checkSite(site) {
     issues.push(`meta.created must be YYYY-MM-DD (got ${JSON.stringify(meta.created)})`);
   }
 
+  const isV14 = typeof meta.created === 'string' && meta.created >= STYLE_V14_CUTOFF;
+
   if (!meta.layoutFamily || !LAYOUT_FAMILY_SET.has(meta.layoutFamily)) {
     issues.push(
       `meta.layoutFamily must be one of: ${LAYOUT_FAMILIES.join(' | ')} (got ${JSON.stringify(meta.layoutFamily)})`
@@ -159,7 +160,6 @@ function checkSite(site) {
     issues.push('missing assets/favicon.svg');
   }
 
-  // --- video + motion contract (remediated sites, or those created on/after the cutoff) ---
   versioned =
     meta.contract === CONTRACT_V2_1 || (typeof meta.created === 'string' && meta.created >= CONTRACT_V2_1_CUTOFF);
 
@@ -168,24 +168,42 @@ function checkSite(site) {
   }
 
   if (versioned) {
-    if (!meta.video || typeof meta.video !== 'string') {
-      issues.push('meta missing "video" (assets/<slug>-<slot>.webm) — every site ships exactly one video');
-    } else if (!/^assets\/.+\.webm$/i.test(meta.video)) {
-      issues.push(`meta.video must be assets/*.webm (got ${meta.video})`);
-    } else if (!existsSync(join(siteDir, meta.video))) {
-      issues.push(`meta.video file missing: ${meta.video}`);
+    checkVideoPlacementField(meta, 'videoPlacement', 'primary video slot', issues);
+
+    if (isV14) {
+      checkVideoPlacementField(meta, 'secondaryVideoPlacement', 'secondary video slot', issues);
+      if (meta.secondaryVideoPlacement && meta.secondaryVideoPlacement === meta.videoPlacement) {
+        issues.push('meta.secondaryVideoPlacement must differ from meta.videoPlacement');
+      }
+      if (
+        meta.videoPlacement &&
+        meta.secondaryVideoPlacement &&
+        HERO_VIDEO_SLOTS.has(meta.videoPlacement) &&
+        HERO_VIDEO_SLOTS.has(meta.secondaryVideoPlacement)
+      ) {
+        issues.push('meta.videoPlacement and meta.secondaryVideoPlacement cannot both be hero slots');
+      }
     }
 
-    if (!meta.videoPlacement || !VIDEO_PLACEMENT_SET.has(meta.videoPlacement)) {
-      issues.push(
-        `meta.videoPlacement must be one of: ${VIDEO_PLACEMENTS.join(' | ')} (got ${JSON.stringify(meta.videoPlacement)})`
-      );
-    } else if (LAYOUT_FAMILY_SET.has(meta.layoutFamily)) {
-      const allowed = PLACEMENT_BY_FAMILY[meta.layoutFamily] ?? [];
-      if (!allowed.includes(meta.videoPlacement)) {
-        issues.push(
-          `meta.videoPlacement "${meta.videoPlacement}" is not compatible with layoutFamily "${meta.layoutFamily}" (allowed: ${allowed.join(' | ')})`
-        );
+    if (!preVideo) {
+      if (!meta.video || typeof meta.video !== 'string') {
+        issues.push('meta missing "video" (assets/<slug>-<slot>.webm)');
+      } else if (!/^assets\/.+\.webm$/i.test(meta.video)) {
+        issues.push(`meta.video must be assets/*.webm (got ${meta.video})`);
+      } else if (!existsSync(join(siteDir, meta.video))) {
+        issues.push(`meta.video file missing: ${meta.video}`);
+      }
+
+      if (isV14) {
+        if (!meta.secondaryVideo || typeof meta.secondaryVideo !== 'string') {
+          issues.push('meta missing "secondaryVideo" (assets/<slug>-<slot2>.webm) — v14 sites ship 2 videos');
+        } else if (!/^assets\/.+\.webm$/i.test(meta.secondaryVideo)) {
+          issues.push(`meta.secondaryVideo must be assets/*.webm (got ${meta.secondaryVideo})`);
+        } else if (!existsSync(join(siteDir, meta.secondaryVideo))) {
+          issues.push(`meta.secondaryVideo file missing: ${meta.secondaryVideo}`);
+        } else if (meta.secondaryVideo === meta.video) {
+          issues.push('meta.secondaryVideo must be a distinct clip from meta.video');
+        }
       }
     }
 
@@ -211,6 +229,7 @@ function checkSite(site) {
       );
     }
   }
+
   if (meta.tone !== undefined && !TONES.includes(meta.tone)) {
     issues.push(`meta.tone must be one of: ${TONES.join(' | ')} (got ${JSON.stringify(meta.tone)})`);
   }
@@ -221,13 +240,29 @@ function checkSite(site) {
   const htmlFiles = walkFiles(siteDir, (name) => name.endsWith('.html'));
   if (!htmlFiles.length) issues.push('no HTML files');
 
-  /* Total tags is informational; the rule below counts distinct clips. */
+  // --- v14 page architecture & image density checks ---
+  if (isV14) {
+    if (meta.architecture !== undefined && !ARCHITECTURE_BY_NAME[meta.architecture]) {
+      issues.push(`meta.architecture invalid: ${JSON.stringify(meta.architecture)}`);
+    }
+    const expectedPages =
+      Number(meta.pageCount) || (meta.architecture ? ARCHITECTURE_BY_NAME[meta.architecture]?.pageCount : null);
+    if (!expectedPages || expectedPages < 1 || expectedPages > 6) {
+      issues.push(`meta.pageCount must be 1..5 for v14 sites (got ${JSON.stringify(meta.pageCount)})`);
+    } else if (htmlFiles.length !== expectedPages) {
+      issues.push(`site has ${htmlFiles.length} HTML file(s), but meta.pageCount declares ${expectedPages}`);
+    }
+
+    const webpAssets = walkFiles(join(siteDir, 'assets'), (name) => /\.webp$/i.test(name));
+    const nonPosterWebps = webpAssets.filter((p) => !/-poster\.webp$/i.test(p));
+    if (nonPosterWebps.length < 7) {
+      issues.push(
+        `v14 sites require at least 8 photographic WebP assets (min 7 non-poster .webp files); found ${nonPosterWebps.length}`
+      );
+    }
+  }
+
   let videoCount = 0;
-  /**
-   * Distinct video files referenced site-wide. The "exactly one video" rule is
-   * about shipping one clip, not one <video> tag: a shared footer or nav loop
-   * legitimately repeats the same element on every page of a multi-page site.
-   */
   const videoSources = new Set();
 
   for (const htmlPath of htmlFiles) {
@@ -249,6 +284,14 @@ function checkSite(site) {
     for (const found of structural.hard) noteVersioned(found);
     for (const note of structural.soft) warnings.push(note);
 
+    // v14 UI branding check: header or nav must inline an <svg> or link favicon.svg
+    if (isV14) {
+      const headerNavBlocks = [...html.matchAll(/<(header|nav)\b[\s\S]*?<\/\1>/gi)].map((m) => m[0]).join('\n');
+      if (headerNavBlocks && !/<svg\b|favicon\.svg/i.test(headerNavBlocks)) {
+        issues.push(`${rel}: <header>/<nav> must inline or link favicon.svg as the primary brand mark`);
+      }
+    }
+
     const imgSrcs = [...html.matchAll(/<(?:img|source)[^>]+(?:src|srcset)=["']([^"']+)["']/gi)].map((m) => m[1]);
     for (const src of imgSrcs) {
       const first = src.split(',')[0].trim().split(/\s+/)[0];
@@ -257,14 +300,12 @@ function checkSite(site) {
       }
     }
 
-    // <video> markup contract
     const videoTags = [...html.matchAll(/<video\b[^>]*>/gi)].map((m) => m[0]);
     videoCount += videoTags.length;
     for (const m of html.matchAll(/<video\b[^>]*?\bsrc=["']([^"']+)["']/gi)) {
       videoSources.add(m[1].replace(/\.(webm|mp4)$/i, ''));
     }
     for (const m of html.matchAll(/<source\b[^>]*?\bsrc=["']([^"']+\.(?:webm|mp4))["']/gi)) {
-      // The webm and mp4 of one clip are a single video, not two.
       videoSources.add(m[1].replace(/\.(webm|mp4)$/i, ''));
     }
     for (const tag of videoTags) {
@@ -276,19 +317,25 @@ function checkSite(site) {
       if (!/\bposter=/i.test(tag)) noteVersioned(`${rel}: <video> missing poster attribute`);
       if (!/\bpreload=/i.test(tag)) noteVersioned(`${rel}: <video> missing preload attribute (use preload="metadata")`);
       if (/\bcontrols\b/i.test(tag) && /\bautoplay\b/i.test(tag) && /\bloop\b/i.test(tag)) {
-        // ambient loops should not expose controls; a demo player should not autoplay-loop
         noteVersioned(`${rel}: <video> combines controls with autoplay+loop — pick an ambient loop or a demo player`);
       }
     }
   }
 
-  if (versioned && videoCount === 0) {
-    issues.push('no <video> element found — meta.video must be implemented in the markup');
-  }
-  if (videoSources.size > 1) {
-    noteVersioned(
-      `${videoSources.size} distinct video files referenced (${[...videoSources].join(', ')}) — every site ships exactly one video`
-    );
+  if (versioned && !preVideo) {
+    if (videoCount === 0) {
+      issues.push('no <video> element found — video placement(s) must be implemented in the markup');
+    }
+    const expectedClips = isV14 ? 2 : meta.secondaryVideo ? 2 : 1;
+    if (isV14 && videoSources.size < 2) {
+      issues.push(
+        `found ${videoSources.size} distinct video clip(s) in HTML; v14 sites must wire 2 distinct video clips`
+      );
+    } else if (videoSources.size > expectedClips) {
+      noteVersioned(
+        `${videoSources.size} distinct video files referenced (${[...videoSources].join(', ')}) — expected ${expectedClips}`
+      );
+    }
   }
 
   const cssFiles = walkFiles(siteDir, (name) => name.endsWith('.css'));
@@ -304,6 +351,15 @@ function checkSite(site) {
         issues.push(`${rel}: non-WebP url() ${u}`);
       }
     }
+    if (isV14) {
+      const strippedCss = css.replace(/\/\*[\s\S]*?\*\//g, '');
+      const badLayoutTransition = strippedCss.match(/transition(?:-property)?\s*:[^;{}]*\b(width|height|top|left|margin)\b/i);
+      if (badLayoutTransition) {
+        issues.push(
+          `${rel}: animates layout-triggering property "${badLayoutTransition[1]}" — animate transform and opacity only`
+        );
+      }
+    }
   }
 
   const rasters = walkFiles(join(siteDir, 'assets'), (name) => /\.(png|jpe?g)$/i.test(name));
@@ -311,7 +367,6 @@ function checkSite(site) {
     issues.push(`leftover raster in assets/: ${r.slice(siteDir.length + 1).replace(/\\/g, '/')}`);
   }
 
-  // --- motion budget (see AGENTS.md "Motion budget") ---
   if (versioned) {
     const jsSource = walkFiles(siteDir, (name) => name.endsWith('.js'))
       .map((p) => readFileSync(p, 'utf8'))
@@ -341,11 +396,11 @@ for (const site of siteDescriptors) {
     console.error(`CONTRACT_FAIL: ${site.relativePath}/`);
     for (const issue of issues) console.error(`  - ${issue}`);
   } else {
-    console.log(`CONTRACT_PASS: ${site.relativePath}/`);
+    console.log(`CONTRACT_PASS${preVideo ? ' (pre-video)' : ''}: ${site.relativePath}/`);
   }
   if (warnings.length) {
     warned++;
-    console.warn(`CONTRACT_WARN: ${site.relativePath}/ (legacy — not yet remediated to contract ${CONTRACT_V2_1})`);
+    console.warn(`CONTRACT_WARN: ${site.relativePath}/ (advisory)`);
     for (const w of warnings) console.warn(`  ~ ${w}`);
   }
 }

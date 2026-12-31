@@ -1,40 +1,35 @@
 /**
- * The Variety Engine, in code. One source of truth for:
- *   - npm run sites:index   (the Anti-repetition state + Rotation schedule pasted into Gemini)
- *   - npm run roll          (resolve a day's values from real history)
- *   - npm run check:variety (the ship-time gate)
- *
- * Why it moved out of the prompt: the brief writer did the modular arithmetic
- * and applied the bans itself, from a block pasted about once a week. The block
- * went stale (sites built mid-week were invisible to it), the bans were not
- * applied even when present, and nothing in the repo checked. Palette and fonts
- * were not rolled at all. Now every value is rolled here, pre-computed as a
- * dated schedule whose rows ban each other, and checked against what actually
- * shipped.
- *
- * Rotation + randomness: each dimension removes recently-used values (rotation),
- * then draws from the rest at random, weighted towards the values used longest
- * ago (see weighted-pick.js). Seeded per (date, dimension) so a row is
- * reproducible and auditable.
+ * The Variety Engine, in code (v14: 24 layout families, 20 visual style families,
+ * 6 page architectures spanning 1-5 pages, and 2 distinct video placements per site).
  */
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { findAllSiteDirs } from './resolve-slug.js';
 import { LAYOUT_FAMILIES } from './layout-families.js';
-import { VIDEO_PLACEMENTS, PLACEMENT_BY_FAMILY, PLACEMENT_BAN_WINDOW } from './video-placements.js';
+import {
+  VIDEO_PLACEMENTS,
+  PLACEMENT_BY_FAMILY,
+  PLACEMENT_BAN_WINDOW,
+  HERO_VIDEO_SLOTS,
+} from './video-placements.js';
 import { SIGNATURE_EFFECTS, EFFECT_BAN_WINDOW } from './signature-effects.js';
 import {
   STYLE_FAMILIES,
+  LEGACY_14_STYLE_FAMILIES,
+  LEGACY_14_STYLE_FAMILY_SET,
   STYLE_FAMILY_SET,
   STYLE_FAMILY_BY_NAME,
   STYLE_BAN_WINDOW,
+  LEGACY_STYLE_BAN_WINDOW,
   ATTRACTOR_BASE,
   ATTRACTOR_FAMILY,
-  expectedBase,
+  expectedBasesOf,
   resolveStyleFamily,
 } from './style-families.js';
 import {
+  ARCHITECTURES,
   ARCHITECTURE_NAMES,
+  ARCHITECTURE_BY_NAME,
   SECTOR_NAMES,
   TONES,
   TWIST_AXES,
@@ -47,34 +42,32 @@ import { pickRotated, rngFor, hashString } from './weighted-pick.js';
 
 /** Sites created on/after this date must carry meta.styleFamily and pass check:variety. */
 export const ROTATION_CUTOFF = '2026-10-04';
+/** Sites created on/after this date run v14 (20 styles, 24 layouts, 1-5 page architectures, 2 videos/site). */
+export const STYLE_V14_CUTOFF = '2027-01-01';
 
 export const WINDOWS = {
-  layout: 8,
-  /** Cannot bind while layout bans 8 of 17; kept to catch legacy-history skew. */
+  layout: 10,
+  legacyLayout: 8,
   layoutCap: { window: 25, max: 5 },
   placement: PLACEMENT_BAN_WINDOW,
+  secondaryPlacement: 5,
   effect: EFFECT_BAN_WINDOW,
-  /** Style families rotate in equal cycles (see styleCycle); this is the minimum gap, including across cycles. */
   style: STYLE_BAN_WINDOW,
-  /** Any font family used by the previous N sites is banned. */
+  legacyStyle: LEGACY_STYLE_BAN_WINDOW,
   font: 6,
-  /** ...and so is any family used `max`+1 or more times in the last `window`. */
   fontOveruse: { window: 20, max: 2 },
-  /** Palette base (ground|primary) may not match any of the previous N sites. */
   paletteBase: 3,
-  /** Full palette signature (ground|primary|accent) may not match any of the previous N. */
   paletteSignature: 6,
-  architecture: 1,
+  architecture: 2,
   sector: 4,
   tone: 3,
   twist: 3,
   naming: 2,
 };
 
-/** One style cycle: every family exactly once. */
 export const STYLE_CYCLE = STYLE_FAMILIES.length;
 
-/** CTA vocabulary that drifted across most recent sites. */
+/** CTA vocabulary that drifted across earlier industrial sites. */
 export const DRIFT_CTA = /\b(requisition|initiate|transmit|protocol)\b/i;
 
 export const todayUtc = () => new Date().toISOString().slice(0, 10);
@@ -85,16 +78,11 @@ export function addDays(date, n) {
   return d.toISOString().slice(0, 10);
 }
 
-/**
- * Every site, newest first.
- *
- * With `beforeDate`: only sites created before that date, plus same-day siblings
- * (placed first -- they are the newest), minus `excludeSlug`. Same-day siblings
- * therefore ban each other symmetrically.
- *
- * @returns {Array<object>} records with meta fields, the resolved styleFamily,
- *   inferred architecture/sector, and the shipped fonts + palette fingerprint
- */
+export function countHtmlPages(siteDir) {
+  if (!existsSync(siteDir)) return 1;
+  return readdirSync(siteDir).filter((f) => f.endsWith('.html')).length || 1;
+}
+
 export function loadHistory(root, { beforeDate = null, excludeSlug = null } = {}) {
   const records = [];
   for (const site of findAllSiteDirs(root)) {
@@ -108,18 +96,21 @@ export function loadHistory(root, { beforeDate = null, excludeSlug = null } = {}
     if (beforeDate && !(typeof meta.created === 'string' && meta.created <= beforeDate)) continue;
     const fp = siteFingerprint(site.absolutePath);
     const style = resolveStyleFamily(site.slug, meta, fp.vars);
+    const pageCount = Number(meta.pageCount) || countHtmlPages(site.absolutePath);
     records.push({
       slug: site.slug,
       relativePath: site.relativePath,
       absolutePath: site.absolutePath,
       title: meta.title,
       created: meta.created,
+      pageCount,
       layoutFamily: meta.layoutFamily ?? meta.layout,
       videoPlacement: meta.videoPlacement,
+      secondaryVideoPlacement: meta.secondaryVideoPlacement,
       signatureEffect: meta.signatureEffect,
       styleFamily: style.family ?? undefined,
       styleSource: style.source,
-      architecture: architectureFromMeta(meta),
+      architecture: architectureFromMeta(meta, pageCount),
       sector: sectorFromMeta(meta),
       tone: TONES.includes(meta.tone) ? meta.tone : undefined,
       twistAxis: undefined,
@@ -136,7 +127,16 @@ export function loadHistory(root, { beforeDate = null, excludeSlug = null } = {}
 
 const valuesOf = (history, field) => history.map((h) => h[field]);
 
-/** Fonts banned for the next site: used in the previous WINDOWS.font sites, or overused recently. */
+/** Flatten primary + secondary placements in history so dual-video sites space both slots cleanly. */
+function placementHistoryOf(history) {
+  const out = [];
+  for (const h of history) {
+    if (h.videoPlacement) out.push(h.videoPlacement);
+    if (h.secondaryVideoPlacement) out.push(h.secondaryVideoPlacement);
+  }
+  return out;
+}
+
 export function bannedFonts(history) {
   const recent = new Set(history.slice(0, WINDOWS.font).flatMap((h) => h.fonts ?? []));
   const counts = new Map();
@@ -149,48 +149,42 @@ export function bannedFonts(history) {
 
 const pairKey = ([h, b]) => `${h} + ${b}`;
 
-/**
- * Equal rotation of style families.
- *
- * Sites created on/after ROTATION_CUTOFF are counted off in cycles of 14: each
- * cycle uses every family exactly once, in its own random order. A cycle's order
- * is planned when it starts, under one constraint -- no family may land within
- * STYLE_BAN_WINDOW sites of its last use before the cycle -- so the seam between
- * two cycles never puts a family back to back (or near it). That constraint can
- * always be met: the families' last-use gaps are distinct, so at position q at
- * least q + 7 families are eligible.
- *
- * Stateless: the cycle, its plan and what it has used so far are all derived
- * from history, so the schedule, roll and the gate agree.
- *
- * @returns {{ cycle: number, position: number, used: Set<string>, remaining: string[], plan: string[] }}
- *   `remaining` is the plan's unused families, in planned order
- */
-export function styleCycle(history) {
+export function styleCycle(history, { asOfDate = STYLE_V14_CUTOFF } = {}) {
+  const isV14 = !asOfDate || asOfDate >= STYLE_V14_CUTOFF;
+  const pool = isV14 ? STYLE_FAMILIES : LEGACY_14_STYLE_FAMILIES;
+  const poolSet = isV14 ? STYLE_FAMILY_SET : LEGACY_14_STYLE_FAMILY_SET;
+  const cutoff = isV14 ? STYLE_V14_CUTOFF : ROTATION_CUTOFF;
+  const banWindow = isV14 ? WINDOWS.style : WINDOWS.legacyStyle;
+  const cycleLen = pool.length;
+
   const counted = history.filter(
-    (h) => typeof h.created === 'string' && h.created >= ROTATION_CUTOFF && STYLE_FAMILY_SET.has(h.styleFamily)
+    (h) => typeof h.created === 'string' && h.created >= cutoff && poolSet.has(h.styleFamily)
   );
-  const cycle = Math.floor(counted.length / STYLE_CYCLE);
-  const position = counted.length % STYLE_CYCLE;
+  const cycle = Math.floor(counted.length / cycleLen);
+  const position = counted.length % cycleLen;
   const current = counted.slice(0, position);
   const used = new Set(current.map((h) => h.styleFamily));
   const before = position ? history.slice(history.indexOf(current[position - 1]) + 1) : history;
-  const plan = planStyleCycle(cycle, before);
-  return { cycle, position, used, remaining: plan.filter((f) => !used.has(f)), plan };
+  const plan = planStyleCycle(cycle, before, { pool, banWindow, epochTag: isV14 ? 'v14' : 'v13' });
+  return { cycle, cycleLen, banWindow, position, used, remaining: plan.filter((f) => !used.has(f)), plan };
 }
 
-/** One cycle's random order. `before` is the history up to the cycle's first site, newest first. */
-export function planStyleCycle(cycle, before) {
+export function planStyleCycle(
+  cycle,
+  before,
+  { pool = STYLE_FAMILIES, banWindow = WINDOWS.style, epochTag = 'v14' } = {}
+) {
+  const cycleLen = pool.length;
   const styles = valuesOf(before, 'styleFamily');
   const gapBefore = (f) => {
     const i = styles.indexOf(f);
     return i === -1 ? Infinity : i + 1;
   };
-  const earliest = new Map(STYLE_FAMILIES.map((f) => [f, Math.max(0, WINDOWS.style + 1 - gapBefore(f))]));
-  const rng = rngFor(`cycle-${cycle}`, 'style', hashString(styles.slice(0, STYLE_CYCLE).join('|')));
-  const left = [...STYLE_FAMILIES];
+  const earliest = new Map(pool.map((f) => [f, Math.max(0, banWindow + 1 - gapBefore(f))]));
+  const rng = rngFor(`${epochTag}-cycle-${cycle}`, 'style', hashString(styles.slice(0, cycleLen).join('|')));
+  const left = [...pool];
   const plan = [];
-  for (let q = 0; q < STYLE_CYCLE; q++) {
+  for (let q = 0; q < cycleLen; q++) {
     const eligible = left.filter((f) => earliest.get(f) <= q);
     const from = eligible.length ? eligible : left;
     const pick = from[Math.floor(rng() * from.length)];
@@ -200,12 +194,9 @@ export function planStyleCycle(cycle, before) {
   return plan;
 }
 
-/**
- * Roll every value for one date.
- * `nth` separates two sites on the same date (the second gets a different stream);
- * it defaults to 1 + the number of same-day sites already in history.
- */
 export function rollDay(date, history, { nth } = {}) {
+  const isV14 = date >= STYLE_V14_CUTOFF;
+  const layoutBan = isV14 ? WINDOWS.layout : WINDOWS.legacyLayout;
   const n = nth ?? 1 + history.filter((h) => h.created === date).length;
   const rng = (dim) => rngFor(date, dim, n);
   const fallbacks = [];
@@ -214,29 +205,46 @@ export function rollDay(date, history, { nth } = {}) {
     return result.value;
   };
 
-  // Style first: the next family in this cycle's planned order. Following the plan
-  // always clears the gap rule; the check only matters if history went off-plan.
-  const { remaining } = styleCycle(history);
-  const recentStyles = valuesOf(history, 'styleFamily').slice(0, WINDOWS.style);
+  // 1. Visual style family first (equal cycle of 20 in v14).
+  const { remaining, banWindow } = styleCycle(history, { asOfDate: date });
+  const recentStyles = valuesOf(history, 'styleFamily').slice(0, banWindow);
   let styleFamily = remaining.find((f) => !recentStyles.includes(f));
   if (!styleFamily) {
     styleFamily = remaining[0];
     fallbacks.push('style');
   }
 
-  // Then a layout the style family may pair with.
+  // 2. Layout family compatible with style family.
+  const layoutPool = isV14 ? LAYOUT_FAMILIES : LAYOUT_FAMILIES.slice(0, 17);
   const layoutFamily = take(
     'layout',
-    pickRotated(LAYOUT_FAMILIES, valuesOf(history, 'layoutFamily'), {
-      ban: WINDOWS.layout,
+    pickRotated(layoutPool, valuesOf(history, 'layoutFamily'), {
+      ban: layoutBan,
       cap: WINDOWS.layoutCap,
       exclude: STYLE_FAMILY_BY_NAME[styleFamily].excludeLayouts,
       rng: rng('layout'),
     })
   );
 
-  // Font pairing: one of the family's pairings, none of whose faces are banned.
-  // If every pairing is blocked, the least-recently-used one is returned and flagged.
+  // 3. Page architecture (1-5 pages) compatible with layout family, avoiding 3 single-pagers in a row.
+  const compatArchs = ARCHITECTURES.filter((a) => !a.excludeLayouts.includes(layoutFamily)).map((a) => a.name);
+  const lastTwoSinglePage =
+    history.length >= 2 && (history[0]?.pageCount ?? 1) === 1 && (history[1]?.pageCount ?? 1) === 1;
+  const archExcludes = lastTwoSinglePage
+    ? ARCHITECTURES.filter((a) => a.pageCount === 1).map((a) => a.name)
+    : [];
+  const allowedArchs = compatArchs.filter((name) => !archExcludes.includes(name));
+  const architecture = take(
+    'architecture',
+    pickRotated(ARCHITECTURE_NAMES, valuesOf(history, 'architecture'), {
+      ban: WINDOWS.architecture,
+      allowed: allowedArchs.length ? allowedArchs : compatArchs,
+      rng: rng('architecture'),
+    })
+  );
+  const archSpec = ARCHITECTURE_BY_NAME[architecture];
+
+  // 4. Font pairing from style family.
   const banned = bannedFonts(history).all;
   const pairs = STYLE_FAMILY_BY_NAME[styleFamily].fonts;
   const pairKeys = pairs.map(pairKey);
@@ -252,15 +260,32 @@ export function rollDay(date, history, { nth } = {}) {
   const fonts = pairs[pairKeys.indexOf(fontsKey)];
   if (blocked.includes(fontsKey)) fallbacks.push('fonts');
 
+  // 5. TWO compatible, non-clashing video placement slots per site in v14.
+  const primaryHistory = valuesOf(history, 'videoPlacement');
   const videoPlacement = take(
     'placement',
-    pickRotated(VIDEO_PLACEMENTS, valuesOf(history, 'videoPlacement'), {
+    pickRotated(VIDEO_PLACEMENTS, primaryHistory, {
       ban: WINDOWS.placement,
       allowed: PLACEMENT_BY_FAMILY[layoutFamily],
       rng: rng('placement'),
     })
   );
 
+  // Secondary slot: never identical to primary, and never a second hero-region slot.
+  const secondaryExcludes = HERO_VIDEO_SLOTS.has(videoPlacement)
+    ? [...HERO_VIDEO_SLOTS]
+    : [videoPlacement];
+  const secondaryVideoPlacement = take(
+    'secondaryPlacement',
+    pickRotated(VIDEO_PLACEMENTS, [videoPlacement, ...placementHistoryOf(history)], {
+      ban: WINDOWS.secondaryPlacement,
+      allowed: PLACEMENT_BY_FAMILY[layoutFamily],
+      exclude: secondaryExcludes,
+      rng: rng('secondaryPlacement'),
+    })
+  );
+
+  // 6. Signature effect + remaining brief axes.
   const signatureEffect = take(
     'effect',
     pickRotated(SIGNATURE_EFFECTS, valuesOf(history, 'signatureEffect'), { ban: WINDOWS.effect, rng: rng('effect') })
@@ -272,11 +297,15 @@ export function rollDay(date, history, { nth } = {}) {
   return {
     date,
     nth: n,
-    architecture: axis('architecture', ARCHITECTURE_NAMES, 'architecture', WINDOWS.architecture),
+    architecture,
+    pageCount: archSpec.pageCount,
+    wordFloor: archSpec.wordFloor,
+    imageRange: archSpec.imageRange,
     layoutFamily,
     styleFamily,
     fonts,
     videoPlacement,
+    secondaryVideoPlacement,
     signatureEffect,
     sector: axis('sector', SECTOR_NAMES, 'sector', WINDOWS.sector),
     tone: axis('tone', TONES, 'tone', WINDOWS.tone),
@@ -286,16 +315,10 @@ export function rollDay(date, history, { nth } = {}) {
   };
 }
 
-/** A rolled row, shaped like a history record so later rows ban it. Palette is unknown until built. */
 function rowAsRecord(row) {
   return { ...row, slug: `(scheduled ${row.date})`, created: row.date, fonts: row.fonts, palette: null };
 }
 
-/**
- * Roll `days` consecutive dates. Each row joins a virtual history before the next
- * is rolled, so rows inside one schedule ban each other -- a schedule pasted once
- * a week can no longer repeat itself mid-week.
- */
 export function buildSchedule(startDate, days, history) {
   const virtual = [...history];
   const rows = [];
@@ -313,22 +336,19 @@ const agoText = (history, field, value) => {
   return i === -1 ? '' : ` (used ${i + 1} site${i ? 's' : ''} ago: ${history[i].slug})`;
 };
 
-/**
- * Judge one site's rolled + shipped values against the sites before it.
- *
- * @param {object} site - { layoutFamily, videoPlacement, signatureEffect, styleFamily, fonts, palette, ctaTexts }
- * @param {object[]} history - newest first, excluding the site itself (see loadHistory)
- * @returns {{ fails: string[], warns: string[] }}
- */
-export function varietyFindings(site, history) {
+export function varietyFindings(site, history, { asOfDate = null } = {}) {
   const fails = [];
   const warns = [];
+  const effectiveDate = asOfDate ?? site.created ?? STYLE_V14_CUTOFF;
+  const isV14 = effectiveDate >= STYLE_V14_CUTOFF;
+  const layoutBan = isV14 ? WINDOWS.layout : WINDOWS.legacyLayout;
+  const styleBan = isV14 ? WINDOWS.style : WINDOWS.legacyStyle;
 
   // Layout.
   const layouts = valuesOf(history, 'layoutFamily');
-  if (layouts.slice(0, WINDOWS.layout).includes(site.layoutFamily)) {
+  if (layouts.slice(0, layoutBan).includes(site.layoutFamily)) {
     fails.push(
-      `layoutFamily "${site.layoutFamily}" is inside the ${WINDOWS.layout}-site ban${agoText(history, 'layoutFamily', site.layoutFamily)}`
+      `layoutFamily "${site.layoutFamily}" is inside the ${layoutBan}-site ban${agoText(history, 'layoutFamily', site.layoutFamily)}`
     );
   }
   const capCount = layouts.slice(0, WINDOWS.layoutCap.window).filter((l) => l === site.layoutFamily).length;
@@ -338,7 +358,7 @@ export function varietyFindings(site, history) {
     );
   }
 
-  // Video placement: banned only while a compatible slot was free.
+  // Primary video placement.
   const placements = valuesOf(history, 'videoPlacement');
   const bannedSlots = new Set(placements.slice(0, WINDOWS.placement));
   if (bannedSlots.has(site.videoPlacement)) {
@@ -349,6 +369,25 @@ export function varietyFindings(site, history) {
       );
     } else {
       warns.push(`videoPlacement "${site.videoPlacement}" reused: every compatible slot was banned (allowed fallback)`);
+    }
+  }
+
+  // Secondary video placement (mandatory on v14 sites).
+  if (isV14) {
+    if (!site.secondaryVideoPlacement) {
+      fails.push('meta.secondaryVideoPlacement missing -- v14 sites ship 2 distinct video placements');
+    } else if (site.secondaryVideoPlacement === site.videoPlacement) {
+      fails.push(
+        `secondaryVideoPlacement "${site.secondaryVideoPlacement}" must differ from primary videoPlacement`
+      );
+    } else if (HERO_VIDEO_SLOTS.has(site.videoPlacement) && HERO_VIDEO_SLOTS.has(site.secondaryVideoPlacement)) {
+      fails.push(
+        `videoPlacement "${site.videoPlacement}" and secondaryVideoPlacement "${site.secondaryVideoPlacement}" cannot both be hero slots`
+      );
+    } else if (!(PLACEMENT_BY_FAMILY[site.layoutFamily] ?? []).includes(site.secondaryVideoPlacement)) {
+      fails.push(
+        `secondaryVideoPlacement "${site.secondaryVideoPlacement}" is not compatible with layoutFamily "${site.layoutFamily}"`
+      );
     }
   }
 
@@ -365,14 +404,14 @@ export function varietyFindings(site, history) {
   } else if (!STYLE_FAMILY_SET.has(site.styleFamily)) {
     fails.push(`meta.styleFamily "${site.styleFamily}" is not one of: ${STYLE_FAMILIES.join(' | ')}`);
   } else {
-    const { cycle, position, used, remaining } = styleCycle(history);
+    const { cycle, cycleLen, position, used, remaining } = styleCycle(history, { asOfDate: effectiveDate });
     if (used.has(site.styleFamily)) {
       fails.push(
-        `styleFamily "${site.styleFamily}" was already used in this rotation cycle (cycle ${cycle + 1}, ${position}/${STYLE_CYCLE} built) -- each cycle uses every family once; still unused: ${remaining.join(', ')}`
+        `styleFamily "${site.styleFamily}" was already used in this rotation cycle (cycle ${cycle + 1}, ${position}/${cycleLen} built) -- each cycle uses every family once; still unused: ${remaining.join(', ')}`
       );
-    } else if (valuesOf(history, 'styleFamily').slice(0, WINDOWS.style).includes(site.styleFamily)) {
+    } else if (valuesOf(history, 'styleFamily').slice(0, styleBan).includes(site.styleFamily)) {
       fails.push(
-        `styleFamily "${site.styleFamily}" is inside the ${WINDOWS.style}-site gap${agoText(history, 'styleFamily', site.styleFamily)}`
+        `styleFamily "${site.styleFamily}" is inside the ${styleBan}-site gap${agoText(history, 'styleFamily', site.styleFamily)}`
       );
     }
     if (STYLE_FAMILY_BY_NAME[site.styleFamily].excludeLayouts.includes(site.layoutFamily)) {
@@ -424,10 +463,10 @@ export function varietyFindings(site, history) {
     if (a && b && p.accent !== 'neutral' && a.palette.accent === p.accent && b.palette.accent === p.accent) {
       warns.push(`accent hue "${p.accent}" is the third in a row (${a.slug}, ${b.slug})`);
     }
-    const expect = STYLE_FAMILY_SET.has(site.styleFamily) ? expectedBase(site.styleFamily) : null;
-    if (expect && p.base !== expect) {
+    const allowedBases = STYLE_FAMILY_SET.has(site.styleFamily) ? expectedBasesOf(site.styleFamily) : [];
+    if (allowedBases.length && !allowedBases.includes(p.base)) {
       warns.push(
-        `palette base "${p.base}" is not the base "${site.styleFamily}" usually produces ("${expect}") -- confirm the palette follows the family`
+        `palette base "${p.base}" is outside the usual bases for "${site.styleFamily}" (${allowedBases.join(' or ')}) -- confirm the palette follows the family`
       );
     }
   }

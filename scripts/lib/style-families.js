@@ -1,28 +1,21 @@
 /**
  * Canonical visual style families for meta.styleFamily and brief §5 / §6 / §7.
  *
- * The Variety Engine used to roll layout, video slot and effect but left palette
- * and type to the brief writer's taste. Its taste converged: 30 of 31 sites from
- * 2026-08-14 shipped a light grey ground, a navy-ink primary and an amber accent,
- * with the same handful of grotesks. Layout names rotated; the look did not.
- * A style family is the missing dimension -- palette direction, type class,
- * surface motifs and imagery -- rolled and rotated like everything else.
+ * Expanded in v14 from 14 -> 20 distinct visual design families, with 60 completely
+ * disjoint Google Font pairings (3 per family, 120 unique verified Google Fonts).
  *
- * Rotation is EQUAL: every run of 14 sites uses all 14 families exactly once,
- * in a fresh random order (scripts/lib/rotation.js). No family is special.
- *
- * `sample` is an internal reference palette, used only to derive the family's
- * expected palette base (check-variety warns when a site claims a family but
- * ships a palette that fingerprints elsewhere). It is not printed in the brief:
- * the brief carries the prose direction so two sites in one family still differ.
- *
- * Font pairings never repeat across families. Keep in sync with the brief
- * prompt's Visual style family table.
+ * Rotation is EQUAL:
+ *   - Sites from ROTATION_CUTOFF (2026-10-04) through 2026-12-31 ran 14-family cycles
+ *     (LEGACY_14_STYLE_FAMILIES).
+ *   - Sites from STYLE_V14_CUTOFF (2027-01-01) onward run 20-family cycles (STYLE_FAMILIES),
+ *     using every family once per 20 builds in random order while maintaining STYLE_BAN_WINDOW
+ *     across cycle seams.
  */
 import { fingerprintColors, paletteColors, paletteFingerprint, parseColor, toOklab } from './site-fingerprint.js';
 
-/** A family may not recur within this many sites -- across a cycle boundary too. */
-export const STYLE_BAN_WINDOW = 7;
+/** Minimum site gap before any style family may recur -- across a cycle boundary too. */
+export const STYLE_BAN_WINDOW = 8;
+export const LEGACY_STYLE_BAN_WINDOW = 7;
 
 /** The palette base 30 of 31 sites converged on. Allowed only for the family that owns it. */
 export const ATTRACTOR_BASE = 'light|ink-blue';
@@ -34,6 +27,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Cool concrete grey ground, navy-ink primary, one safety amber or signal yellow accent.',
     sample: { bg: 'hsl(210, 10%, 92%)', primary: 'hsl(215, 25%, 12%)', accent: 'hsl(42, 95%, 45%)' },
+    expectedBases: ['light|ink-blue', 'dark-blue|pale'],
     type: 'Condensed or heavy grotesque display with a utilitarian mono.',
     fonts: [
       ['Chivo', 'Chivo Mono'],
@@ -50,6 +44,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Pure white ground, true black type, exactly one signal red used sparingly.',
     sample: { bg: '#ffffff', primary: 'hsl(0, 0%, 6%)', accent: 'hsl(4, 85%, 48%)' },
+    expectedBases: ['light|ink'],
     type: 'Neo-grotesque at extreme size contrast; flush-left, ragged-right.',
     fonts: [
       ['Schibsted Grotesk', 'Geist Mono'],
@@ -58,7 +53,8 @@ export const STYLE_FAMILY_SPECS = [
     ],
     motifs: 'Huge numerals, thick black rules, asymmetric modular grid, generous negative space.',
     imagery: 'Clean objective product and architecture photography, hard daylight, no filters.',
-    forbid: 'Hairline-ruled dense columns (broadsheet anti-pattern); more than one accent colour.',
+    forbid:
+      'Hairline-ruled dense columns (broadsheet anti-pattern); more than one accent colour; pairing with editorial magazine or index / ledger.',
     excludeLayouts: ['editorial magazine', 'index / ledger'],
   },
   {
@@ -66,6 +62,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Tinted uncoated paper ground (pale lemon or blush), riso federal blue, fluorescent pink.',
     sample: { bg: 'hsl(48, 60%, 92%)', primary: 'hsl(222, 70%, 42%)', accent: 'hsl(330, 95%, 60%)' },
+    expectedBases: ['light-warm|blue', 'light-warm|ink-blue'],
     type: 'Chunky expressive grotesque with a typewriter-ish mono.',
     fonts: [
       ['Bricolage Grotesque', 'DM Mono'],
@@ -82,6 +79,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Pale sage ground, deep forest-ink primary, madder or berry accent.',
     sample: { bg: 'hsl(95, 30%, 87%)', primary: 'hsl(150, 35%, 16%)', accent: 'hsl(340, 60%, 38%)' },
+    expectedBases: ['light-green|ink-green'],
     type: 'Old-style or display serif with a quiet humanist sans.',
     fonts: [
       ['Gloock', 'Karla'],
@@ -98,6 +96,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Warm sand ground, mid teal primary, mustard accent, optional olive.',
     sample: { bg: 'hsl(38, 45%, 86%)', primary: 'hsl(178, 45%, 30%)', accent: 'hsl(44, 85%, 52%)' },
+    expectedBases: ['light-warm|teal', 'light-warm|ink-teal'],
     type: 'Geometric sans display (no serif display) with a slab or bookish text face.',
     fonts: [
       ['League Spartan', 'Lora'],
@@ -114,6 +113,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Near-white daylight ground, mid fjord-teal primary, one lingonberry accent.',
     sample: { bg: 'hsl(200, 20%, 97%)', primary: 'hsl(190, 45%, 32%)', accent: 'hsl(350, 70%, 45%)' },
+    expectedBases: ['light|cyan', 'light|teal', 'light|ink-teal'],
     type: 'Soft humanist sans with a calm text serif.',
     fonts: [
       ['Nunito Sans', 'Spectral'],
@@ -130,6 +130,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'dark',
     palette: 'Oxblood-black ground, oxblood primary, brass or champagne accent, ivory text.',
     sample: { bg: 'hsl(350, 35%, 9%)', primary: 'hsl(350, 55%, 32%)', accent: 'hsl(42, 55%, 58%)' },
+    expectedBases: ['dark-warm|red', 'dark-warm|ink-warm', 'dark|red'],
     type: 'High-contrast didone with a refined narrow or humanist sans.',
     fonts: [
       ['Bodoni Moda', 'Tenor Sans'],
@@ -146,6 +147,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'dark',
     palette: 'Prussian-blue ground, white and pale-blue line work, one rust accent.',
     sample: { bg: 'hsl(212, 70%, 22%)', primary: 'hsl(205, 40%, 94%)', accent: 'hsl(18, 75%, 48%)' },
+    expectedBases: ['dark-blue|pale-blue', 'dark-blue|pale'],
     type: 'Drafting mono or stencil display with a semi-condensed sans.',
     fonts: [
       ['Sometype Mono', 'Barlow Semi Condensed'],
@@ -162,6 +164,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Lemon or bubblegum ground, tomato-red primary, cobalt accent; flat saturated blocks.',
     sample: { bg: 'hsl(52, 100%, 78%)', primary: 'hsl(6, 85%, 52%)', accent: 'hsl(222, 85%, 50%)' },
+    expectedBases: ['light-warm|red', 'light-warm|orange'],
     type: 'Fat rounded or swash display with a friendly geometric sans.',
     fonts: [
       ['Bagel Fat One', 'Nunito'],
@@ -178,6 +181,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'dark',
     palette: 'Near-black ground, bone-white type, at most one red used in two places or fewer.',
     sample: { bg: 'hsl(0, 0%, 5%)', primary: 'hsl(40, 10%, 94%)', accent: 'hsl(2, 85%, 50%)' },
+    expectedBases: ['dark|pale', 'dark|pale-warm'],
     type: 'Tall condensed display with a classical text serif.',
     fonts: [
       ['Bebas Neue', 'Crimson Pro'],
@@ -194,6 +198,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'dark',
     palette: 'Deep jungle-green ground, hibiscus-pink primary, mango accent.',
     sample: { bg: 'hsl(155, 55%, 14%)', primary: 'hsl(340, 85%, 60%)', accent: 'hsl(40, 95%, 58%)' },
+    expectedBases: ['dark-green|pink', 'dark-green|red'],
     type: 'Fat-face or high-contrast display serif with a clean modern sans.',
     fonts: [
       ['Abril Fatface', 'Figtree'],
@@ -210,6 +215,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Off-white paper ground, acid lime as a large surface colour, black ink.',
     sample: { bg: 'hsl(60, 20%, 95%)', primary: 'hsl(75, 95%, 55%)', accent: 'hsl(0, 0%, 7%)' },
+    expectedBases: ['light|pale-green', 'light|ink', 'light|lime'],
     type: 'Wide or variable display grotesque with a crisp mono.',
     fonts: [
       ['Unbounded', 'Fragment Mono'],
@@ -226,6 +232,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'mid',
     palette: 'Madder-red ground, cream primary, marigold and indigo accents.',
     sample: { bg: 'hsl(8, 62%, 40%)', primary: 'hsl(40, 45%, 92%)', accent: 'hsl(42, 90%, 55%)' },
+    expectedBases: ['mid-red|pale-warm', 'dark-warm|pale-warm', 'mid-orange|pale-warm'],
     type: 'Wood-type slab display with a sturdy humanist text face.',
     fonts: [
       ['Alfa Slab One', 'Lato'],
@@ -242,6 +249,7 @@ export const STYLE_FAMILY_SPECS = [
     mode: 'light',
     palette: 'Chalky mint or blush ground, plum-ink primary, coral accent.',
     sample: { bg: 'hsl(150, 35%, 90%)', primary: 'hsl(320, 30%, 22%)', accent: 'hsl(12, 80%, 62%)' },
+    expectedBases: ['light-green|ink-violet', 'light-green|ink-warm', 'light-warm|ink-violet', 'light-warm|ink-warm'],
     type: 'Soft contemporary serif with a clean grotesque text face.',
     fonts: [
       ['Instrument Serif', 'Instrument Sans'],
@@ -253,23 +261,138 @@ export const STYLE_FAMILY_SPECS = [
     forbid: 'Lavender or indigo (purple anti-pattern); gradients.',
     excludeLayouts: [],
   },
+  // --- 6 new v14 visual style / design families ------------------------------
+  {
+    name: 'japanese woodblock / washi',
+    mode: 'light',
+    palette: 'Warm kozo/bamboo washi ground, sumi-charcoal primary, vermilion hanko-seal accent, muted indigo secondary.',
+    sample: { bg: 'hsl(40, 42%, 89%)', primary: 'hsl(35, 18%, 14%)', accent: 'hsl(10, 78%, 46%)' },
+    expectedBases: ['light-warm|ink-warm', 'light-warm|ink'],
+    type: 'Crisp mincho/editorial serif display with a clean contemporary sans.',
+    fonts: [
+      ['Shippori Mincho', 'Kumbh Sans'],
+      ['Hina Mincho', 'Plus Jakarta Sans'],
+      ['Gilda Display', 'M PLUS 1p'],
+    ],
+    motifs:
+      'Vertical writing-mode side-stamps, square vermilion hanko chop marks, asymmetric ma negative space, fine 1px sumi rules.',
+    imagery: 'Flat-lit woodblock-graded plates, textured paper grain, quiet architectural framing.',
+    forbid: 'Neon glows; heavy 3D drop shadows; pairing with terminal / data-readout or neo-brutalist masonry.',
+    excludeLayouts: ['terminal / data-readout', 'neo-brutalist masonry'],
+  },
+  {
+    name: 'art deco / streamline moderne',
+    mode: 'dark',
+    palette: 'Deep obsidian-emerald ground, burnished sunburst-gold primary, cinnabar or jade accent, pearl text.',
+    sample: { bg: 'hsl(172, 48%, 10%)', primary: 'hsl(43, 72%, 60%)', accent: 'hsl(14, 78%, 52%)' },
+    expectedBases: ['dark-teal|orange', 'dark-green|orange', 'dark-teal|yellow'],
+    type: 'Geometric Art Deco or engraved display with a sleek wide-tracked geometric sans.',
+    fonts: [
+      ['Poiret One', 'Josefin Sans'],
+      ['Marcellus', 'Raleway'],
+      ['Cinzel', 'Questrial'],
+    ],
+    motifs:
+      'Stepped ziggurat corners (clip-path), double inline metallic hairlines, sunburst dividers, octagonal frames, wide-tracked caps.',
+    imagery: 'Dramatic architectural perspective, gleaming lacquer/brass/chrome highlights, theatrical spotlights.',
+    forbid: 'Soft SaaS pills; pairing with terminal / data-readout or brutalist stacked.',
+    excludeLayouts: ['terminal / data-readout', 'brutalist stacked'],
+  },
+  {
+    name: 'bauhaus primary / constructivist',
+    mode: 'light',
+    palette: 'Warm alabaster canvas ground, constructivist cobalt-blue primary, signal vermilion and cadmium-yellow blocks, stark black rules.',
+    sample: { bg: 'hsl(44, 38%, 91%)', primary: 'hsl(220, 82%, 38%)', accent: 'hsl(8, 84%, 48%)' },
+    expectedBases: ['light-warm|blue', 'light-warm|red'],
+    type: 'Bold geometric constructivist display with a rationalist grotesque body.',
+    fonts: [
+      ['Syne', 'Work Sans'],
+      ['Kanit', 'Epilogue'],
+      ['Staatliches', 'Asap'],
+    ],
+    motifs:
+      'Circle/triangle/square SVG primitives, thick 3-4px black structural rules, diagonal constructivist bars, asymmetric colour-blocked cells.',
+    imagery: 'High-contrast photomontage cutouts paired with bold primary-colour geometric planes.',
+    forbid: 'Pastel washes; soft blurred shadows; pairing with ultra-minimal full-bleed.',
+    excludeLayouts: ['ultra-minimal full-bleed'],
+  },
+  {
+    name: 'phosphor amber / crt instrumentation',
+    mode: 'dark',
+    palette: 'Smoked-umber cathode ground, warm amber-phosphor primary, copper-orange or chartreuse reticle accent.',
+    sample: { bg: 'hsl(32, 32%, 7%)', primary: 'hsl(38, 96%, 56%)', accent: 'hsl(78, 80%, 52%)' },
+    expectedBases: ['dark-warm|orange', 'dark|orange'],
+    type: 'Technical squared/instrumentation display with a crisp tabular sans.',
+    fonts: [
+      ['Oxanium', 'Bai Jamjuree'],
+      ['Share Tech Mono', 'Rajdhani'],
+      ['Orbitron', 'Chakra Petch'],
+    ],
+    motifs:
+      'Oscilloscope reticle ticks, chamfered bezel frames, subtle scanline micro-grid, segmented tabular telemetry bars.',
+    imagery: 'Amber-monochrome duotone instrumentation plates, macro hardware details, thermal/oscilloscope traces.',
+    forbid: 'Purple/cyberpunk neon clichés; pairing with editorial magazine or ultra-minimal full-bleed.',
+    excludeLayouts: ['editorial magazine', 'ultra-minimal full-bleed'],
+  },
+  {
+    name: 'maritime signal-flag / regatta',
+    mode: 'mid',
+    palette: 'Deep Admiralty signal-cobalt mid ground, crisp sailcloth-white primary, international flare-orange or burgee-yellow accent.',
+    sample: { bg: 'hsl(216, 72%, 34%)', primary: 'hsl(45, 30%, 96%)', accent: 'hsl(46, 96%, 52%)' },
+    expectedBases: ['mid-blue|pale-warm', 'mid-blue|pale', 'dark-blue|pale-warm'],
+    type: 'Bold hull-stencil or condensed pennant display with a clear humanist utility sans.',
+    fonts: [
+      ['Oswald', 'Public Sans'],
+      ['Francois One', 'Source Sans 3'],
+      ['Teko', 'Barlow'],
+    ],
+    motifs:
+      'Quartered and diagonal signal-flag SVG blocks, stitched zig-zag seam rules, degree/minute coordinate ticks, bold hull numerals.',
+    imagery: 'Crisp open-water and deck hardware photography in bright marine sunlight, canvas and rope textures.',
+    forbid: 'Murky grey concrete grounds; pairing with terminal / data-readout.',
+    excludeLayouts: ['terminal / data-readout'],
+  },
+  {
+    name: 'terracotta & limewash mediterranean',
+    mode: 'mid',
+    palette: 'Sun-baked raw-sienna or ochre limewash ground, chalk-white primary, ultramarine-tile or olive-cypress accent.',
+    sample: { bg: 'hsl(22, 58%, 38%)', primary: 'hsl(38, 35%, 95%)', accent: 'hsl(218, 78%, 50%)' },
+    expectedBases: ['mid-orange|pale-warm', 'dark-warm|pale-warm', 'mid-red|pale-warm'],
+    type: 'Warm incised editorial serif display with a clean contemporary sans.',
+    fonts: [
+      ['Fraunces', 'Manrope'],
+      ['Cormorant Garamond', 'Hanken Grotesk'],
+      ['Newsreader', 'Albert Sans'],
+    ],
+    motifs:
+      'Saturated sun-washed plaster surfaces (never pale cream), ceramic tile geometric borders, keystone arches, sharp sundial shadow angles.',
+    imagery: 'Golden-hour architectural stone, glazed ceramic, olive wood, linen and crisp Mediterranean shadow lines.',
+    forbid: 'Pale #F4F1EA cream ground (must use saturated mid-tone ochre/sienna ground); pairing with terminal / data-readout or neo-brutalist masonry.',
+    excludeLayouts: ['terminal / data-readout', 'neo-brutalist masonry'],
+  },
 ];
 
 export const STYLE_FAMILIES = STYLE_FAMILY_SPECS.map((f) => f.name);
+export const LEGACY_14_STYLE_FAMILIES = STYLE_FAMILIES.slice(0, 14);
+export const LEGACY_14_STYLE_FAMILY_SET = new Set(LEGACY_14_STYLE_FAMILIES);
 export const STYLE_FAMILY_SET = new Set(STYLE_FAMILIES);
 export const STYLE_FAMILY_BY_NAME = Object.fromEntries(STYLE_FAMILY_SPECS.map((f) => [f.name, f]));
 
-/** Palette base the family's sample fingerprints to, e.g. "light|ink-blue". */
+/** Canonical primary expected base, plus full allowed set of bases for the family. */
 export const expectedBase = (name) => {
   const spec = STYLE_FAMILY_BY_NAME[name];
   return spec ? fingerprintColors(spec.sample)?.base : null;
 };
 
+export const expectedBasesOf = (name) => {
+  const spec = STYLE_FAMILY_BY_NAME[name];
+  if (!spec) return [];
+  const sampleBase = fingerprintColors(spec.sample)?.base;
+  return [...new Set([...(spec.expectedBases ?? []), ...(sampleBase ? [sampleBase] : [])])];
+};
+
 /**
  * Hand-checked style family of sites shipped before meta.styleFamily existed.
- * Overrides classifyStyleFamily() for these slugs. Lives here rather than in
- * their meta.json because the visual-review digest hashes meta.json: editing it
- * would stale every review. Add a slug here to correct a misclassification.
  */
 export const LEGACY_STYLE_FAMILY = {
   megabivvy: 'industrial safety-signage',
@@ -294,15 +417,6 @@ const SAMPLES = STYLE_FAMILY_SPECS.map((f) => ({
 }));
 const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-/**
- * Nearest style family for a site that predates the families, from its :root palette.
- * The house look (light grey ground + navy ink) is matched by rule, because a
- * nearest-colour match scatters it across several families; everything else goes
- * to the family whose reference palette is closest in OKLab, the ground weighted
- * most. Approximate by nature -- these sites were not built to a family -- but it
- * keeps sites that look alike in the same group, which is what the hub order needs.
- * @returns {string | null} null when the palette cannot be read
- */
 export function classifyStyleFamily(vars) {
   const fp = paletteFingerprint(vars);
   if (!fp) return null;
@@ -321,11 +435,6 @@ export function classifyStyleFamily(vars) {
   return best;
 }
 
-/**
- * The one place a site's style family is decided: meta.styleFamily, else the
- * hand-checked legacy map, else the palette classifier.
- * @returns {{ family: string | null, source: 'meta' | 'legacy' | 'classified' | null }}
- */
 export function resolveStyleFamily(slug, meta, vars) {
   if (STYLE_FAMILY_SET.has(meta?.styleFamily)) return { family: meta.styleFamily, source: 'meta' };
   if (LEGACY_STYLE_FAMILY[slug]) return { family: LEGACY_STYLE_FAMILY[slug], source: 'legacy' };

@@ -81,15 +81,18 @@ const fp = siteFingerprint(site.absolutePath);
 const history = loadHistory(ROOT, { beforeDate: created, excludeSlug: site.slug });
 const { fails, warns } = varietyFindings(
   {
+    created,
     layoutFamily: meta.layoutFamily,
     videoPlacement: meta.videoPlacement,
+    secondaryVideoPlacement: meta.secondaryVideoPlacement,
     signatureEffect: meta.signatureEffect,
     styleFamily: meta.styleFamily,
     fonts: fp.fonts,
     palette: fp.palette,
     ctaTexts: existsSync(site.absolutePath) ? ctaTexts(site.absolutePath) : [],
   },
-  history
+  history,
+  { asOfDate: created }
 );
 
 console.log(

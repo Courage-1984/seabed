@@ -1,7 +1,5 @@
-// Hub: fetch sites.json, sort by created (newest first), render strip + featured + filterable archive.
-// The strip and archive show sites as an equal rotation of style families (no two neighbours
-// share one); the latest drop and build numbers stay chronological.
-// We still use import.meta.glob for images so Vite hashes and resolves their final URLs.
+// Hub: fetch sites.json, sort by created (newest first), render ticker + discovery strip + latest drop + filterable archive.
+// Supports filtering by Recent, Amount of Pages (1..5 pages & Multi-Page), Layout Family, Design/Style Family, Tag, and live Search.
 import { interleaveByStyle } from './scripts/lib/style-interleave.js';
 
 const images = import.meta.glob('./sites/**/assets/**/*.{jpg,png,jpeg,webp,svg,gif}', {
@@ -14,13 +12,16 @@ const latestEl = document.getElementById('latest-drop');
 const gridEl = document.getElementById('hub-grid');
 const filtersEl = document.getElementById('archive-filters');
 const discoveryFiltersEl = document.getElementById('discovery-filters');
+const searchInputEl = document.getElementById('archive-search');
+const statsSummaryEl = document.getElementById('hub-stats-summary');
+const archiveCountEl = document.getElementById('archive-result-count');
 
 const RECENT_DAYS = 14;
+const REDUCED_MOTION =
+  typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-/** Seeds the style rotation; set once the sites load. Stable until a new site ships, then reshuffles. */
 let styleMixSeed = '';
 
-/** Reorder a newest-first list so neighbouring cards never share a style family. */
 function mixStyles(siteList) {
   return interleaveByStyle(siteList, { seed: styleMixSeed });
 }
@@ -65,12 +66,29 @@ async function loadSiteEntries() {
   const entries = await Promise.all(
     sitesData.map(async (metaData) => {
       const siteFolder = metaData.siteFolder;
-      const { title, blurb, hero, created, layoutFamily, styleFamily, tags } = metaData;
+      const slug = metaData.slug || siteFolder.split('/').pop();
+      const {
+        title,
+        blurb,
+        hero,
+        created,
+        layoutFamily,
+        styleFamily,
+        tags,
+        pageCount,
+        pages,
+        fonts,
+        sector,
+        tone,
+        signatureEffect,
+        videoPlacement,
+        secondaryVideoPlacement,
+      } = metaData;
 
       const normalizedHero = (hero || '').replace(/^\.\//, '');
       const imageGlobPath = `${siteFolder}/${normalizedHero}`;
       const imagePath = hero?.startsWith('/') ? '.' + hero : imageGlobPath;
-      
+
       const svgFavicon = `${siteFolder}/assets/favicon.svg`;
       const webpFavicon = `${siteFolder}/assets/favicon.webp`;
       const faviconGlobPath = images[webpFavicon] ? webpFavicon : svgFavicon;
@@ -80,15 +98,27 @@ async function loadSiteEntries() {
         images[faviconGlobPath] ? images[faviconGlobPath]() : Promise.resolve(faviconGlobPath),
       ]);
 
+      const count = Number(pageCount) || 1;
+      const cleanHref = metaData.href || `./${slug}/home`;
+
       return {
+        slug,
         siteFolder,
         title: title || 'Untitled',
         blurb: blurb || '',
         created: created || '1970-01-01',
+        pageCount: count,
+        pages: Array.isArray(pages) ? pages : [{ name: 'home', href: cleanHref }],
         layoutFamily: String(layoutFamily || '').trim(),
         styleFamily: styleFamily || null,
+        fonts: Array.isArray(fonts) ? fonts : [],
+        sector: sector || '',
+        tone: tone || '',
+        signatureEffect: signatureEffect || '',
+        videoPlacement: videoPlacement || '',
+        secondaryVideoPlacement: secondaryVideoPlacement || '',
         tags: Array.isArray(tags) ? tags : [],
-        href: `${siteFolder}/index.html`,
+        href: cleanHref,
         heroUrl: resolvedImageUrl,
         faviconUrl: resolvedFaviconUrl,
       };
@@ -100,7 +130,6 @@ async function loadSiteEntries() {
     return a.title.localeCompare(b.title);
   });
 
-  // Assign build numbers (chronological, oldest is 1)
   let counter = entries.length;
   for (const entry of entries) {
     entry.buildNumber = counter--;
@@ -115,7 +144,7 @@ function buildDiscoveryCell(site) {
   a.className = 'discovery-cell';
   a.target = '_blank';
   a.rel = 'noopener noreferrer';
-  a.title = site.title;
+  a.title = `${site.title} (${site.pageCount} ${site.pageCount === 1 ? 'page' : 'pages'})`;
 
   const img = document.createElement('img');
   img.src = site.heroUrl;
@@ -145,7 +174,11 @@ function buildDiscoveryCell(site) {
   const dateSpan = document.createElement('span');
   dateSpan.textContent = formatDate(site.created);
 
-  metaBottom.append(dateSpan);
+  const pageSpan = document.createElement('span');
+  pageSpan.className = 'discovery-cell-pages';
+  pageSpan.textContent = `${site.pageCount} ${site.pageCount === 1 ? 'page' : 'pages'}`;
+
+  metaBottom.append(dateSpan, pageSpan);
   meta.append(metaTop, metaBottom);
 
   const badges = document.createElement('div');
@@ -165,191 +198,182 @@ function buildDiscoveryCell(site) {
   return a;
 }
 
-function renderDiscoveryStrip(sorted) {
+let carouselCleanup = null;
+
+function renderDiscoveryStrip(ordered) {
+  if (carouselCleanup) {
+    carouselCleanup();
+    carouselCleanup = null;
+  }
+
   const track = document.createElement('div');
   track.className = 'discovery-track';
 
-  for (const site of sorted) {
+  for (const site of ordered) {
     track.appendChild(buildDiscoveryCell(site));
   }
 
   stripEl.replaceChildren(track);
+  stripEl.scrollLeft = 0;
 
-  // Setup Carousel Logic
   const prevBtn = document.getElementById('discovery-prev');
   const nextBtn = document.getElementById('discovery-next');
   const dotsContainer = document.getElementById('discovery-dots');
+  const toggleBtn = document.getElementById('discovery-auto-toggle');
+  const iconPause = toggleBtn?.querySelector('.icon-pause');
+  const iconPlay = toggleBtn?.querySelector('.icon-play');
 
-  // Update dots and buttons on scroll
   const updateState = () => {
     const cellWidth = track.children[0]?.offsetWidth || 0;
     const gap = 16;
     const itemWidth = cellWidth + gap;
 
-    const maxScroll = stripEl.scrollWidth - stripEl.clientWidth;
-    const maxIndex = itemWidth > 0 ? Math.max(0, Math.ceil(maxScroll / itemWidth)) : 0;
+    const maxScroll = Math.max(0, stripEl.scrollWidth - stripEl.clientWidth);
+    const maxIndex = itemWidth > 0 ? Math.min(24, Math.max(0, Math.ceil(maxScroll / itemWidth))) : 0;
     const numDots = maxIndex + 1;
 
     if (dotsContainer && dotsContainer.children.length !== numDots) {
       const dotsFrag = document.createDocumentFragment();
       for (let i = 0; i < numDots; i++) {
         const dot = document.createElement('button');
+        dot.type = 'button';
         dot.className = 'discovery-dot';
+        dot.tabIndex = -1;
         dot.setAttribute('aria-label', `Go to slide ${i + 1}`);
         dot.setAttribute('aria-selected', 'false');
         dot.addEventListener('click', () => {
-          stripEl.scrollTo({ left: Math.min(i * itemWidth, maxScroll), behavior: 'smooth' });
+          const targetLeft = numDots > 1 ? (i / (numDots - 1)) * maxScroll : 0;
+          stripEl.scrollTo({ left: targetLeft, behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
         });
         dotsFrag.appendChild(dot);
       }
       dotsContainer.replaceChildren(dotsFrag);
     }
 
-    const index = itemWidth > 0 ? Math.round(stripEl.scrollLeft / itemWidth) : 0;
+    const ratio = maxScroll > 0 ? stripEl.scrollLeft / maxScroll : 0;
+    const index = Math.round(ratio * maxIndex);
 
     if (dotsContainer) {
       Array.from(dotsContainer.children).forEach((dot, i) => {
         dot.setAttribute('aria-selected', i === index ? 'true' : 'false');
       });
     }
-
-    // Keep buttons enabled for looping
-    if (prevBtn) prevBtn.disabled = false;
-    if (nextBtn) nextBtn.disabled = false;
   };
 
   stripEl.addEventListener('scroll', updateState, { passive: true });
   window.addEventListener('resize', updateState, { passive: true });
-
-  // Need to wait for layout before initial update so widths are correct
   requestAnimationFrame(updateState);
 
-  // Navigation Arrows
-  const scrollByAmount = () => (track.children[0]?.offsetWidth || 0) + 16;
-  if (prevBtn) {
-    prevBtn.addEventListener('click', () => {
-      if (stripEl.scrollLeft <= 10) {
-        stripEl.scrollTo({ left: stripEl.scrollWidth, behavior: 'smooth' });
-      } else {
-        stripEl.scrollBy({ left: -scrollByAmount(), behavior: 'smooth' });
-      }
-    });
-  }
-  if (nextBtn) {
-    nextBtn.addEventListener('click', () => {
-      const maxScroll = stripEl.scrollWidth - stripEl.clientWidth;
-      if (stripEl.scrollLeft >= maxScroll - 10) {
-        stripEl.scrollTo({ left: 0, behavior: 'smooth' });
-      } else {
-        stripEl.scrollBy({ left: scrollByAmount(), behavior: 'smooth' });
-      }
-    });
-  }
+  const scrollBehavior = () => (REDUCED_MOTION ? 'auto' : 'smooth');
+  const scrollByAmount = () => (track.children[0]?.offsetWidth || 240) + 16;
 
-  // Drag to scroll
+  const onPrev = () => {
+    if (stripEl.scrollLeft <= 10) {
+      stripEl.scrollTo({ left: stripEl.scrollWidth, behavior: scrollBehavior() });
+    } else {
+      stripEl.scrollBy({ left: -scrollByAmount(), behavior: scrollBehavior() });
+    }
+  };
+  const onNext = () => {
+    const maxScroll = stripEl.scrollWidth - stripEl.clientWidth;
+    if (stripEl.scrollLeft >= maxScroll - 10) {
+      stripEl.scrollTo({ left: 0, behavior: scrollBehavior() });
+    } else {
+      stripEl.scrollBy({ left: scrollByAmount(), behavior: scrollBehavior() });
+    }
+  };
+
+  prevBtn?.addEventListener('click', onPrev);
+  nextBtn?.addEventListener('click', onNext);
+
   let isDown = false;
-  let startX;
-  let scrollLeft;
+  let startX = 0;
+  let startScrollLeft = 0;
 
-  stripEl.addEventListener('mousedown', (e) => {
+  const onMouseDown = (e) => {
     isDown = true;
-    stripEl.style.scrollBehavior = 'auto'; // disable smooth snap while dragging
+    stripEl.style.scrollBehavior = 'auto';
     stripEl.style.scrollSnapType = 'none';
     startX = e.pageX - stripEl.offsetLeft;
-    scrollLeft = stripEl.scrollLeft;
-  });
-
+    startScrollLeft = stripEl.scrollLeft;
+  };
   const endDrag = () => {
     if (!isDown) return;
     isDown = false;
-    stripEl.style.scrollBehavior = 'smooth';
+    stripEl.style.scrollBehavior = scrollBehavior();
     stripEl.style.scrollSnapType = 'x mandatory';
-    // snap to nearest
-    const cellWidth = track.children[0]?.offsetWidth || 0;
+    const cellWidth = track.children[0]?.offsetWidth || 240;
     const gap = 16;
     const index = Math.round(stripEl.scrollLeft / (cellWidth + gap));
-    stripEl.scrollTo({ left: index * (cellWidth + gap), behavior: 'smooth' });
+    stripEl.scrollTo({ left: index * (cellWidth + gap), behavior: scrollBehavior() });
   };
-
-  stripEl.addEventListener('mouseleave', endDrag);
-  stripEl.addEventListener('mouseup', endDrag);
-  stripEl.addEventListener('mousemove', (e) => {
+  const onMouseMove = (e) => {
     if (!isDown) return;
     e.preventDefault();
     const x = e.pageX - stripEl.offsetLeft;
-    const walk = (x - startX) * 1.5; // scrolling speed
-    stripEl.scrollLeft = scrollLeft - walk;
-  });
+    stripEl.scrollLeft = startScrollLeft - (x - startX) * 1.5;
+  };
 
-  // Shift + Scroll wheel support (some browsers do this natively, but this ensures it)
-  stripEl.addEventListener(
-    'wheel',
-    (e) => {
-      if (e.shiftKey && e.deltaY !== 0) {
-        e.preventDefault();
-        stripEl.style.scrollBehavior = 'auto';
-        stripEl.scrollBy({ left: e.deltaY > 0 ? 100 : -100 });
-        // Restore snap after a short delay
-        clearTimeout(stripEl._wheelTimeout);
-        stripEl._wheelTimeout = setTimeout(() => {
-          stripEl.style.scrollBehavior = 'smooth';
-          endDrag();
-        }, 150);
-      }
-    },
-    { passive: false }
-  );
+  stripEl.addEventListener('mousedown', onMouseDown);
+  stripEl.addEventListener('mouseleave', endDrag);
+  stripEl.addEventListener('mouseup', endDrag);
+  stripEl.addEventListener('mousemove', onMouseMove);
 
-  // Auto Scroll Logic
-  let autoScrollInterval;
-  let isAutoScrolling = true;
-  
-  const toggleBtn = document.getElementById('discovery-auto-toggle');
-  const iconPause = toggleBtn?.querySelector('.icon-pause');
-  const iconPlay = toggleBtn?.querySelector('.icon-play');
+  let autoScrollInterval = null;
+  let isAutoScrolling = !REDUCED_MOTION;
+
+  const syncToggleIcons = () => {
+    if (iconPause) iconPause.style.display = isAutoScrolling ? 'block' : 'none';
+    if (iconPlay) iconPlay.style.display = isAutoScrolling ? 'none' : 'block';
+  };
+  syncToggleIcons();
 
   const startAutoScroll = () => {
     if (!isAutoScrolling) return;
     clearInterval(autoScrollInterval);
     autoScrollInterval = setInterval(() => {
-      if (isDown) return; // don't scroll if dragging
+      if (isDown) return;
       if (stripEl.scrollLeft >= stripEl.scrollWidth - stripEl.clientWidth - 10) {
-        stripEl.scrollTo({ left: 0, behavior: 'smooth' });
+        stripEl.scrollTo({ left: 0, behavior: scrollBehavior() });
       } else {
-        stripEl.scrollBy({ left: scrollByAmount(), behavior: 'smooth' });
+        stripEl.scrollBy({ left: scrollByAmount(), behavior: scrollBehavior() });
       }
     }, 3500);
   };
-
   const stopAutoScroll = () => clearInterval(autoScrollInterval);
 
-  if (toggleBtn) {
-    // Prevent dragging interactions from toggling
-    toggleBtn.addEventListener('mousedown', (e) => e.stopPropagation());
-    
-    toggleBtn.addEventListener('click', () => {
-      isAutoScrolling = !isAutoScrolling;
-      if (isAutoScrolling) {
-        if (iconPause) iconPause.style.display = 'block';
-        if (iconPlay) iconPlay.style.display = 'none';
-        startAutoScroll();
-      } else {
-        if (iconPause) iconPause.style.display = 'none';
-        if (iconPlay) iconPlay.style.display = 'block';
-        stopAutoScroll();
-      }
-    });
-  }
+  const onToggle = () => {
+    isAutoScrolling = !isAutoScrolling;
+    syncToggleIcons();
+    if (isAutoScrolling) startAutoScroll();
+    else stopAutoScroll();
+  };
+  toggleBtn?.addEventListener('click', onToggle);
 
   const carouselSection = stripEl.closest('.discovery');
-  if (carouselSection) {
-    carouselSection.addEventListener('mouseenter', stopAutoScroll);
-    carouselSection.addEventListener('mouseleave', () => {
-      if (isAutoScrolling) startAutoScroll();
-    });
-  }
+  const onEnter = () => stopAutoScroll();
+  const onLeave = () => {
+    if (isAutoScrolling) startAutoScroll();
+  };
+  carouselSection?.addEventListener('mouseenter', onEnter);
+  carouselSection?.addEventListener('mouseleave', onLeave);
 
   if (isAutoScrolling) startAutoScroll();
+
+  carouselCleanup = () => {
+    stopAutoScroll();
+    stripEl.removeEventListener('scroll', updateState);
+    window.removeEventListener('resize', updateState);
+    prevBtn?.removeEventListener('click', onPrev);
+    nextBtn?.removeEventListener('click', onNext);
+    stripEl.removeEventListener('mousedown', onMouseDown);
+    stripEl.removeEventListener('mouseleave', endDrag);
+    stripEl.removeEventListener('mouseup', endDrag);
+    stripEl.removeEventListener('mousemove', onMouseMove);
+    toggleBtn?.removeEventListener('click', onToggle);
+    carouselSection?.removeEventListener('mouseenter', onEnter);
+    carouselSection?.removeEventListener('mouseleave', onLeave);
+  };
 }
 
 function renderLatestDrop(site) {
@@ -372,13 +396,27 @@ function renderLatestDrop(site) {
 
   const label = document.createElement('p');
   label.className = 'latest-drop-label';
-  label.textContent = 'Latest drop';
+  label.textContent = `Latest drop · No. ${String(site.buildNumber).padStart(3, '0')}`;
 
   const h2 = document.createElement('h2');
   h2.textContent = site.title;
 
   const blurb = document.createElement('p');
   blurb.textContent = site.blurb;
+
+  const pills = document.createElement('div');
+  pills.className = 'latest-drop-pills';
+  const specs = [
+    `${site.pageCount} ${site.pageCount === 1 ? 'page' : 'pages'}`,
+    site.layoutFamily,
+    site.styleFamily,
+  ].filter(Boolean);
+  for (const s of specs) {
+    const span = document.createElement('span');
+    span.className = 'archive-pill';
+    span.textContent = s;
+    pills.appendChild(span);
+  }
 
   const date = document.createElement('p');
   date.className = 'latest-drop-date';
@@ -389,45 +427,113 @@ function renderLatestDrop(site) {
   cta.className = 'latest-drop-cta';
   cta.target = '_blank';
   cta.rel = 'noopener noreferrer';
-  cta.textContent = 'Open build';
+  cta.textContent = 'Open build →';
 
-  copy.append(label, h2, blurb, date, cta);
+  copy.append(label, h2, blurb, pills, date, cta);
   inner.append(bg, copy);
   latestEl.replaceChildren(inner);
 }
 
-function uniqueLayoutFamilies(siteList) {
-  const set = new Set();
-  for (const site of siteList) {
-    if (site.layoutFamily) set.add(site.layoutFamily);
+function countBy(siteList, fn) {
+  const counts = new Map();
+  for (const s of siteList) {
+    const keys = fn(s);
+    for (const k of Array.isArray(keys) ? keys : [keys]) {
+      if (!k) continue;
+      counts.set(k, (counts.get(k) || 0) + 1);
+    }
   }
-  return [...set].sort((a, b) => a.localeCompare(b));
+  return counts;
 }
 
-function uniqueTags(siteList) {
-  const set = new Set();
-  for (const site of siteList) {
-    if (site.tags) site.tags.forEach((t) => set.add(t));
+function buildSubFilterOptions(siteList, category) {
+  if (category === 'pages') {
+    const singleCount = siteList.filter((s) => s.pageCount === 1).length;
+    const multiCount = siteList.filter((s) => s.pageCount > 1).length;
+    const exactCounts = new Map();
+    for (const s of siteList) {
+      if (s.pageCount > 1) exactCounts.set(s.pageCount, (exactCounts.get(s.pageCount) || 0) + 1);
+    }
+    const opts = [];
+    if (singleCount > 0) opts.push({ id: '1', label: `1 Page (${singleCount})` });
+    if (multiCount > 0) opts.push({ id: 'multi', label: `All Multi-Page (${multiCount})` });
+    for (const n of [...exactCounts.keys()].sort((a, b) => a - b)) {
+      opts.push({ id: String(n), label: `${n} Pages (${exactCounts.get(n)})` });
+    }
+    return opts;
   }
-  return [...set].sort((a, b) => a.localeCompare(b));
+
+  if (category === 'layout') {
+    const counts = countBy(siteList, (s) => s.layoutFamily);
+    return [...counts.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([k, n]) => ({ id: k, label: `${k} (${n})` }));
+  }
+
+  if (category === 'style') {
+    const counts = countBy(siteList, (s) => s.styleFamily);
+    return [...counts.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([k, n]) => ({ id: k, label: `${k} (${n})` }));
+  }
+
+  if (category === 'tag') {
+    const counts = countBy(siteList, (s) => s.tags);
+    return [...counts.entries()]
+      .sort((a, b) => a[0].localeCompare(b[0]))
+      .map(([k, n]) => ({ id: k, label: `#${k} (${n})` }));
+  }
+
+  return [];
 }
 
-function filterSites(siteList, category, subFilter, newestDate) {
-  if (category === 'all') return siteList;
-  if (category === 'recent') {
-    if (!newestDate) return siteList;
-    return siteList.filter((site) => {
+function filterSites(siteList, category, subFilter, newestDate, query = '') {
+  let out = siteList;
+  if (category === 'recent' && newestDate) {
+    out = out.filter((site) => {
       const d = parseCreated(site.created);
       return d && daysBetween(d, newestDate) <= RECENT_DAYS;
     });
+  } else if (category === 'pages' && subFilter) {
+    if (subFilter === 'multi') out = out.filter((s) => s.pageCount > 1);
+    else out = out.filter((s) => s.pageCount === Number(subFilter));
+  } else if (category === 'layout' && subFilter) {
+    out = out.filter((site) => site.layoutFamily === subFilter);
+  } else if (category === 'style' && subFilter) {
+    out = out.filter((site) => site.styleFamily === subFilter);
+  } else if (category === 'tag' && subFilter) {
+    out = out.filter((site) => site.tags && site.tags.includes(subFilter));
   }
-  if (category === 'layout' && subFilter) {
-    return siteList.filter((site) => site.layoutFamily === subFilter);
+
+  const q = String(query || '').trim().toLowerCase().replace(/^#/, '');
+  if (q) {
+    out = out.filter((s) => {
+      const hay = [
+        s.title,
+        s.slug,
+        s.blurb,
+        s.layoutFamily,
+        s.styleFamily,
+        s.sector,
+        s.tone,
+        ...(s.fonts || []),
+        ...(s.tags || []),
+        `${s.pageCount} pages`,
+        `${s.pageCount} page`,
+      ]
+        .join(' ')
+        .toLowerCase();
+      return hay.includes(q);
+    });
   }
-  if (category === 'tag' && subFilter) {
-    return siteList.filter((site) => site.tags && site.tags.includes(subFilter));
-  }
-  return siteList;
+
+  return out;
+}
+
+function orderSites(list, sortOrder) {
+  if (sortOrder === 'mix') return mixStyles(list);
+  if (sortOrder === 'asc') return [...list].reverse();
+  return list;
 }
 
 function archiveSpanClass(index) {
@@ -441,7 +547,7 @@ function renderArchiveCard(site, index) {
   const card = document.createElement('a');
   card.href = site.href;
   card.className = `archive-card ${archiveSpanClass(index)}`.trim();
-  card.style.setProperty('--i', String(index));
+  card.style.setProperty('--i', String(Math.min(index, 12)));
   card.target = '_blank';
   card.rel = 'noopener noreferrer';
 
@@ -449,7 +555,7 @@ function renderArchiveCard(site, index) {
   media.className = 'archive-card-media';
   const heroImg = document.createElement('img');
   heroImg.src = site.heroUrl;
-  heroImg.alt = `${site.title} screenshot`;
+  heroImg.alt = `${site.title} hero preview`;
   heroImg.loading = 'lazy';
   media.appendChild(heroImg);
 
@@ -458,17 +564,24 @@ function renderArchiveCard(site, index) {
 
   const metaRow = document.createElement('div');
   metaRow.className = 'archive-card-meta';
+  const metaLeft = document.createElement('span');
+  metaLeft.className = 'archive-card-meta-left';
+  const buildSpan = document.createElement('span');
+  buildSpan.className = 'archive-card-buildno';
+  buildSpan.textContent = `No. ${String(site.buildNumber).padStart(3, '0')}`;
   const time = document.createElement('time');
   time.dateTime = site.created;
   time.textContent = formatDate(site.created);
+  metaLeft.append(buildSpan, time);
+
   const favicon = document.createElement('img');
   favicon.className = 'archive-card-favicon';
   favicon.src = site.faviconUrl;
   favicon.alt = '';
-  favicon.width = 18;
-  favicon.height = 18;
+  favicon.width = 20;
+  favicon.height = 20;
   favicon.loading = 'lazy';
-  metaRow.append(time, favicon);
+  metaRow.append(metaLeft, favicon);
 
   const title = document.createElement('h3');
   title.className = 'archive-card-title';
@@ -476,14 +589,26 @@ function renderArchiveCard(site, index) {
 
   const pills = document.createElement('div');
   pills.className = 'archive-pills';
+
+  const pagePill = document.createElement('span');
+  pagePill.className = site.pageCount > 1 ? 'archive-pill archive-pill--pages' : 'archive-pill archive-pill--muted';
+  pagePill.textContent = `${site.pageCount} ${site.pageCount === 1 ? 'page' : 'pages'}`;
+  pills.appendChild(pagePill);
+
   if (site.layoutFamily) {
     const familyPill = document.createElement('span');
     familyPill.className = 'archive-pill';
     familyPill.textContent = site.layoutFamily;
     pills.appendChild(familyPill);
   }
+  if (site.styleFamily) {
+    const stylePill = document.createElement('span');
+    stylePill.className = 'archive-pill archive-pill--style';
+    stylePill.textContent = site.styleFamily;
+    pills.appendChild(stylePill);
+  }
   if (site.tags && site.tags.length > 0) {
-    site.tags.forEach((tag) => {
+    site.tags.slice(0, 2).forEach((tag) => {
       const tagPill = document.createElement('span');
       tagPill.className = 'archive-pill archive-pill--muted';
       tagPill.textContent = '#' + tag;
@@ -506,20 +631,15 @@ function renderArchiveCard(site, index) {
 
   const cta = document.createElement('span');
   cta.className = 'archive-card-cta';
-  cta.textContent = 'Open →';
+  cta.textContent = site.pageCount > 1 ? `Open ${site.pageCount}-page build →` : 'Open →';
 
-  body.append(metaRow, title);
-  if (pills.childNodes.length) body.appendChild(pills);
-  body.append(blurbEl, cta);
+  body.append(metaRow, title, pills, blurbEl, cta);
   card.append(media, body);
   return card;
 }
 
 function observeArchiveCards(cards) {
-  const reduce =
-    typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (reduce || !('IntersectionObserver' in window)) {
+  if (REDUCED_MOTION || !('IntersectionObserver' in window)) {
     cards.forEach((card) => card.classList.add('is-visible'));
     return;
   }
@@ -532,334 +652,281 @@ function observeArchiveCards(cards) {
         observer.unobserve(entry.target);
       }
     },
-    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+    { rootMargin: '0px 0px -6% 0px', threshold: 0.08 }
   );
 
   cards.forEach((card) => io.observe(card));
 }
 
-function renderArchive(siteList, category, subFilter, newestDate) {
-  const filtered = mixStyles(filterSites(siteList, category, subFilter, newestDate));
-  gridEl.classList.add('is-fading');
+const SORT_LABELS = { mix: 'Sort: Mixed styles', desc: 'Sort: Newest', asc: 'Sort: Oldest' };
+const NEXT_SORT = { mix: 'desc', desc: 'asc', asc: 'mix' };
 
-  window.setTimeout(() => {
-    if (filtered.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'archive-empty';
-      empty.textContent = 'No builds in this filter.';
-      gridEl.replaceChildren(empty);
-    } else {
-      const frag = document.createDocumentFragment();
-      const cards = filtered.map((site, i) => renderArchiveCard(site, i));
-      for (const card of cards) frag.appendChild(card);
-      gridEl.replaceChildren(frag);
-      observeArchiveCards(cards);
-    }
-    gridEl.classList.remove('is-fading');
-  }, 160);
-}
-
-function renderFilters(siteList, onChange) {
-  if (!filtersEl) return;
-  filtersEl.hidden = false;
-  filtersEl.replaceChildren();
-
-  // Category Row
-  const catRow = document.createElement('div');
-  catRow.className = 'archive-filter-row';
-
-  const categories = [
-    { id: 'all', label: 'All' },
-    { id: 'recent', label: 'Recent' },
-    { id: 'layout', label: 'By Layout' },
-    { id: 'tag', label: 'By Tag' },
-  ];
-
-  for (const cat of categories) {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'archive-filter-chip';
-    btn.dataset.category = cat.id;
-    btn.setAttribute('aria-pressed', cat.id === activeCategory ? 'true' : 'false');
-    btn.textContent = cat.label;
-    btn.addEventListener('click', () => onChange(cat.id, null));
-    catRow.appendChild(btn);
-  }
-  filtersEl.appendChild(catRow);
-
-  // Sub-filter Row
-  if (activeCategory === 'layout' || activeCategory === 'tag') {
-    const subRow = document.createElement('div');
-    subRow.className = 'archive-filter-row archive-filter-row--sub';
-
-    const items =
-      activeCategory === 'layout'
-        ? uniqueLayoutFamilies(siteList).map((f) => ({ id: f, label: f }))
-        : uniqueTags(siteList).map((t) => ({ id: t, label: '#' + t }));
-
-    for (const item of items) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'archive-filter-chip archive-filter-chip--sub';
-      btn.setAttribute('aria-pressed', item.id === activeSubFilter ? 'true' : 'false');
-      btn.textContent = item.label;
-      btn.addEventListener('click', () => onChange(activeCategory, item.id));
-      subRow.appendChild(btn);
-    }
-    filtersEl.appendChild(subRow);
-  }
-}
+const FILTER_CATEGORIES = [
+  { id: 'all', label: 'All' },
+  { id: 'recent', label: 'Recent' },
+  { id: 'pages', label: 'By Pages' },
+  { id: 'layout', label: 'By Layout' },
+  { id: 'style', label: 'By Design' },
+  { id: 'tag', label: 'By Tag' },
+];
 
 const sorted = await loadSiteEntries();
 const newestDate = parseCreated(sorted[0]?.created);
 styleMixSeed = `${sorted[0]?.created ?? ''}|${sorted.length}`;
 
-// --- News Ticker Generation ---
+if (statsSummaryEl) {
+  const multiTotal = sorted.filter((s) => s.pageCount > 1).length;
+  const stylesUsed = new Set(sorted.map((s) => s.styleFamily).filter(Boolean)).size;
+  const layoutsUsed = new Set(sorted.map((s) => s.layoutFamily).filter(Boolean)).size;
+  statsSummaryEl.textContent = `${sorted.length} curated builds · ${multiTotal} multi-page · ${layoutsUsed} layout families · ${stylesUsed} design families`;
+}
+
+// --- News Ticker Generation (tabindex="-1" inside aria-hidden container; paused under reduced motion) ---
 const renderTicker = (siteList) => {
   const tickerEl = document.getElementById('news-ticker-move');
-  if (!tickerEl) return;
+  if (!tickerEl || !siteList.length) return;
 
   const templates = [
-    "Is this the future?",
-    "Have you seen this?",
+    'Is this the future?',
+    'Have you seen this?',
     "What's the secret here?",
-    "Rewriting the rules.",
-    "A radical new approach.",
-    "Inside the operation.",
-    "Discover the truth.",
-    "Explore the latest drop.",
-    "Step into the unknown."
+    'Rewriting the rules.',
+    'A radical new approach.',
+    'Inside the operation.',
+    'Discover the craft.',
+    'Explore the latest drop.',
+    'Step inside the world.',
   ];
 
-  // Create a randomized copy of the site list for the ticker
   const shuffledSites = [...siteList].sort(() => Math.random() - 0.5);
 
   const itemsHtml = shuffledSites.map((site, index) => {
     const template = templates[index % templates.length];
-    
-    // Create a very concise, punchy snippet (max 50 chars)
     let snippet = site.blurb.split('.')[0].trim();
     if (snippet.length > 50) snippet = snippet.substring(0, 47) + '...';
-    if (!snippet.endsWith('.') && !snippet.endsWith('?') && !snippet.endsWith('!')) snippet += '.';
-    
-    return `<a href="${site.href}" class="ticker-item" target="_blank" rel="noopener noreferrer" data-title="${site.title}" data-img="${site.heroUrl}">
+    if (snippet && !/[.?!]$/.test(snippet)) snippet += '.';
+
+    return `<a href="${site.href}" class="ticker-item" tabindex="-1" target="_blank" rel="noopener noreferrer" data-title="${site.title.replace(/"/g, '&quot;')}" data-img="${site.heroUrl}">
       <img src="${site.faviconUrl}" alt="" class="ticker-favicon" loading="lazy" width="14" height="14" />
       <span class="ticker-text">${template} ${snippet}</span>
     </a>`;
   });
 
-  // Duplicate for infinite scroll loop
   tickerEl.innerHTML = itemsHtml.join('') + itemsHtml.join('');
 
-  // Tooltip Logic
   const tooltip = document.getElementById('ticker-preview');
   const tooltipTitle = document.getElementById('ticker-preview-title');
   const tooltipImg = document.getElementById('ticker-preview-img');
 
   tickerEl.addEventListener('mouseover', (e) => {
     const item = e.target.closest('.ticker-item');
-    if (item) {
+    if (item && tooltip && tooltipTitle && tooltipImg) {
       tooltipTitle.textContent = item.dataset.title;
-      // Use the image URL resolved directly from Vite
       tooltipImg.style.backgroundImage = `url('${item.dataset.img}')`;
       tooltip.classList.add('is-visible');
     }
   });
 
   tickerEl.addEventListener('mouseout', (e) => {
-    const item = e.target.closest('.ticker-item');
-    if (item) {
+    if (e.target.closest('.ticker-item') && tooltip) {
       tooltip.classList.remove('is-visible');
     }
   });
 
   tickerEl.addEventListener('mousemove', (e) => {
-    if (tooltip.classList.contains('is-visible')) {
-      // Position the tooltip slightly below and to the right of the cursor
+    if (tooltip && tooltip.classList.contains('is-visible')) {
       tooltip.style.left = `${e.clientX + 15}px`;
       tooltip.style.top = `${e.clientY + 25}px`;
     }
   });
 
-  // Interactive JS Animation Loop
+  if (REDUCED_MOTION) return;
+
   let tickerX = 0;
-  let tickerSpeed = 0.5; // pixels per frame
+  const tickerSpeed = 0.45;
   let isHovered = false;
   let tickerWidth = 0;
 
-  // Measure the width of half the content (one full set)
-  // We use a small timeout to ensure DOM layout is complete
   setTimeout(() => {
     tickerWidth = tickerEl.scrollWidth / 2;
-  }, 100);
+  }, 120);
 
   const animateTicker = () => {
-    if (!isHovered) {
-      tickerX -= tickerSpeed;
-    }
-    
+    if (!isHovered) tickerX -= tickerSpeed;
     if (tickerWidth > 0) {
-      // Loop seamlessly
-      if (tickerX <= -tickerWidth) {
-        tickerX += tickerWidth;
-      } else if (tickerX > 0) {
-        tickerX -= tickerWidth;
-      }
+      if (tickerX <= -tickerWidth) tickerX += tickerWidth;
+      else if (tickerX > 0) tickerX -= tickerWidth;
     }
-    
     tickerEl.style.transform = `translate3d(${tickerX}px, 0, 0)`;
     requestAnimationFrame(animateTicker);
   };
   requestAnimationFrame(animateTicker);
 
-  tickerEl.addEventListener('mouseenter', () => isHovered = true);
-  tickerEl.addEventListener('mouseleave', () => isHovered = false);
-
-  // Allow manual scrolling with Shift+Scroll or Trackpad
-  const container = document.getElementById('news-ticker-container');
-  if (container) {
-    container.addEventListener('wheel', (e) => {
-      // Check for horizontal trackpad scroll or shift+vertical scroll
-      if (e.shiftKey || Math.abs(e.deltaX) > 0) {
-        e.preventDefault();
-        const delta = Math.abs(e.deltaX) > 0 ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
-        if (delta !== 0) {
-          tickerX -= delta;
-        }
-      }
-    }, { passive: false });
-  }
+  tickerEl.addEventListener('mouseenter', () => {
+    isHovered = true;
+  });
+  tickerEl.addEventListener('mouseleave', () => {
+    isHovered = false;
+  });
 };
 
 renderTicker(sorted);
 
-// --- Discovery Carousel Filtering ---
-let discoveryActiveCategory = localStorage.getItem('discoveryActiveCategory') || 'all';
-let discoveryActiveSubFilter = localStorage.getItem('discoveryActiveSubFilter') || null;
-// 'mix' (style-family rotation, the default), 'desc' (newest first) or 'asc' (oldest first).
-// A new storage key, so a remembered 'desc' from before the rotation existed does not hide it.
-const DISCOVERY_ORDERS = { mix: 'Sort: Mixed styles', desc: 'Sort: Newest', asc: 'Sort: Oldest' };
-const NEXT_DISCOVERY_ORDER = { mix: 'desc', desc: 'asc', asc: 'mix' };
-let discoverySortOrder = localStorage.getItem('discoveryOrder');
-if (!(discoverySortOrder in DISCOVERY_ORDERS)) discoverySortOrder = 'mix';
-
-function renderDiscoveryFilters(siteList, onChange) {
-  if (!discoveryFiltersEl) return;
-  discoveryFiltersEl.hidden = false;
-  discoveryFiltersEl.replaceChildren();
-
-  // We want a very sleek, single-row compact filter strip for the carousel.
-  const categories = [
-    { id: 'all', label: 'All' },
-    { id: 'recent', label: 'Recent' },
-    { id: 'layout', label: 'By Layout' },
-    { id: 'tag', label: 'By Tag' },
-  ];
+// --- Shared Filter Bar Renderer ---
+function renderFilterBar({ container, chipClass, rowClass, subRowClass, activeCat, activeSub, sortOrder, onSelect }) {
+  if (!container) return;
+  container.hidden = false;
+  container.replaceChildren();
 
   const row = document.createElement('div');
-  row.className = 'discovery-filter-row';
+  row.className = rowClass;
 
-  // Category buttons
-  for (const cat of categories) {
+  for (const cat of FILTER_CATEGORIES) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'discovery-filter-chip';
+    btn.className = chipClass;
     btn.dataset.category = cat.id;
-    btn.setAttribute('aria-pressed', cat.id === discoveryActiveCategory ? 'true' : 'false');
+    btn.setAttribute('aria-pressed', cat.id === activeCat ? 'true' : 'false');
     btn.textContent = cat.label;
-    btn.addEventListener('click', () => onChange(cat.id, null, discoverySortOrder));
+    btn.addEventListener('click', () => onSelect(cat.id, null, sortOrder));
     row.appendChild(btn);
   }
 
-  // Sort toggle button
   const sortBtn = document.createElement('button');
   sortBtn.type = 'button';
-  sortBtn.className = 'discovery-filter-chip discovery-filter-chip--sort';
-  sortBtn.textContent = DISCOVERY_ORDERS[discoverySortOrder];
-  sortBtn.addEventListener('click', () => {
-    onChange(discoveryActiveCategory, discoveryActiveSubFilter, NEXT_DISCOVERY_ORDER[discoverySortOrder]);
-  });
+  sortBtn.className = `${chipClass} ${chipClass}--sort`;
+  sortBtn.textContent = SORT_LABELS[sortOrder];
+  sortBtn.addEventListener('click', () => onSelect(activeCat, activeSub, NEXT_SORT[sortOrder]));
   row.appendChild(sortBtn);
 
-  discoveryFiltersEl.appendChild(row);
+  container.appendChild(row);
 
-  // Sub-filter row
-  if (discoveryActiveCategory === 'layout' || discoveryActiveCategory === 'tag') {
+  const subItems = buildSubFilterOptions(sorted, activeCat);
+  if (subItems.length) {
     const subRow = document.createElement('div');
-    subRow.className = 'discovery-filter-row discovery-filter-row--sub';
-
-    const items =
-      discoveryActiveCategory === 'layout'
-        ? uniqueLayoutFamilies(siteList).map((f) => ({ id: f, label: f }))
-        : uniqueTags(siteList).map((t) => ({ id: t, label: '#' + t }));
-
-    for (const item of items) {
+    subRow.className = `${rowClass} ${subRowClass}`;
+    for (const item of subItems) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'discovery-filter-chip discovery-filter-chip--sub';
-      btn.setAttribute('aria-pressed', item.id === discoveryActiveSubFilter ? 'true' : 'false');
+      btn.className = `${chipClass} ${chipClass}--sub`;
+      btn.setAttribute('aria-pressed', item.id === activeSub ? 'true' : 'false');
       btn.textContent = item.label;
-      btn.addEventListener('click', () => onChange(discoveryActiveCategory, item.id, discoverySortOrder));
+      btn.addEventListener('click', () => onSelect(activeCat, item.id, sortOrder));
       subRow.appendChild(btn);
     }
-    discoveryFiltersEl.appendChild(subRow);
+    container.appendChild(subRow);
   }
 }
 
+// --- Discovery Carousel Filtering ---
+let discoveryActiveCategory = localStorage.getItem('discoveryActiveCategory') || 'all';
+let discoveryActiveSubFilter = localStorage.getItem('discoveryActiveSubFilter') || null;
+let discoverySortOrder = localStorage.getItem('discoveryOrder');
+if (!(discoverySortOrder in SORT_LABELS)) discoverySortOrder = 'mix';
+if (!FILTER_CATEGORIES.some((c) => c.id === discoveryActiveCategory)) discoveryActiveCategory = 'all';
+
 const applyDiscoveryFilter = (category, subFilter = null, sortOrder = 'mix') => {
+  const subOpts = buildSubFilterOptions(sorted, category);
+  const resolvedSub =
+    subOpts.length && (!subFilter || !subOpts.some((o) => o.id === subFilter)) ? subOpts[0].id : subFilter;
+
   discoveryActiveCategory = category;
-  discoveryActiveSubFilter = subFilter;
+  discoveryActiveSubFilter = resolvedSub;
   discoverySortOrder = sortOrder;
 
   localStorage.setItem('discoveryActiveCategory', category);
-  if (subFilter) {
-    localStorage.setItem('discoveryActiveSubFilter', subFilter);
-  } else {
-    localStorage.removeItem('discoveryActiveSubFilter');
-  }
+  if (resolvedSub) localStorage.setItem('discoveryActiveSubFilter', resolvedSub);
+  else localStorage.removeItem('discoveryActiveSubFilter');
   localStorage.setItem('discoveryOrder', sortOrder);
 
-  if (category === 'layout' && !subFilter) {
-    const families = uniqueLayoutFamilies(sorted);
-    if (families.length) discoveryActiveSubFilter = families[0];
-  }
-  if (category === 'tag' && !subFilter) {
-    const tags = uniqueTags(sorted);
-    if (tags.length) discoveryActiveSubFilter = tags[0];
-  }
+  renderFilterBar({
+    container: discoveryFiltersEl,
+    chipClass: 'discovery-filter-chip',
+    rowClass: 'discovery-filter-row',
+    subRowClass: 'discovery-filter-row--sub',
+    activeCat: discoveryActiveCategory,
+    activeSub: discoveryActiveSubFilter,
+    sortOrder: discoverySortOrder,
+    onSelect: applyDiscoveryFilter,
+  });
 
-  renderDiscoveryFilters(sorted, applyDiscoveryFilter);
   const filtered = filterSites(sorted, discoveryActiveCategory, discoveryActiveSubFilter, newestDate);
-  // Copy before reversing: on the 'all' filter, filterSites returns `sorted` itself.
-  const ordered =
-    discoverySortOrder === 'mix' ? mixStyles(filtered) : discoverySortOrder === 'asc' ? [...filtered].reverse() : filtered;
-  renderDiscoveryStrip(ordered);
+  renderDiscoveryStrip(orderSites(filtered, discoverySortOrder));
 };
 
-// --- Archive Grid Filtering ---
+// --- Archive Grid Filtering + Search ---
 let activeCategory = 'all';
 let activeSubFilter = null;
+let archiveSortOrder = 'mix';
+let archiveQuery = '';
 
-const applyFilter = (category, subFilter = null) => {
+function renderArchive() {
+  const filtered = filterSites(sorted, activeCategory, activeSubFilter, newestDate, archiveQuery);
+  const ordered = orderSites(filtered, archiveSortOrder);
+
+  if (archiveCountEl) {
+    if (ordered.length === sorted.length && activeCategory === 'all' && !archiveQuery) {
+      archiveCountEl.textContent = `Showing all ${sorted.length} curated brand drops.`;
+    } else {
+      archiveCountEl.textContent = `Showing ${ordered.length} of ${sorted.length} builds.`;
+    }
+  }
+
+  const paint = () => {
+    if (ordered.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'archive-empty';
+      empty.textContent = 'No builds match this filter or search query.';
+      gridEl.replaceChildren(empty);
+    } else {
+      const frag = document.createDocumentFragment();
+      const cards = ordered.map((site, i) => renderArchiveCard(site, i));
+      for (const card of cards) frag.appendChild(card);
+      gridEl.replaceChildren(frag);
+      observeArchiveCards(cards);
+    }
+    gridEl.classList.remove('is-fading');
+  };
+
+  if (REDUCED_MOTION) {
+    paint();
+  } else {
+    gridEl.classList.add('is-fading');
+    window.setTimeout(paint, 130);
+  }
+}
+
+const applyArchiveFilter = (category, subFilter = null, sortOrder = archiveSortOrder) => {
+  const subOpts = buildSubFilterOptions(sorted, category);
+  const resolvedSub =
+    subOpts.length && (!subFilter || !subOpts.some((o) => o.id === subFilter)) ? subOpts[0].id : subFilter;
+
   activeCategory = category;
-  activeSubFilter = subFilter;
+  activeSubFilter = resolvedSub;
+  archiveSortOrder = sortOrder;
 
-  if (category === 'layout' && !subFilter) {
-    const families = uniqueLayoutFamilies(sorted);
-    if (families.length) activeSubFilter = families[0];
-  }
-  if (category === 'tag' && !subFilter) {
-    const tags = uniqueTags(sorted);
-    if (tags.length) activeSubFilter = tags[0];
-  }
+  renderFilterBar({
+    container: filtersEl,
+    chipClass: 'archive-filter-chip',
+    rowClass: 'archive-filter-row',
+    subRowClass: 'archive-filter-row--sub',
+    activeCat: activeCategory,
+    activeSub: activeSubFilter,
+    sortOrder: archiveSortOrder,
+    onSelect: applyArchiveFilter,
+  });
 
-  renderFilters(sorted, applyFilter);
-  renderArchive(sorted, activeCategory, activeSubFilter, newestDate);
+  renderArchive();
 };
+
+searchInputEl?.addEventListener('input', (e) => {
+  archiveQuery = e.target.value || '';
+  renderArchive();
+});
 
 applyDiscoveryFilter(discoveryActiveCategory, discoveryActiveSubFilter, discoverySortOrder);
 renderLatestDrop(sorted[0]);
-applyFilter('all');
+applyArchiveFilter('all', null, 'mix');
 
 const btnLucky = document.getElementById('btn-lucky');
 if (btnLucky && sorted.length > 0) {

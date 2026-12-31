@@ -6,7 +6,7 @@
     <title>Daily Builds — Discovery Hub</title>
     <meta
       name="description"
-      content="A portfolio of fictional brand websites built daily — discover the latest drops first."
+      content="A curated portfolio of fictional brand websites built daily — explore 1-to-5 page builds across 24 layout families and 20 design registers."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -27,7 +27,7 @@
     </div>
 
     <!-- Global Ticker Preview Tooltip -->
-    <div id="ticker-preview" class="ticker-preview">
+    <div id="ticker-preview" class="ticker-preview" aria-hidden="true">
       <div class="ticker-preview-title" id="ticker-preview-title"></div>
       <div id="ticker-preview-img" class="ticker-preview-img"></div>
     </div>
@@ -35,11 +35,12 @@
     <div class="hub-atmosphere" aria-hidden="true"></div>
 
     <header class="hub-header">
-      <p class="hub-kicker">Portfolio</p>
+      <p class="hub-kicker">Curated Portfolio</p>
       <h1>Daily Builds</h1>
-      <p class="hub-lede">Fictional brands, real craft.</p>
+      <p class="hub-lede">Fictional brands, real craft — distinct layouts, palettes, and multi-page worlds.</p>
+      <p class="hub-stats-summary" id="hub-stats-summary" aria-live="polite"></p>
       <div class="hub-header-actions">
-        <button id="btn-lucky" class="btn-lucky">
+        <button id="btn-lucky" class="btn-lucky" type="button">
           <svg
             width="16"
             height="16"
@@ -65,7 +66,7 @@
       <div class="discovery-fade discovery-fade--start" aria-hidden="true"></div>
       <div class="discovery-fade discovery-fade--end" aria-hidden="true"></div>
 
-      <button class="discovery-nav discovery-nav--prev" id="discovery-prev" aria-label="Previous slide">
+      <button class="discovery-nav discovery-nav--prev" id="discovery-prev" type="button" aria-label="Previous slide">
         <svg
           width="24"
           height="24"
@@ -75,6 +76,7 @@
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <path d="m15 18-6-6 6-6" />
         </svg>
@@ -84,7 +86,7 @@
         <!-- filled by hub.js -->
       </div>
 
-      <button class="discovery-nav discovery-nav--next" id="discovery-next" aria-label="Next slide">
+      <button class="discovery-nav discovery-nav--next" id="discovery-next" type="button" aria-label="Next slide">
         <svg
           width="24"
           height="24"
@@ -94,18 +96,33 @@
           stroke-width="2"
           stroke-linecap="round"
           stroke-linejoin="round"
+          aria-hidden="true"
         >
           <path d="m9 18 6-6-6-6" />
         </svg>
       </button>
 
       <div class="discovery-controls" id="discovery-controls">
-        <button class="discovery-auto-toggle" id="discovery-auto-toggle" aria-label="Toggle auto scroll" title="Toggle auto scroll">
-          <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+        <button
+          class="discovery-auto-toggle"
+          id="discovery-auto-toggle"
+          type="button"
+          aria-label="Toggle auto scroll"
+          title="Toggle auto scroll"
+        >
+          <svg class="icon-pause" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <rect x="6" y="4" width="4" height="16"></rect>
             <rect x="14" y="4" width="4" height="16"></rect>
           </svg>
-          <svg class="icon-play" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style="display: none;">
+          <svg
+            class="icon-play"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            style="display: none"
+            aria-hidden="true"
+          >
             <polygon points="5 3 19 12 5 21 5 3"></polygon>
           </svg>
         </button>
@@ -121,8 +138,22 @@
 
     <main class="hub-main">
       <header class="hub-main-head">
-        <h2>Archive</h2>
-        <p>Every fictional brand drop in this collection.</p>
+        <div class="hub-main-head-top">
+          <div>
+            <h2>Archive</h2>
+            <p id="archive-result-count">Every curated brand drop in this collection.</p>
+          </div>
+          <div class="archive-search-wrap">
+            <label for="archive-search" class="sr-only">Search builds by brand, niche, layout, style, or tag</label>
+            <input
+              id="archive-search"
+              class="archive-search"
+              type="search"
+              placeholder="Search brand, style, layout, font, or #tag…"
+              autocomplete="off"
+            />
+          </div>
+        </div>
       </header>
       <div id="archive-filters" class="archive-filters" hidden></div>
       <div id="hub-grid" class="hub-grid" aria-live="polite">

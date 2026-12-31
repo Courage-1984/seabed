@@ -3,19 +3,14 @@
  *
  * Every site ships exactly ONE video. Which slot it occupies is rolled from the
  * brief seed and constrained by the site's layout family, so the same placement
- * never lands two builds in a row. This file is the single source of truth --
- * AGENTS.md §11 is the canonical prose; .agents/rules/02-frontend-design.md and
- * .agents/skills/design-and-build/SKILL.md point here rather than restating it.
- *
- * Selection (see AGENTS.md §11, engine in scripts/lib/rotation.js): the slot must be
- *   (a) listed in PLACEMENT_BY_FAMILY[layoutFamily], and
- *   (b) not among the last PLACEMENT_BAN_WINDOW sites' videoPlacement values,
- * drawn at random weighted towards the slots used longest ago. When every
- * compatible slot is banned, the least-recently-used compatible slot is allowed.
+ * never lands two builds in a row. This file is the single source of truth.
  */
 import { pickRotated, mulberry32 } from './weighted-pick.js';
 
 export const PLACEMENT_BAN_WINDOW = 8;
+
+/** Hero-region video slots: a dual-video site uses at most one hero slot so they never clash above the fold. */
+export const HERO_VIDEO_SLOTS = new Set(['hero background', 'hero inset frame']);
 
 export const VIDEO_PLACEMENTS = [
   'hero background',
@@ -37,33 +32,33 @@ export const VIDEO_PLACEMENT_SET = new Set(VIDEO_PLACEMENTS);
 /** One-line implementation requirement per slot. A name alone is not a spec. */
 export const VIDEO_PLACEMENT_SPECS = {
   'hero background':
-    'Full-bleed loop behind the hero type. Requires an engineered scrim (gradient or colour wash) so headline contrast stays >= 4.5:1 over the brightest frame.',
+    "Full-bleed loop behind the hero type. Requires an engineered scrim (gradient or colour wash) so headline contrast stays >= 4.5:1 over the video's **brightest** frame",
   'hero inset frame':
-    'Contained video panel sitting beside or beneath the hero headline, framed as a deliberate object (border, offset shadow, or clipped shape) -- not a background.',
+    'Contained video panel beside or beneath the hero headline, framed as a deliberate object (border, offset shadow, or clipped shape) — not a background',
   'inline process demo':
-    'Standalone player anchored in a mid-page content section, captioned, showing the process/product the copy is describing at that point.',
+    'Standalone player anchored in a mid-page content section, captioned, showing the process the copy is describing at that point',
   'sticky rail loop':
-    'Video pinned in a sticky rail or fixed side column that stays put while adjacent content scrolls past it.',
+    'Video pinned in a sticky rail or fixed side column that stays put while adjacent content scrolls past',
   'split panel':
-    'Video occupies one half of a full-viewport split; the other half scrolls independently. The video half must be pinned for the duration of the section.',
+    "Video occupies one half of a full-viewport split; the other half scrolls independently. The video half must be pinned for the section's duration",
   'footer ambient':
-    'Ambient motion backdrop behind the closing CTA or footer, heavily scrimmed and low-contrast so footer links stay legible.',
+    'Ambient backdrop behind the closing CTA or footer, heavily scrimmed and low-contrast so footer links stay legible',
   'hover reveal':
-    'A prominent poster/still element swaps to the playing video on hover and on :focus-visible. Must degrade to the poster on touch devices.',
+    'A prominent poster/still swaps to the playing video on hover **and on `:focus-visible`**. Must degrade to the poster on touch devices',
   'section transition band':
-    'Video fills a short full-width interstitial band between two content sections, revealed by a scroll-triggered clip or wipe.',
+    'Video fills a short full-width interstitial band between two sections, revealed by a scroll-triggered clip or wipe',
   'masked type fill':
-    'Video is visible only through a text or shape mask (background-clip: text or an SVG/CSS mask). Requires a solid fallback colour where masking is unsupported.',
+    'Video visible only through a text or shape mask (`background-clip: text` or a CSS/SVG mask). Requires a solid fallback colour where masking is unsupported',
   'grid tile':
-    'The video occupies exactly one cell of the page grid/bento, sized and gapped identically to its neighbouring tiles.',
-  'marquee strip': 'Video sits inside a horizontal band or repeating strip that drifts with scroll velocity.',
+    'Video occupies exactly one cell of the page grid/bento, sized and gapped identically to its neighbouring tiles',
+  'marquee strip': 'Video sits inside a horizontal band or repeating strip that drifts with scroll velocity',
   'modal feature':
-    'A poster tile opens the video in a focused overlay. Must be keyboard-operable, focus-trapped, and dismissible with Escape.',
+    'A poster tile opens the video in a focused overlay — keyboard-operable, focus-trapped (Tab cannot leave it), dismissible with Escape, and focus returns to the trigger on close. The overlay carries `max-height` + `overflow-y: auto` and scroll-locks the page behind it, or its content is unreachable on a phone',
 };
 
 /**
- * layoutFamily -> placement slots that suit it structurally.
- * Every family has at least four options so the last-8 ban can always resolve.
+ * layoutFamily -> placement slots that suit it structurally (all 24 families).
+ * Every family has at least five options so the last-8 ban can always resolve cleanly.
  */
 export const PLACEMENT_BY_FAMILY = {
   'asymmetric split': [
@@ -173,6 +168,63 @@ export const PLACEMENT_BY_FAMILY = {
     'marquee strip',
     'modal feature',
     'section transition band',
+  ],
+  'radial / orbital hub': [
+    'hero inset frame',
+    'modal feature',
+    'inline process demo',
+    'hover reveal',
+    'masked type fill',
+    'footer ambient',
+  ],
+  'tabbed / dossier-sheet switcher': [
+    'inline process demo',
+    'hero inset frame',
+    'grid tile',
+    'modal feature',
+    'hover reveal',
+    'footer ambient',
+  ],
+  'chronological vertical timeline': [
+    'inline process demo',
+    'section transition band',
+    'sticky rail loop',
+    'hover reveal',
+    'modal feature',
+    'footer ambient',
+  ],
+  'triptych / multi-column pillars': [
+    'grid tile',
+    'hover reveal',
+    'section transition band',
+    'masked type fill',
+    'modal feature',
+    'footer ambient',
+  ],
+  'annotated blueprint / hotspot canvas': [
+    'inline process demo',
+    'modal feature',
+    'hover reveal',
+    'hero inset frame',
+    'sticky rail loop',
+    'footer ambient',
+  ],
+  'accordion / expandable slab stack': [
+    'inline process demo',
+    'section transition band',
+    'hover reveal',
+    'hero background',
+    'masked type fill',
+    'modal feature',
+    'footer ambient',
+  ],
+  'poster / broadside grid': [
+    'grid tile',
+    'hero inset frame',
+    'masked type fill',
+    'hover reveal',
+    'marquee strip',
+    'modal feature',
   ],
 };
 

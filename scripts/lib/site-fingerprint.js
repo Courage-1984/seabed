@@ -164,10 +164,14 @@ function lightnessMode(L) {
 }
 
 function describeBg(rgb) {
-  const L = oklabL(rgb);
+  const [L, a, b] = toOklab(rgb);
+  const okChroma = Math.hypot(a, b);
   const { hue, chroma } = hueChroma(rgb);
   const mode = lightnessMode(L);
-  if (chroma < 6) return mode;
+  // Perceptual OKLab chroma (>= 0.022) catches pale pastel tints (mint, blush, lemon, sage
+  // at L=90..94%) where sRGB (max-min)/255 drops below 6, while keeping cool concrete greys
+  // (okChroma ~0.006) and near-white daylight (okChroma ~0.004) untinted.
+  if (chroma < 6 && okChroma < 0.022) return mode;
   return `${mode}-${mode === 'mid' ? fineBucket(hue) : coarseBucket(hue)}`;
 }
 

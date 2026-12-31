@@ -28,6 +28,6 @@ Use this when choosing public-domain or openly licensed photos. Always verify th
 ## Practical tips
 
 - Download the highest reasonable resolution, then rely on `npm run optimize:webp`.
-- Name files descriptively: `hero.webp`, `workshop.webp`, `tig_arc.webp`.
+- Name files descriptively and prefix with the site slug (`<slug>-kiln-hearth.webp`, `<slug>-tig-arc.webp`) — never generic `hero.webp` or `image1.webp`.
 - Do not hotlink external URLs in production HTML — copy files into `sites/<slug>/assets/`.
 - If a license requires attribution and you cannot place it tastefully, pick another asset or generate.

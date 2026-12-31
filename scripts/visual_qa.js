@@ -28,7 +28,7 @@ import { join, resolve, relative } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { resolveSlugPath } from './lib/resolve-slug.js';
+import { resolveSlugPath, siteCleanRoute } from './lib/resolve-slug.js';
 import { resolveDevices, applyDevice, describeDevice } from './lib/device-matrix.js';
 import { siteSourceDigest } from './lib/source-digest.js';
 import { visualBlockers } from './lib/qa-verdict.js';
@@ -1193,6 +1193,23 @@ let exitCode = 0;
       process.exit(1);
     }
 
+    const digestFile = join(ROOT, 'dist', 'build-digests.json');
+    if (existsSync(digestFile)) {
+      try {
+        const { digests = {} } = JSON.parse(readFileSync(digestFile, 'utf8'));
+        const built = digests[site.relativePath];
+        const live = siteSourceDigest(site.absolutePath);
+        if (built && built !== live) {
+          console.error(
+            `VISUAL_QA_FAIL: dist/ is stale for ${site.relativePath} (built ${built.slice(0, 12)}, on disk ${live.slice(0, 12)}) — run npm run build first.`
+          );
+          process.exit(1);
+        }
+      } catch {
+        /* ignore */
+      }
+    }
+
     rmSync(join(ROOT, 'qa-visual-report.json'), { force: true });
     cleanupPreviousRun();
 
@@ -1233,8 +1250,13 @@ let exitCode = 0;
     };
     const manifest = [];
 
+    const cleanUrlForSource = (p) => {
+      const m = p.match(/^sites\/[^/]+\/([^/]+)\/([^/]+\.html)$/i);
+      return m ? new URL(siteCleanRoute(m[1], m[2]), PREVIEW_URL).href : new URL(p, PREVIEW_URL).href;
+    };
+
     const capturePage = async (pagePath) => {
-      const url = new URL(pagePath, PREVIEW_URL).href;
+      const url = cleanUrlForSource(pagePath);
       const pageKey = pagePath
         .replace(/^sites\//, '')
         .replace(/\//g, '__')
@@ -1458,7 +1480,7 @@ let exitCode = 0;
     if (canRecord) {
       console.log('\nRecording navigation walkthrough...');
       const indexPage = pagePaths.find((p) => p.endsWith('/index.html')) ?? pagePaths[0];
-      const recPath = await recordWalkthrough(browser, new URL(indexPage, PREVIEW_URL).href);
+      const recPath = await recordWalkthrough(browser, cleanUrlForSource(indexPage));
       report.recording = relative(ROOT, recPath).replace(/\\/g, '/');
       manifest.push(report.recording);
       console.log(`  -> ${report.recording}`);

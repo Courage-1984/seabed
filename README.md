@@ -1,90 +1,48 @@
-# illegal-automation
+# illegal-automation (v14)
 
-Daily Builds hub: a Vite multi-page app that hosts fictional brand websites under `sites/` and deploys to GitHub Pages.
+Curated **Daily Builds** portfolio: a static Vite 8 multi-page app hosting high-craft fictional brand websites (`1` to `5` pages each) under `sites/<YYYY-MM>/<slug>/`, served at clean extensionless routes (`/<slug>/home` and `/<slug>/<subpage>`) with an automatic Shadow-DOM `<daily-build-hud>` mini-UI on every build, and deployed to GitHub Pages.
 
 ## How it works
 
-1. A **Google Gemini** run generates a daily website brief (operator’s live system prompt may be maintained outside the repo; snapshot: [`.agents/prompts/daily-brief-generator.md`](.agents/prompts/daily-brief-generator.md)).
-2. Open this repo in **Antigravity IDE** or **Cursor**, paste the brief into agent chat (briefs start with `# Website Build Brief — …`; ignore any `VARIETY ENGINE AUDIT` HTML comment when building).
-3. Agent governance **auto-detects** the brief and runs: parse → research-and-plan → scaffold → design (builder authors directed copy + layout signature + motion system) → images (WebP) → optimize → contract → assets → build → QA → visual QA → ship-gate. **AGENTS.md** wins if brief §2/§8 lags.
-4. The agent ends its response with a **video generation prompt**. You generate the clip (Google Flow), drop it in `./videos_new/`, and tell the agent — it runs `npm run optimize:video` and wires it into the site's rolled placement slot.
-5. Push to `main` (when you ask) triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml).
+1. **Daily Brief Generation (v14):**
+   - **Google Gemini Scheduled Action:** Copy the auto-compiled single file [`_current_site_brief_generation_prompt.md`](_current_site_brief_generation_prompt.md) (rebuilt via `npm run prompt:build` ~weekly) straight into Gemini Scheduled Actions — all taxonomy tables and the 14-day rotation schedule are embedded automatically.
+   - **Optional Repo-Native GitHub Action:** Add `GEMINI_API_KEY` to GitHub Secrets (or `.env`) to generate daily briefs directly from live `main` via [`.github/workflows/daily-brief.yml`](.github/workflows/daily-brief.yml) (`npm run brief:generate`).
+2. **Paste Brief in Antigravity or Cursor:** Auto-detects `# Website Build Brief — …` and runs Turn 1: `parse-brief` → `research-and-plan` → `scaffold-site` (+ early `check:variety`) → `design-and-build` (1–5 pages, layout structural signature, style family, motion system, 2 poster-first video slots) → `acquire-images` (8–12 bespoke WebPs + `favicon.svg`) → `--pre-video` contract & fast QA.
+3. **Dual Video Generation (Veo API or Google Flow):**
+   - If `GEMINI_API_KEY` is in `.env`, `npm run generate:videos -- --slug <slug> --prompt1 "..." --prompt2 "..."` generates both clips via Google's Veo API and encodes them automatically.
+   - Otherwise, run the **two** `VIDEO GENERATION PROMPT (1/2 & 2/2)` blocks emitted at the end of Turn 1 in Google Flow, drop both downloads in `./videos_new/`, and run `npm run optimize:video -- --slug <slug> --both`.
+4. **Turn 2 — Extreme Visual Audit & Ship Gate:** Wire both `<video>` elements, run `npm run build` → 10-device `npm run qa -- <slug>` → `npm run qa:visual -- <slug>` → review all contact sheets in `audit/visual-reviews/<slug>.md` (`npm run check:vision -- <slug>`) → `npm run check:ship -- <slug>` → set `"qa": "v2-pass"`.
+5. **Deploy:** Push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) (gated on `check:contract -- --all` and `check:assets -- --all`).
 
-### Brief highlights
+## v14 Highlights
 
-- **Copy split:** Gemini writes voice + hero + one flagship; builder authors the rest within word floors/ceilings.
-- **Structure:** Page count and layout family (17 families with mandatory structural signatures) from the variety engine, rolled against a hard ban on the last 8 families used plus a 20%-of-last-25 frequency cap.
-- **Video:** one per site. A seeded placement slot (12 of them, constrained by layout family) so the treatment differs every build.
-- **Motion:** a mandatory motion budget plus a rolled signature effect (12 in the pool), banned for 12 builds after use.
-- **§10 Antigravity Handoff:** Research angles, planning, skills order, and image-gen briefs.
-- **Quality gates:** Layout signature + L/R hard cap; WebP; per-site asset isolation; motion budget; Extreme Visual Audit; `Responsive: PASS desktop + mobile` before `qa: v2-pass`.
-
-## Site layout (v2)
-
-```
-sites/<YYYY-MM>/<kebab-slug>/
-  meta.json      # title, blurb, hero, layoutFamily, tags, created, wordFloor?,
-                 # video, videoPlacement, signatureEffect, standard, qa
-  index.html
-  style.css
-  main.js
-  assets/
-    favicon.svg
-    *.webp
-    <slug>-<slot>.webm / .mp4 / -poster.webp
-```
-
-Sites live in chronological `YYYY-MM` buckets; every CLI still takes a bare slug.
-
-The hub (`index.html` + `hub.js` + `hub.css`) discovers every `sites/**/meta.json` and shows a slow infinite discovery strip, a latest-drop stage (the newest site), and a filterable archive gallery (All · `layoutFamily` chips · Recent). The strip and archive order sites as an equal rotation of style families, so no two neighbouring cards share one. The strip's sort toggle switches to Newest / Oldest. Adding a site only requires a valid `meta.json` — do not edit hub files for daily builds. `layoutFamily` + roster feed Gemini via `npm run sites:index`.
+- **24 Layout Families** (`scripts/lib/layout-families.js`) with mandatory structural signatures and signature motions.
+- **20 Visual Style / Design Families** (`scripts/lib/style-families.js`) rotating in equal cycles of 20 with **60 disjoint verified Google Font pairings**.
+- **6 Page Architectures (1–5 Pages)** (`scripts/lib/brief-axes.js`): `focused one-pager` (1p), `dense flagship one-pager` (1p), `paired two-pager` (2p), `triad multi-page` (3p), `quad suite` (4p), and `five-page flagship portal` (5p).
+- **2 Distinct Videos + 8–12 Bespoke WebP Images** per site, strictly site-private (`check:assets`).
+- **Clean URLs & Per-Site Mini-UI:** Sites publish at `/<slug>/home` and `/<slug>/<subpage>` with a subtle collapsed bottom-right `No. XXX` pill expanding to show Date, Site No., Page Count & page switcher, Layout, Design Family, Typography, Motion/Videos, Tags, and Prev / Hub / Next navigation.
+- **Upgraded Hub:** Filter by **By Pages** (`1 Page`, `All Multi-Page`, `3 Pages`, `4 Pages`, …), **By Layout**, **By Design**, **By Tag**, **Recent**, and instant **Search**.
 
 ## Commands
 
 ```bash
 npm install
-npm run dev              # local hub + sites
-npm run build            # output to dist/
-npm run preview          # serve dist/
-npm run optimize:webp    # PNG/JPEG → WebP (+ -- --slug <slug>)
-npm run optimize:html    # lazy-load / dimensions (+ -- --slug <slug>)
-npm run optimize:video -- --slug <slug> --slot "<placement>"  # ffmpeg: webm + mp4 + poster
-npm run qa               # Puppeteer correctness sweep (build first). npm run qa -- <slug>
-npm run qa:visual -- <slug>              # tiled screenshots x4 breakpoints + walkthrough recording
-npm run check:contract -- <slug|--all>   # meta/favicon/WebP/path/video/motion gate
-npm run check:assets -- <slug|--all>     # per-site asset isolation (cross-site duplicates, hotlinks)
-npm run check:variety -- <slug>          # rotation gate: layout/style/fonts/palette/slot/effect vs recent sites
-npm run check:ship -- <slug> [--floor N] # copy-depth + contract + variety + assets + qa-report
-npm run sites:index      # regenerate .agents/prompts/_sites-index.md (incl. 14-day rotation schedule) for Gemini paste
-npm run roll -- [--date D] [--days N] [--for <slug>]  # roll the Variety Engine from real history
-npm run check:copy-depth -- <slug> [floor]   # word-floor gate (or meta.wordFloor)
+npm run dev                                        # local hub + clean /<slug>/home routes + HUD
+npm run build                                      # compile sites.json + v14 prompt + dist/<slug>/home.html
+npm run preview                                    # preview dist/ with clean extensionless URLs
+npm run prompt:build                               # regenerate _sites-index.md + _current_site_brief_generation_prompt.md
+npm run brief:generate                             # generate today's v14 brief via Gemini API (needs GEMINI_API_KEY)
+npm run roll -- [--date D] [--days N] [--for <slug>]
+npm run optimize:webp -- --slug <slug>             # PNG/JPEG -> WebP + SVGO
+npm run optimize:html -- --slug <slug>             # lazy-load / width & height attributes
+npm run generate:videos -- --slug <slug> --prompt1 "..." --prompt2 "..."  # automated Veo API dual video gen
+npm run optimize:video -- --slug <slug> --both     # encode 2 videos from ./videos_new/ (VP9 + H.264 + posters)
+npm run check:contract -- <slug|--all> [--pre-video]
+npm run check:variety -- <slug>
+npm run check:copy-depth -- <slug> [floor]
+npm run check:assets -- <slug|--all>
+npm run qa -- <slug> [--devices core|fast]
+npm run qa:visual -- <slug>
+npm run check:vision -- <slug>
+npm run check:ship -- <slug>
 ```
-
-**ffmpeg** must be on PATH for `optimize:video` and for the `qa:visual` walkthrough recording.
-
-## Antigravity / Cursor / Gemini agent files
-
-| Path                                                                                   | Role                                                                                                                                                 |
-| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`AGENTS.md`](AGENTS.md)                                                               | Operating procedure — brief auto-detect + pipeline                                                                                                   |
-| [`GEMINI.md`](GEMINI.md)                                                               | Project context and defaults                                                                                                                         |
-| [`.agents/rules/`](.agents/rules/)                                                     | Always-on / model-decision constraints                                                                                                               |
-| [`.agents/skills/`](.agents/skills/)                                                   | Pipeline: parse-brief → research-and-plan → scaffold-site → design-and-build → acquire-images → qa-and-ship; optional: qa-sweep-single, qa-sweep-all |
-| [`.agents/workflows/`](.agents/workflows/)                                             | Optional recovery: `/qa-sweep`, `/optimize-assets`, `/upgrade-site-v2` (legacy)                                                                      |
-| [`.agents/mcp_config.json`](.agents/mcp_config.json)                                   | Workspace MCP servers (empty by default)                                                                                                             |
-| [`.agents/prompts/daily-brief-generator.md`](.agents/prompts/daily-brief-generator.md) | Gemini system prompt **snapshot** (live prompt may be external)                                                                                      |
-| [`.agents/prompts/_sites-index.md`](.agents/prompts/_sites-index.md)                   | Generated sites list — paste into Scheduled Action (~weekly)                                                                                         |
-| [`.agents/hooks.json`](.agents/hooks.json)                                             | Lightweight governance warnings on edit                                                                                                              |
-
-**Cursor** is an alternate builder IDE using the same [`AGENTS.md`](AGENTS.md) and [`.agents/skills/`](.agents/skills/) as Antigravity. Workspace customizations live under [`.agents/`](.agents/) (Antigravity-native); do not duplicate into a portable plugin unless packaging for reuse.
-
-Image generation uses built-in Antigravity/Gemini tools; public-domain / open-license photos are preferred when they fit — see [`.agents/skills/acquire-images/`](.agents/skills/acquire-images/).
-
-## Gemini brief prompt
-
-1. Keep your **live** system prompt outside the repo (or sync from the snapshot in [`.agents/prompts/daily-brief-generator.md`](.agents/prompts/daily-brief-generator.md)).
-2. At least weekly, run `npm run sites:index` and paste **Rotation schedule** + **Anti-repetition state** + **Existing sites** + **Roster** from [`.agents/prompts/_sites-index.md`](.agents/prompts/_sites-index.md) into your prompt.
-   - The schedule pre-rolls the next 14 days: layout family, visual style family, fonts, video slot, effect, and the rest. Rows never repeat recent sites or each other.
-   - Gemini uses today's row verbatim. It cannot know what it built last week without the paste.
-   - `npm run check:variety` enforces the same rotation at ship time. See [AGENTS.md](AGENTS.md) §16.
-3. Each run should emit a brief starting with `# Website Build Brief — <Brand> — <YYYY-MM-DD>`, optional Variety Engine Audit HTML comment, then §§1–11.
-4. Paste that brief into Antigravity or Cursor — the auto-pipeline takes over (builders ignore the audit comment; follow [AGENTS.md](AGENTS.md) for ship gates).

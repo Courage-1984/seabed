@@ -148,10 +148,17 @@ function checkSite(site) {
   }
 
   // Filename hygiene + orphans
+  let isV14 = false;
+  try {
+    const meta = JSON.parse(readFileSync(join(siteDir, 'meta.json'), 'utf8'));
+    isV14 = typeof meta.created === 'string' && meta.created >= '2027-01-01';
+  } catch {
+    /* ignore */
+  }
   for (const assetRel of rels) {
     const base = posix.basename(assetRel).replace(/\.[^.]+$/, '');
     if (assetRel !== 'assets/favicon.svg' && GENERIC_NAME.test(base)) {
-      warnings.push(`generic asset filename "${assetRel}" — name it for its actual subject`);
+      (isV14 ? issues : warnings).push(`generic asset filename "${assetRel}" — name it for its actual subject`);
     }
     if (assetRel !== 'assets/favicon.svg' && !referenced.has(assetRel)) {
       warnings.push(`orphan asset "${assetRel}" — present but referenced nowhere`);

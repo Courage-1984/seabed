@@ -11,9 +11,9 @@ Ship a distinctive, production-quality static site inside the scaffold. Follow @
 
 ## Structure and layout
 
-1. Implement the **architecture** from the brief (§3): page files and section list — do not invent extra pages.
-2. Implement the named **layout family** from §3/§6 — **name alone is not enough**. Apply the brief’s **mandatory structural signature** and avoid the **forbidden pattern**. Allowed family names (exact):
-   - `asymmetric split`, `editorial magazine`, `bento`, `brutalist stacked`, `horizontal-scroll band`, `ultra-minimal full-bleed`, `sticky-rail + content`, `diagonal-cut`, `overlapping card-stack`, `terminal / data-readout`, `kinetic ticker / marquee bands`, `layered-parallax`, `split-screen scroll`, `neo-brutalist masonry`
+1. Implement the **page architecture** from the brief (§3, `1..5` pages in `scripts/lib/brief-axes.js`): exact page count matching `meta.pageCount`. Every subpage must perform a distinct functional job (never a clone landing). Vite serves `index.html` at `/<slug>/home` and `<subpage>.html` at `/<slug>/<subpage>` and auto-injects `<daily-build-hud>` (do NOT hand-code a duplicate stats badge).
+2. Implement the named **layout family** from §3/§6 — **name alone is not enough**. Apply the brief’s **mandatory structural signature** and avoid the **forbidden pattern**. Allowed family names (all **24** in `scripts/lib/layout-families.js`):
+   - `asymmetric split`, `editorial magazine`, `bento`, `brutalist stacked`, `horizontal-scroll band`, `ultra-minimal full-bleed`, `sticky-rail + content`, `diagonal-cut`, `overlapping card-stack`, `terminal / data-readout`, `kinetic ticker / marquee bands`, `layered-parallax`, `split-screen scroll`, `neo-brutalist masonry`, `cinematic full-bleed canvas`, `index / ledger`, `modular grid-break collage`, `radial / orbital hub`, `tabbed / dossier-sheet switcher`, `chronological vertical timeline`, `triptych / multi-column pillars`, `annotated blueprint / hotspot canvas`, `accordion / expandable slab stack`, `poster / broadside grid`
 3. Write `"layoutFamily"` (exact name) into `meta.json`. When brief §3 word floor is known, set `"wordFloor"` as well.
 4. **L/R split hard cap:** at most **one** section site-wide may use a literal left-image/right-text (or mirrored) split. The hero is **never** that section. If the family is `sticky-rail + content`, that two-pane sticky mechanic is the allowed exception (one page region, not every section). If the build collapses into repeating image-left/text-right across sections, **rebuild** those sections before QA — that is a failed layout regardless of the family name declared.
 5. Multi-page: copy shared nav/footer into each HTML file; each page keeps a distinct purpose.
@@ -54,10 +54,10 @@ Before `acquire-images`:
 5. **Fonts** — §6 pairing only (it is the style family's rolled pairing); banned display faces per @.agents/rules/02-frontend-design.md.
 6. **Style family** — implement `meta.styleFamily` for real: its palette direction, motifs (surfaces, rules, shapes, CTA shape, radius) and imagery register, per `scripts/lib/style-families.js`. The grey ground + navy ink + amber accent + heavy grotesque + mono look belongs to `industrial safety-signage` only. `npm run check:variety` fails it anywhere else (`AGENTS.md` §16).
 7. **Motion** — implement the full motion budget in `AGENTS.md` §13: an IntersectionObserver scroll-reveal system, the rolled `signatureEffect`, the layout family's signature motion, the 2–3 ideas from §6, 2 micro-interactions, and a `prefers-reduced-motion` block that neutralises everything.
-8. **Favicon** — custom `assets/favicon.svg`.
+8. **Favicon & Nav Mark** — custom `assets/favicon.svg` (explicit hex colours, never external `currentColor`), linked in `<head>` AND integrated in `<header>`/`<nav>` (`check:contract` enforces this on v14 sites).
 9. **Distinctiveness** — do not clone another site in this repo.
-10. **Video** — build the placement slot so it works with **no video present** (poster/still treatment), then layer the video in when it arrives. Placement comes from the brief and is seeded, not derived from the date — canonical rule in `AGENTS.md` §11, slot specs in `scripts/lib/video-placements.js`. Text over video always needs a scrim.
-11. Reference `./assets/<name>.webp` paths; @.agents/skills/acquire-images/SKILL.md must resolve them before QA.
+10. **Dual Video Slots (v14)** — build **both** placement slots (`meta.videoPlacement` and `meta.secondaryVideoPlacement`) so they work poster-first with **no video present** in Turn 1, then wire both `<video>` elements in Turn 2. Text over video always needs an engineered scrim.
+11. Reference `./assets/<slug>-<subject>.webp` paths (8–12 bespoke photos + 2 video posters); @.agents/skills/acquire-images/SKILL.md resolves them before QA.
 
 ## Responsive mindset
 

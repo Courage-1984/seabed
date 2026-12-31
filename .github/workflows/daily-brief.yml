@@ -1,0 +1,74 @@
+name: Daily Website Brief (v14)
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'Optional UTC date (YYYY-MM-DD); defaults to today'
+        required: false
+        type: string
+  schedule:
+    # Runs at 05:30 UTC every morning; skips cleanly with exit 0 if GEMINI_API_KEY secret is not configured.
+    - cron: '30 5 * * *'
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  generate-brief:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: 'npm'
+      - name: Check GEMINI_API_KEY secret
+        id: check_key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "### Daily Brief skipped (using external Gemini Scheduled Action)" >> "$GITHUB_STEP_SUMMARY"
+            echo "Add \`GEMINI_API_KEY\` under Repository Settings -> Secrets -> Actions whenever you want GitHub Actions to generate daily v14 briefs automatically." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Install dependencies
+        if: steps.check_key.outputs.enabled == 'true'
+        run: npm ci
+      - name: Generate v14 brief from live repo history
+        if: steps.check_key.outputs.enabled == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -n "${{ inputs.date }}" ]; then
+            node scripts/generate-daily-brief.js --date "${{ inputs.date }}"
+          else
+            node scripts/generate-daily-brief.js
+          fi
+      - name: Upload generated brief artifact
+        if: steps.check_key.outputs.enabled == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-brief-v14
+          path: briefs/*.md
+      - name: Publish brief to Step Summary and GitHub Issue
+        if: steps.check_key.outputs.enabled == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRIEF_FILE=$(ls -1 briefs/*.md | head -n 1)
+          TITLE_LINE=$(head -n 1 "$BRIEF_FILE" | sed 's/^#\s*//')
+          {
+            echo "## Generated Brief: $TITLE_LINE"
+            echo ""
+            echo '````markdown'
+            cat "$BRIEF_FILE"
+            echo '````'
+          } >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --title "$TITLE_LINE (v14)" --body-file "$BRIEF_FILE" || true

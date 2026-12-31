@@ -17,46 +17,24 @@
     "signatureEffect": "magnetic proximity cursor element",
     "video": "assets/stake-and-bind-footer-ambient.webm",
     "contract": "v2.1",
+    "slug": "stake-and-bind",
     "siteFolder": "./sites/2025-01/stake-and-bind",
-    "styleFamily": "nordic daylight"
-  },
-  {
-    "title": "Abyssal Data Recovery",
-    "blurb": "Rescuing critical telemetry and high-definition visual logs from the crushing depths of the ocean floor.",
-    "hero": "assets/hero-lab.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-05-27",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "href": "./stake-and-bind/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./stake-and-bind/home"
+      }
     ],
-    "videoPlacement": "inline process demo",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/abyssal-data-recovery-inline-process-demo.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-05/abyssal-data-recovery",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Abyssal Hardware Co.",
-    "blurb": "Unyielding storage for the ocean's most unforgiving depths.",
-    "hero": "assets/hero-trunk.webp",
-    "layoutFamily": "sticky-rail + content",
-    "created": "2026-05-29",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "nordic daylight",
+    "fonts": [
+      "Cormorant Garamond",
+      "Source Sans 3"
     ],
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "sticky section pinning with cross-fade",
-    "video": "assets/abyssal-hardware-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-05/abyssal-hardware",
-    "styleFamily": "oxblood & brass luxe"
+    "palette": "light|ink-green|orange"
   },
   {
     "title": "Apex Altitude Lab",
@@ -74,8 +52,32 @@
     "signatureEffect": "text scramble decode on reveal",
     "video": "assets/apex-altitude-lab-section-transition-band.webm",
     "contract": "v2.1",
+    "slug": "apex-altitude-lab",
     "siteFolder": "./sites/2026-05/apex-altitude-lab",
-    "styleFamily": "oxblood & brass luxe"
+    "href": "./apex-altitude-lab/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./apex-altitude-lab/home"
+      },
+      {
+        "name": "enquire",
+        "href": "./apex-altitude-lab/enquire"
+      },
+      {
+        "name": "science",
+        "href": "./apex-altitude-lab/science"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "oxblood & brass luxe",
+    "fonts": [
+      "Albert Sans",
+      "Share Tech Mono"
+    ],
+    "palette": "dark|ink-blue|cyan"
   },
   {
     "title": "Archive Arcade",
@@ -93,27 +95,36 @@
     "signatureEffect": "scroll-driven clip-path wipe",
     "video": "assets/archive-arcade-hover-reveal.webm",
     "contract": "v2.1",
+    "slug": "archive-arcade",
     "siteFolder": "./sites/2026-06/archive-arcade",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Aseptic Cellars",
-    "blurb": "Absolute protein desiccation and aging without the unpredictability of biological fungal cultures.",
-    "hero": "assets/hero-chamber.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-06-04",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "storage",
-      "logistics"
+    "href": "./archive-arcade/home",
+    "pageCount": 4,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./archive-arcade/home"
+      },
+      {
+        "name": "contact",
+        "href": "./archive-arcade/contact"
+      },
+      {
+        "name": "machines",
+        "href": "./archive-arcade/machines"
+      },
+      {
+        "name": "workshop",
+        "href": "./archive-arcade/workshop"
+      }
     ],
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/aseptic-cellars-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/aseptic-cellars",
-    "styleFamily": "acid tech on paper"
+    "architecture": "quad suite",
+    "sector": null,
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Bricolage Grotesque",
+      "Source Serif 4"
+    ],
+    "palette": "light|ink-blue|red"
   },
   {
     "title": "Astrolabe Desert Treks",
@@ -131,46 +142,24 @@
     "signatureEffect": "drifting grain overlay",
     "video": "assets/astrolabe-treks-marquee-strip.webm",
     "contract": "v2.1",
+    "slug": "astrolabe-treks",
     "siteFolder": "./sites/2026-06/astrolabe-treks",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Backhaul Field Co.",
-    "blurb": "Studio-grade connectivity and on-set data infrastructure for productions shooting where the mobile signal gives out.",
-    "hero": "assets/hero-uplink.webp",
-    "layoutFamily": "bento",
-    "created": "2026-06-07",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "href": "./astrolabe-treks/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./astrolabe-treks/home"
+      }
     ],
-    "videoPlacement": "modal feature",
-    "signatureEffect": "animated SVG line-draw",
-    "video": "assets/backhaul-field-co-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/backhaul-field-co",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Copper Cloche",
-    "blurb": "Michelin-grade subterranean dining delivered to the most remote coastal adits and forgotten granite vaults of South West Britain.",
-    "hero": "assets/hero-vault.webp",
-    "layoutFamily": "asymmetric split",
-    "created": "2026-06-09",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "architecture": "focused one-pager",
+    "sector": null,
+    "styleFamily": "oxblood & brass luxe",
+    "fonts": [
+      "Cormorant Garamond",
+      "Work Sans"
     ],
-    "videoPlacement": "split panel",
-    "signatureEffect": "staggered letter-by-letter headline",
-    "video": "assets/copper-cloche-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/copper-cloche",
-    "styleFamily": "noir monochrome film"
+    "palette": "dark|ink|orange"
   },
   {
     "title": "Cryotex Isolates",
@@ -188,46 +177,36 @@
     "signatureEffect": "masked scroll-through type",
     "video": "assets/cryotex-isolates-hero-background.webm",
     "contract": "v2.1",
+    "slug": "cryotex-isolates",
     "siteFolder": "./sites/2026-06/cryotex-isolates",
-    "styleFamily": "acid tech on paper"
-  },
-  {
-    "title": "Drosera Vault",
-    "blurb": "Time-locked drops of rare, legally propagated carnivorous plant seeds.",
-    "hero": "assets/drosera_macro.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-06-13",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "storage",
-      "logistics"
+    "href": "./cryotex-isolates/home",
+    "pageCount": 4,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./cryotex-isolates/home"
+      },
+      {
+        "name": "facility",
+        "href": "./cryotex-isolates/facility"
+      },
+      {
+        "name": "inventory",
+        "href": "./cryotex-isolates/inventory"
+      },
+      {
+        "name": "logistics",
+        "href": "./cryotex-isolates/logistics"
+      }
     ],
-    "videoPlacement": "footer ambient",
-    "signatureEffect": "CSS 3D card tilt",
-    "video": "assets/drosera-vault-footer-ambient.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/drosera-vault",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Forge & Feather",
-    "blurb": "Bespoke Culinary Blacksmithing & Open-Fire Dining.",
-    "hero": "assets/open-fire-dining-courtyard.webp",
-    "layoutFamily": "bento",
-    "created": "2026-06-15",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "industrial",
-      "hardware"
+    "architecture": "quad suite",
+    "sector": "tech / digital services",
+    "styleFamily": "acid tech on paper",
+    "fonts": [
+      "IBM Plex Mono",
+      "Space Grotesk"
     ],
-    "videoPlacement": "grid tile",
-    "signatureEffect": "numeric counter roll-up",
-    "video": "assets/forge-and-feather-grid-tile.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/forge-and-feather",
-    "styleFamily": "oxblood & brass luxe"
+    "palette": "light|pale|blue"
   },
   {
     "title": "Halyard & Hemp Sailmakers",
@@ -245,46 +224,36 @@
     "signatureEffect": "magnetic proximity cursor element",
     "video": "assets/halyard-and-hemp-sailmakers-inline-process-demo.webm",
     "contract": "v2.1",
+    "slug": "halyard-and-hemp-sailmakers",
     "siteFolder": "./sites/2026-06/halyard-and-hemp-sailmakers",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Hull & Hem Sailmenders",
-    "blurb": "A working sail loft run out of a Cornish signal box, mending gaff mainsails, storm jibs and cruising genoas for skippers who want the old stitch back.",
-    "hero": "assets/hero-signalbox.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-06-19",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "maritime",
-      "services"
+    "href": "./halyard-and-hemp-sailmakers/home",
+    "pageCount": 4,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./halyard-and-hemp-sailmakers/home"
+      },
+      {
+        "name": "contact",
+        "href": "./halyard-and-hemp-sailmakers/contact"
+      },
+      {
+        "name": "craft",
+        "href": "./halyard-and-hemp-sailmakers/craft"
+      },
+      {
+        "name": "sails",
+        "href": "./halyard-and-hemp-sailmakers/sails"
+      }
     ],
-    "videoPlacement": "section transition band",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/hull-and-hem-sailmenders-section-transition-band.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/hull-and-hem-sailmenders",
-    "styleFamily": "mineral pastel"
-  },
-  {
-    "title": "K9 Kinetic Recovery",
-    "blurb": "Mobile hydrotherapy & acoustic resonance for retired working dogs.",
-    "hero": "assets/k9/service-dog-beside-hydrotherapy-tank.webp",
-    "layoutFamily": "horizontal-scroll band",
-    "created": "2026-06-21",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "architecture": "quad suite",
+    "sector": null,
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Fraunces",
+      "Source Sans 3"
     ],
-    "videoPlacement": "hover reveal",
-    "signatureEffect": "sticky section pinning with cross-fade",
-    "video": "assets/k9-kinetic-recovery-hover-reveal.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/k9-kinetic-recovery",
-    "styleFamily": "industrial safety-signage"
+    "palette": "light|ink-blue|orange"
   },
   {
     "title": "Karoo Brass & Glass | Mechanical Weather Instruments",
@@ -302,65 +271,32 @@
     "signatureEffect": "text scramble decode on reveal",
     "video": "assets/karoo-brass-and-glass-marquee-strip.webm",
     "contract": "v2.1",
+    "slug": "karoo-brass-and-glass",
     "siteFolder": "./sites/2026-06/karoo-brass-and-glass",
-    "styleFamily": "nordic daylight"
-  },
-  {
-    "title": "Knot & Westerly",
-    "blurb": "Defiantly stable arboreal architecture pinned to the absolute edge of the habitable world.",
-    "hero": "assets/hero-canopy-pod.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-06-24",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "href": "./karoo-brass-and-glass/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./karoo-brass-and-glass/home"
+      },
+      {
+        "name": "catalogue",
+        "href": "./karoo-brass-and-glass/catalogue"
+      },
+      {
+        "name": "process",
+        "href": "./karoo-brass-and-glass/process"
+      }
     ],
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "video": "assets/knot-and-westerly-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/knot-and-westerly",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Lithic Fibre Dynamics",
-    "blurb": "Gigabit connectivity mapped and routed invisibly through the Victorian circulatory systems of historic architecture.",
-    "hero": "assets/fibre-routed-through-masonry.webp",
-    "layoutFamily": "asymmetric split",
-    "created": "2026-06-26",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "technology",
-      "research"
+    "architecture": "triad multi-page",
+    "sector": "tech / digital services",
+    "styleFamily": "nordic daylight",
+    "fonts": [
+      "Chivo",
+      "Lora"
     ],
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/lithic-fibre-dynamics-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/lithic-fibre-dynamics",
-    "styleFamily": "botanical plate"
-  },
-  {
-    "title": "Lithic Resonance",
-    "blurb": "Bespoke, brutalist sound diffusers and bass traps cast from repurposed Johannesburg gold mine tailings.",
-    "hero": "assets/hero-bg.webp",
-    "layoutFamily": "brutalist stacked",
-    "created": "2026-06-28",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
-    ],
-    "videoPlacement": "hero background",
-    "signatureEffect": "drifting grain overlay",
-    "video": "assets/lithic-resonance-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-06/lithic-resonance",
-    "styleFamily": "oxblood & brass luxe"
+    "palette": "light|orange|orange"
   },
   {
     "title": "Nepenthes Forge & Flight",
@@ -378,50 +314,32 @@
     "signatureEffect": "animated SVG line-draw",
     "video": "assets/nepenthes-forge-modal-feature.webm",
     "contract": "v2.1",
+    "slug": "nepenthes-forge",
     "siteFolder": "./sites/2026-06/nepenthes-forge",
-    "styleFamily": "mineral pastel"
-  },
-  {
-    "title": "78 North Supply",
-    "blurb": "Field-hardened gear dispatched from the world’s northernmost functional settlement — no lifestyle branding, no unnecessary features.",
-    "hero": "assets/svalbard-depot-crates.webp",
-    "layoutFamily": "ultra-minimal full-bleed",
-    "tags": [
-      "expedition-gear",
-      "ecommerce",
-      "arctic"
+    "href": "./nepenthes-forge/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./nepenthes-forge/home"
+      },
+      {
+        "name": "hardware",
+        "href": "./nepenthes-forge/hardware"
+      },
+      {
+        "name": "substrates",
+        "href": "./nepenthes-forge/substrates"
+      }
     ],
-    "created": "2026-07-25",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "footer ambient",
-    "signatureEffect": "numeric counter roll-up",
-    "video": "assets/78-north-supply-footer-ambient.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/78-north-supply",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Apiary Mesh Kinetics",
-    "blurb": "Deterministic hive telemetry and acoustic pathogen detection without disrupting the colony's propolis seal.",
-    "hero": "assets/hero-telemetry.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "agriculture",
-      "technology",
-      "data"
+    "architecture": "triad multi-page",
+    "sector": "tech / digital services",
+    "styleFamily": "mineral pastel",
+    "fonts": [
+      "Source Sans 3",
+      "Oswald"
     ],
-    "created": "2026-07-24",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "marquee strip",
-    "signatureEffect": "staggered letter-by-letter headline",
-    "video": "assets/apiary-mesh-kinetics-marquee-strip.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/apiary-mesh-kinetics",
-    "styleFamily": "industrial safety-signage"
+    "palette": "light|ink-warm|blue"
   },
   {
     "title": "Centrifugal Larder",
@@ -441,8 +359,24 @@
     "signatureEffect": "scroll-driven clip-path wipe",
     "video": "assets/centrifugal-larder-hero-inset-frame.webm",
     "contract": "v2.1",
+    "slug": "centrifugal-larder",
     "siteFolder": "./sites/2026-07/centrifugal-larder",
-    "styleFamily": "noir monochrome film"
+    "href": "./centrifugal-larder/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./centrifugal-larder/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "noir monochrome film",
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Space Grotesk"
+    ],
+    "palette": "dark-blue|pale|orange"
   },
   {
     "title": "Gimbal & Hoist",
@@ -462,29 +396,24 @@
     "signatureEffect": "text scramble decode on reveal",
     "video": "assets/gimbal-and-hoist-hover-reveal.webm",
     "contract": "v2.1",
+    "slug": "gimbal-and-hoist",
     "siteFolder": "./sites/2026-07/gimbal-and-hoist",
-    "styleFamily": "cyanotype blueprint"
-  },
-  {
-    "title": "GlacierMesh Infrastructure",
-    "blurb": "Server architecture engineered to run continuously where diesel generators freeze and standard enterprise silicon snaps like dry twigs.",
-    "hero": "assets/boreas-9-chassis-ice-shelf.webp",
-    "layoutFamily": "bento",
-    "tags": [
-      "tech",
-      "digital-services",
-      "edge-computing"
+    "href": "./gimbal-and-hoist/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./gimbal-and-hoist/home"
+      }
     ],
-    "created": "2026-07-31",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "modal feature",
-    "signatureEffect": "animated SVG line-draw",
-    "video": "assets/glaciermesh-infrastructure-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/glaciermesh-infrastructure",
-    "styleFamily": "oxblood & brass luxe"
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "cyanotype blueprint",
+    "fonts": [
+      "Libre Baskerville",
+      "Work Sans"
+    ],
+    "palette": "dark|pale|orange"
   },
   {
     "title": "Halcyon Tare",
@@ -504,28 +433,32 @@
     "signatureEffect": "magnetic proximity cursor element",
     "video": "assets/halcyon-tare-section-transition-band.webm",
     "contract": "v2.1",
+    "slug": "halcyon-tare",
     "siteFolder": "./sites/2026-07/halcyon-tare",
-    "styleFamily": "nordic daylight"
-  },
-  {
-    "title": "Hearth & Anvil Foundry",
-    "blurb": "On-site architectural forging and precision lost-wax bronze casting delivered straight to historic restoration scaffolds in a self-contained mobile foundry.",
-    "hero": "assets/hero-foundry.webp",
-    "layoutFamily": "asymmetric split",
-    "created": "2026-07-24",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "industrial",
-      "hardware"
+    "href": "./halcyon-tare/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./halcyon-tare/home"
+      },
+      {
+        "name": "how-it-works",
+        "href": "./halcyon-tare/how-it-works"
+      },
+      {
+        "name": "ranges",
+        "href": "./halcyon-tare/ranges"
+      }
     ],
-    "videoPlacement": "split panel",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/hearth-and-anvil-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/hearth-and-anvil",
-    "styleFamily": "noir monochrome film"
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "nordic daylight",
+    "fonts": [
+      "Fraunces",
+      "Public Sans"
+    ],
+    "palette": "light|ink-teal|orange"
   },
   {
     "title": "Isocline Preservation",
@@ -545,8 +478,32 @@
     "signatureEffect": "drifting grain overlay",
     "video": "assets/isocline-preservation-split-panel.webm",
     "contract": "v2.1",
+    "slug": "isocline-preservation",
     "siteFolder": "./sites/2026-07/isocline-preservation",
-    "styleFamily": "swiss international"
+    "href": "./isocline-preservation/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./isocline-preservation/home"
+      },
+      {
+        "name": "diagnostics",
+        "href": "./isocline-preservation/diagnostics"
+      },
+      {
+        "name": "facilities",
+        "href": "./isocline-preservation/facilities"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "swiss international",
+    "fonts": [
+      "IBM Plex Sans",
+      "Public Sans"
+    ],
+    "palette": "light|ink|neutral"
   },
   {
     "title": "Katabatic Shelter Systems",
@@ -566,87 +523,23 @@
     "signatureEffect": "sticky section pinning with cross-fade",
     "video": "assets/katabatic-shelters-sticky-rail-loop.webm",
     "contract": "v2.1",
+    "slug": "katabatic-shelters",
     "siteFolder": "./sites/2026-07/katabatic-shelters",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Kestrel Heavy Parts",
-    "blurb": "Critical heavy-machinery replacement parts ordered online and air-dropped directly to your site within six hours.",
-    "hero": "assets/hero-drone-drop.webp",
-    "layoutFamily": "ultra-minimal full-bleed",
-    "tags": [
-      "ecommerce",
-      "industrial",
-      "aviation"
+    "href": "./katabatic-shelters/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./katabatic-shelters/home"
+      }
     ],
-    "created": "2026-07-25",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/kestrel-heavy-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/kestrel-heavy",
-    "styleFamily": "swiss international"
-  },
-  {
-    "title": "Monolith Somatic",
-    "blurb": "Clinical silence and nervous-system stabilization delivered to the center of the world's most deafening industrial environments.",
-    "hero": "assets/hero-monolith.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "health",
-      "industrial",
-      "wellness"
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Manrope"
     ],
-    "created": "2026-07-29",
-    "wordFloor": 1900,
-    "standard": "v2",
-    "videoPlacement": "hero background",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/monolith-somatic-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/monolith-somatic",
-    "styleFamily": "swiss international"
-  },
-  {
-    "title": "Null-State Cryogenics",
-    "blurb": "Absolute thermal stability through industrial-scale cryogenic compression.",
-    "hero": "assets/hero-hydraulic-press.webp",
-    "layoutFamily": "sticky-rail + content",
-    "created": "2026-07-02",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "industrial",
-      "hardware"
-    ],
-    "videoPlacement": "sticky rail loop",
-    "signatureEffect": "staggered letter-by-letter headline",
-    "video": "assets/null-state-cryogenics-sticky-rail-loop.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/null-state-cryogenics",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Oxide & Tide",
-    "blurb": "Breathing structural integrity back into deep-water brass using materials reclaimed from the sea bed.",
-    "hero": "assets/hero-workshop.webp",
-    "layoutFamily": "sticky-rail + content",
-    "created": "2026-07-04",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
-    ],
-    "videoPlacement": "split panel",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/oxide-and-tide-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/oxide-and-tide",
-    "styleFamily": "mid-century desert modern"
+    "palette": "light|ink-blue|orange"
   },
   {
     "title": "Patch & Parcel",
@@ -664,8 +557,36 @@
     "signatureEffect": "CSS 3D card tilt",
     "video": "assets/patch-parcel-footer-ambient.webm",
     "contract": "v2.1",
+    "slug": "patch-parcel",
     "siteFolder": "./sites/2026-07/patch-parcel",
-    "styleFamily": "nordic daylight"
+    "href": "./patch-parcel/home",
+    "pageCount": 4,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./patch-parcel/home"
+      },
+      {
+        "name": "journal",
+        "href": "./patch-parcel/journal"
+      },
+      {
+        "name": "shop",
+        "href": "./patch-parcel/shop"
+      },
+      {
+        "name": "subscription",
+        "href": "./patch-parcel/subscription"
+      }
+    ],
+    "architecture": "quad suite",
+    "sector": null,
+    "styleFamily": "nordic daylight",
+    "fonts": [
+      "Fraunces",
+      "Source Sans 3"
+    ],
+    "palette": "light|teal|red"
   },
   {
     "title": "Pellucid Memory",
@@ -685,85 +606,24 @@
     "signatureEffect": "staggered letter-by-letter headline",
     "video": "assets/pellucid-memory-inline-process-demo.webm",
     "contract": "v2.1",
+    "slug": "pellucid-memory",
     "siteFolder": "./sites/2026-07/pellucid-memory",
-    "styleFamily": "botanical plate"
-  },
-  {
-    "title": "Signal & Silo",
-    "blurb": "Off-Grid Silo Telemetry Built for Remote Agriculture. Solar-powered radio networks safeguarding grain reserves in areas completely bypassed by cellular coverage.",
-    "hero": "assets/grain-silo-cluster-under-storm.webp",
-    "layoutFamily": "bento",
-    "created": "2026-07-08",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "technology",
-      "research"
+    "href": "./pellucid-memory/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./pellucid-memory/home"
+      }
     ],
-    "videoPlacement": "grid tile",
-    "signatureEffect": "numeric counter roll-up",
-    "video": "assets/signal-and-silo-grid-tile.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/signal-and-silo",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "SiloShield Dynamics",
-    "blurb": "On-site penetration testing and ransomware hardening exclusively for automated farming infrastructure.",
-    "hero": "assets/autonomous_harvester.webp",
-    "layoutFamily": "bento",
-    "created": "2026-07-10",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "technology",
-      "research"
+    "architecture": "dense flagship one-pager",
+    "sector": "tech / digital services",
+    "styleFamily": "botanical plate",
+    "fonts": [
+      "DM Sans",
+      "Newsreader"
     ],
-    "videoPlacement": "inline process demo",
-    "signatureEffect": "magnetic proximity cursor element",
-    "video": "assets/siloshield-dynamics-inline-process-demo.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/siloshield-dynamics",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Substratum Signals",
-    "blurb": "High-resolution acoustic sub-surface waveform inversion and real-time seafloor telemetry without invasive seismic drilling.",
-    "hero": "assets/hero-seabed.webp",
-    "layoutFamily": "bento",
-    "created": "2026-07-24",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "tags": [
-      "technology",
-      "research"
-    ],
-    "videoPlacement": "inline process demo",
-    "signatureEffect": "CSS 3D card tilt",
-    "video": "assets/substratum-signals-inline-process-demo.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/substratum-signals",
-    "styleFamily": "noir monochrome film"
-  },
-  {
-    "title": "The Brass & Thistle",
-    "blurb": "Heritage British pub fare, wild-fermented and wood-fired on the historic waters of the Kennet & Avon Canal.",
-    "hero": "assets/narrowboat-moored-at-aqueduct.webp",
-    "layoutFamily": "bento",
-    "created": "2026-07-12",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "industrial",
-      "hardware"
-    ],
-    "videoPlacement": "hover reveal",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/the-brass-and-thistle-hover-reveal.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/the-brass-and-thistle",
-    "styleFamily": "botanical plate"
+    "palette": "light|ink|blue"
   },
   {
     "title": "The Midnight Forager",
@@ -781,65 +641,24 @@
     "signatureEffect": "sticky section pinning with cross-fade",
     "video": "assets/the-midnight-forager-section-transition-band.webm",
     "contract": "v2.1",
+    "slug": "the-midnight-forager",
     "siteFolder": "./sites/2026-07/the-midnight-forager",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "The Slate & Chisel",
-    "blurb": "Preserving the structural integrity and quiet permanence of architectural heritage through hand-chiselled British stone.",
-    "hero": "assets/hero_stone.webp",
-    "layoutFamily": "asymmetric split",
-    "created": "2026-07-15",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "brand",
-      "concept"
+    "href": "./the-midnight-forager/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./the-midnight-forager/home"
+      }
     ],
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "text scramble decode on reveal",
-    "video": "assets/the-slate-and-chisel-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/the-slate-and-chisel",
-    "styleFamily": "botanical plate"
-  },
-  {
-    "title": "The Tidal Vault | Offshore Grounding Sanctuary",
-    "blurb": "A dedicated, subterranean vestibular sanctuary engineered inside a historic Kent tidal pool to restore maritime professionals from the silent strain of offshore industry.",
-    "hero": "assets/victorian-tidal-bathing-pool.webp",
-    "layoutFamily": "editorial magazine",
-    "created": "2026-07-17",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "storage",
-      "logistics"
+    "architecture": "focused one-pager",
+    "sector": null,
+    "styleFamily": "oxblood & brass luxe",
+    "fonts": [
+      "Cinzel Decorative",
+      "Literata"
     ],
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "video": "assets/the-tidal-vault-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/the-tidal-vault",
-    "styleFamily": "swiss international"
-  },
-  {
-    "title": "Vapour & Vault",
-    "blurb": "Maturing culinary stocks inside a 350-metre deep geothermal granite fissure using raw earth pressure and thermal vapor.",
-    "hero": "assets/hero-shaft-vat.webp",
-    "layoutFamily": "ultra-minimal full-bleed",
-    "created": "2026-07-19",
-    "standard": "v2",
-    "qa": "v2-pass",
-    "tags": [
-      "storage",
-      "logistics"
-    ],
-    "videoPlacement": "hero background",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/vapour-and-vault-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-07/vapour-and-vault",
-    "styleFamily": "industrial safety-signage"
+    "palette": "dark|ink-blue|orange"
   },
   {
     "title": "Verdigris & Salt",
@@ -858,8 +677,32 @@
     "signatureEffect": "animated SVG line-draw",
     "video": "assets/verdigris-and-salt-grid-tile.webm",
     "contract": "v2.1",
+    "slug": "verdigris-and-salt",
     "siteFolder": "./sites/2026-07/verdigris-and-salt",
-    "styleFamily": "noir monochrome film"
+    "href": "./verdigris-and-salt/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./verdigris-and-salt/home"
+      },
+      {
+        "name": "facility",
+        "href": "./verdigris-and-salt/facility"
+      },
+      {
+        "name": "protocols",
+        "href": "./verdigris-and-salt/protocols"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "noir monochrome film",
+    "fonts": [
+      "IBM Plex Sans",
+      "Space Grotesk"
+    ],
+    "palette": "dark|pale-teal|teal"
   },
   {
     "title": "Xenon Arc Mobile Metallurgy",
@@ -877,50 +720,24 @@
     "signatureEffect": "drifting grain overlay",
     "video": "assets/xenon-arc-modal-feature.webm",
     "contract": "v2.1",
+    "slug": "xenon-arc",
     "siteFolder": "./sites/2026-07/xenon-arc",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Abyssal Crust Salt Vaults",
-    "blurb": "Reversing deep-sea neuromuscular tremors and joint calcification inside silent, zero-vibration subterranean halite vaults.",
-    "hero": "assets/hero-halite-floatation-vault.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "wellness",
-      "medical",
-      "industrial"
+    "href": "./xenon-arc/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./xenon-arc/home"
+      }
     ],
-    "created": "2026-08-12",
-    "standard": "v2",
-    "wordFloor": 650,
-    "qa": "v2-pass",
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "CSS 3D card tilt",
-    "video": "assets/abyssal-crust-vaults-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/abyssal-crust-vaults",
-    "styleFamily": "mid-century desert modern"
-  },
-  {
-    "title": "Aegir Thermal Lugger",
-    "blurb": "Deep thermal contrast and sea-immersion recovery delivered aboard a sailing wooden vessel at secluded fjord anchorages.",
-    "hero": "assets/hero-lugger-sea-loch.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "wellness",
-      "maritime",
-      "outdoor-recovery"
+    "architecture": "focused one-pager",
+    "sector": null,
+    "styleFamily": "oxblood & brass luxe",
+    "fonts": [
+      "Archivo",
+      "JetBrains Mono"
     ],
-    "created": "2026-08-05",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "sticky rail loop",
-    "signatureEffect": "text scramble decode on reveal",
-    "video": "assets/aegir-thermal-lugger-sticky-rail-loop.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/aegir-thermal-lugger",
-    "styleFamily": "nordic daylight"
+    "palette": "dark|ink|cyan"
   },
   {
     "title": "Brimstone & Basalt Structural Castings",
@@ -940,8 +757,24 @@
     "signatureEffect": "numeric counter roll-up",
     "video": "assets/brimstone-basalt-hover-reveal.webm",
     "contract": "v2.1",
+    "slug": "brimstone-basalt",
     "siteFolder": "./sites/2026-08/brimstone-basalt",
-    "styleFamily": "tropical vivid"
+    "href": "./brimstone-basalt/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./brimstone-basalt/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "tropical vivid",
+    "fonts": [
+      "IBM Plex Sans",
+      "Space Grotesk"
+    ],
+    "palette": "dark|orange|orange"
   },
   {
     "title": "Cedar & Salt Hydro-Cooperage",
@@ -961,8 +794,32 @@
     "signatureEffect": "numeric counter roll-up",
     "video": "assets/cedar-and-salt-sticky-rail-loop.webm",
     "contract": "v2.1",
+    "slug": "cedar-and-salt",
     "siteFolder": "./sites/2026-08/cedar-and-salt",
-    "styleFamily": "mid-century desert modern"
+    "href": "./cedar-and-salt/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./cedar-and-salt/home"
+      },
+      {
+        "name": "hydrotherapy",
+        "href": "./cedar-and-salt/hydrotherapy"
+      },
+      {
+        "name": "tubs",
+        "href": "./cedar-and-salt/tubs"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "mid-century desert modern",
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Young Serif"
+    ],
+    "palette": "light|orange|orange"
   },
   {
     "title": "Codex Parallax Laboratory",
@@ -982,50 +839,32 @@
     "signatureEffect": "magnetic proximity cursor element",
     "video": "assets/codex-parallax-hover-reveal.webm",
     "contract": "v2.1",
+    "slug": "codex-parallax",
     "siteFolder": "./sites/2026-08/codex-parallax",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Deep Crust Mycelial Bio-Lining",
-    "blurb": "Breathing walls grown from deep-forest fungal strains, shielding subterranean sanctuaries from damp, radon, and harsh mineral glare.",
-    "hero": "assets/hero-mycelial-sanctuary.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "wellness",
-      "bio-materials",
-      "subterranean"
+    "href": "./codex-parallax/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./codex-parallax/home"
+      },
+      {
+        "name": "conservation",
+        "href": "./codex-parallax/conservation"
+      },
+      {
+        "name": "imaging",
+        "href": "./codex-parallax/imaging"
+      }
     ],
-    "created": "2026-08-05",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "modal feature",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "video": "assets/deep-crust-mycelial-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/deep-crust-mycelial",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Forge & Fallow",
-    "blurb": "Heavy-duty intertidal horseshoeing and salt-marsh harness ironmongery forged on mobile amphibious anvil skiffs strictly during four-hour low-water spring tide windows.",
-    "hero": "assets/hero-intertidal-forge.webp",
-    "layoutFamily": "bento",
-    "tags": [
-      "fabrication",
-      "metalwork",
-      "tooling"
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Newsreader",
+      "Source Serif 4"
     ],
-    "created": "2026-08-30",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "grid tile",
-    "signatureEffect": "staggered letter-by-letter headline",
-    "video": "assets/forge-and-fallow-grid-tile.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/forge-and-fallow",
-    "styleFamily": "industrial safety-signage"
+    "palette": "light|ink-blue|cyan"
   },
   {
     "title": "Gigaglyph",
@@ -1045,71 +884,24 @@
     "signatureEffect": "sticky section pinning with cross-fade",
     "video": "assets/gigaglyph-inline-process-demo.webm",
     "contract": "v2.1",
+    "slug": "gigaglyph",
     "siteFolder": "./sites/2026-08/gigaglyph",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Hverir Geothermal Hearth",
-    "blurb": "Rye bread and wild Arctic ferments slow-cooked by the raw heat of the Earth inside a natural basalt lava chamber.",
-    "hero": "assets/hero-geothermal-hearth.webp",
-    "layoutFamily": "bento",
-    "tags": [
-      "food",
-      "hospitality",
-      "adventure"
+    "href": "./gigaglyph/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./gigaglyph/home"
+      }
     ],
-    "created": "2026-08-04",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/hverir-hearth-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/hverir-hearth",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "K-44 Ordnance & Canvas",
-    "blurb": "Ballistic-grade protection spliced with deep-sea rigging resilience.",
-    "hero": "assets/hero-deck-smock.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "specialty-retail",
-      "direct-to-consumer",
-      "apparel"
+    "architecture": "dense flagship one-pager",
+    "sector": "creative / arts",
+    "styleFamily": "oxblood & brass luxe",
+    "fonts": [
+      "Chakra Petch",
+      "JetBrains Mono"
     ],
-    "created": "2026-08-14",
-    "standard": "v2",
-    "wordFloor": 650,
-    "qa": "v2-pass",
-    "videoPlacement": "inline process demo",
-    "signatureEffect": "sticky section pinning with cross-fade",
-    "video": "assets/k-44-ordnance-canvas-inline-process-demo.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/k-44-ordnance-canvas",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "K-92 Maritime Victualling",
-    "blurb": "Bio-fermented pelagic nutrition engineered for zero-spoilage maritime deployment.",
-    "hero": "assets/hero-cold-store-casks.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "fermentation",
-      "specialty-food",
-      "provenance"
-    ],
-    "created": "2026-08-17",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "split panel",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "video": "assets/k-92-maritime-victualling-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/k-92-maritime-victualling",
-    "styleFamily": "industrial safety-signage"
+    "palette": "dark|ink-blue|green"
   },
   {
     "title": "Kajak-Lauget Outer Archipelago",
@@ -1129,50 +921,24 @@
     "signatureEffect": "CSS 3D card tilt",
     "video": "assets/kajak-lauget-footer-ambient.webm",
     "contract": "v2.1",
+    "slug": "kajak-lauget",
     "siteFolder": "./sites/2026-08/kajak-lauget",
-    "styleFamily": "mid-century desert modern"
-  },
-  {
-    "title": "LeafBind",
-    "blurb": "Bespoke hand-bound books and deckled botanical papers crafted aboard an 1898 Thames sailing barge.",
-    "hero": "assets/hero-barge-bindery-hold.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "publishing",
-      "printmaking",
-      "studio"
+    "href": "./kajak-lauget/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./kajak-lauget/home"
+      }
     ],
-    "created": "2026-08-26",
-    "standard": "v2",
-    "wordFloor": 1900,
-    "qa": "v2-pass",
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "text scramble decode on reveal",
-    "video": "assets/leafbind-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/leafbind",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Litho-Acoustic Resonance Laboratories",
-    "blurb": "Reconstructing the precise resonant harmonics of prehistoric stone instruments without physical contact or structural excitation.",
-    "hero": "assets/hero-sterkfontein-laser-bench.webp",
-    "layoutFamily": "ultra-minimal full-bleed",
-    "tags": [
-      "arts",
-      "acoustics",
-      "science"
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "mid-century desert modern",
+    "fonts": [
+      "Fraunces",
+      "Source Serif 4"
     ],
-    "created": "2026-08-13",
-    "standard": "v2",
-    "wordFloor": 1900,
-    "qa": "v2-pass",
-    "videoPlacement": "hero background",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/litho-acoustic-labs-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/litho-acoustic-labs",
-    "styleFamily": "oxblood & brass luxe"
+    "palette": "light|cyan|orange"
   },
   {
     "title": "Lock & Sluice Millwright Forge",
@@ -1192,8 +958,32 @@
     "signatureEffect": "staggered letter-by-letter headline",
     "video": "assets/lock-and-sluice-grid-tile.webm",
     "contract": "v2.1",
+    "slug": "lock-and-sluice",
     "siteFolder": "./sites/2026-08/lock-and-sluice",
-    "styleFamily": "industrial safety-signage"
+    "href": "./lock-and-sluice/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./lock-and-sluice/home"
+      },
+      {
+        "name": "guild",
+        "href": "./lock-and-sluice/guild"
+      },
+      {
+        "name": "hardware",
+        "href": "./lock-and-sluice/hardware"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "sector": null,
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Plus Jakarta Sans",
+      "Young Serif"
+    ],
+    "palette": "light|ink-blue|orange"
   },
   {
     "title": "LV-74 Marine Apothecary",
@@ -1213,155 +1003,24 @@
     "signatureEffect": "drifting grain overlay",
     "video": "assets/lv-74-marine-apothecary-hero-inset-frame.webm",
     "contract": "v2.1",
+    "slug": "lv-74-marine-apothecary",
     "siteFolder": "./sites/2026-08/lv-74-marine-apothecary",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "MagnaLoom",
-    "blurb": "Unhackable, immortal machine code woven by hand in copper and ferrite.",
-    "hero": "assets/hero-core-rope-loom.webp",
-    "layoutFamily": "bento",
-    "tags": [
-      "hardware",
-      "security",
-      "networking"
+    "href": "./lv-74-marine-apothecary/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./lv-74-marine-apothecary/home"
+      }
     ],
-    "created": "2026-08-20",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "grid tile",
-    "signatureEffect": "staggered letter-by-letter headline",
-    "video": "assets/magnaloom-grid-tile.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/magnaloom",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "MantleCut Deep-Geology Sawing",
-    "blurb": "Slicing un-weathered granite and solid basalt three kilometres underground without shaking a single quantum sensor.",
-    "hero": "assets/hero-diamond-wire-cavern.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "industrial",
-      "trades",
-      "engineering"
+    "architecture": "dense flagship one-pager",
+    "sector": "health / wellness",
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Besley",
+      "Plus Jakarta Sans"
     ],
-    "created": "2026-08-10",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/mantlecut-geology-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/mantlecut-geology",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Marion Fissure Fermentary",
-    "blurb": "Sub-Antarctic geothermal heat meets sub-zero gale spray to yield Earth's most isolated mineral umami.",
-    "hero": "assets/hero-marion-fissure-shore.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "food",
-      "hospitality",
-      "extreme-artisanal"
-    ],
-    "created": "2026-08-04",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "marquee strip",
-    "signatureEffect": "sticky section pinning with cross-fade",
-    "video": "assets/marion-fissure-marquee-strip.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/marion-fissure",
-    "styleFamily": "mid-century desert modern"
-  },
-  {
-    "title": "Mash & Manifold",
-    "blurb": "Pure live sourdough biocultures propagated in industrial bioreactors and delivered under pressure directly to automated mixing lines.",
-    "hero": "assets/hero-stainless-manifold-depot.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "fermentation",
-      "specialty-food",
-      "provenance"
-    ],
-    "created": "2026-08-24",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "marquee strip",
-    "signatureEffect": "CSS 3D card tilt",
-    "video": "assets/mash-and-manifold-marquee-strip.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/mash-and-manifold",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Nadir Quartzware Direct",
-    "blurb": "Direct-to-laboratory online e-commerce catalog of synthetic fused-silica optical cuvettes, micro-bore flow cells, and spectroscopic calibration standards.",
-    "hero": "assets/fused-silica-cuvette-bench.webp",
-    "layoutFamily": "terminal / data-readout",
-    "tags": [
-      "ecommerce",
-      "scientific",
-      "marine-tech"
-    ],
-    "created": "2026-08-01",
-    "wordFloor": 1900,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "grid tile",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/nadir-quartzware-grid-tile.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/nadir-quartzware",
-    "styleFamily": "noir monochrome film"
-  },
-  {
-    "title": "Pellucid",
-    "blurb": "Hand-blown sea crystal gathered at twelve hundred degrees and tempered in the open Atlantic gales.",
-    "hero": "assets/hero-glassblower-sea-cliff.webp",
-    "layoutFamily": "layered-parallax",
-    "tags": [
-      "homeware",
-      "specialty-retail",
-      "luxury"
-    ],
-    "created": "2026-08-28",
-    "standard": "v2",
-    "wordFloor": 650,
-    "qa": "v2-pass",
-    "videoPlacement": "section transition band",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "video": "assets/pellucid-section-transition-band.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/pellucid",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Pentland Acoustic Telemetry Works",
-    "blurb": "Certified high-salinity acoustic data relay nodes and benthic modems engineered via an operational pact between Pentland Firth tidal turbine crews and Royal Navy sonar technicians.",
-    "hero": "assets/hero-pentland-transducer.webp",
-    "layoutFamily": "split-screen scroll",
-    "tags": [
-      "networking",
-      "hardware",
-      "infrastructure"
-    ],
-    "created": "2026-08-20",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "sticky rail loop",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/pentland-acoustic-telemetry-works-sticky-rail-loop.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/pentland-acoustic-telemetry-works",
-    "styleFamily": "industrial safety-signage"
+    "palette": "light|ink-blue|orange"
   },
   {
     "title": "Sarek Birch-Bark Gear Guild",
@@ -1381,71 +1040,24 @@
     "signatureEffect": "animated SVG line-draw",
     "video": "assets/sarek-bark-gear-footer-ambient.webm",
     "contract": "v2.1",
+    "slug": "sarek-bark-gear",
     "siteFolder": "./sites/2026-08/sarek-bark-gear",
-    "styleFamily": "mid-century desert modern"
-  },
-  {
-    "title": "SpireTrace",
-    "blurb": "Suspended cliff-face field stations and technical access engineered for delicate vertical botanical taxonomy.",
-    "hero": "assets/hero-portaledge-sea-cliff.webp",
-    "layoutFamily": "editorial magazine",
-    "tags": [
-      "expedition",
-      "conservation",
-      "climbing"
+    "href": "./sarek-bark-gear/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./sarek-bark-gear/home"
+      }
     ],
-    "created": "2026-08-29",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "modal feature",
-    "signatureEffect": "drifting grain overlay",
-    "video": "assets/spiretrace-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/spiretrace",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Stave & Hoops Millwright Guild",
-    "blurb": "Hand-milled English oak and Douglas fir stave restoration powered by a shared master-artisan timber bank.",
-    "hero": "assets/hero-cooperage-yard.webp",
-    "layoutFamily": "asymmetric split",
-    "tags": [
-      "industrial",
-      "restoration",
-      "cooperative"
+    "architecture": "dense flagship one-pager",
+    "sector": null,
+    "styleFamily": "mid-century desert modern",
+    "fonts": [
+      "Fraunces",
+      "Source Serif 4"
     ],
-    "created": "2026-08-03",
-    "standard": "v2",
-    "wordFloor": 1900,
-    "qa": "v2-pass",
-    "videoPlacement": "section transition band",
-    "signatureEffect": "magnetic proximity cursor element",
-    "video": "assets/stave-and-hoops-section-transition-band.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/stave-and-hoops",
-    "styleFamily": "nordic daylight"
-  },
-  {
-    "title": "Sub-Lithic Archive Seals",
-    "blurb": "Vitrified volcanic canisters engineered to keep digital data readable through ten thousand years of geological movement.",
-    "hero": "assets/hero-quarry-seal-bed.webp",
-    "layoutFamily": "asymmetric split",
-    "tags": [
-      "retail",
-      "ecommerce",
-      "archival"
-    ],
-    "created": "2026-08-08",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "split panel",
-    "signatureEffect": "drifting grain overlay",
-    "video": "assets/sub-lithic-seals-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/sub-lithic-seals",
-    "styleFamily": "oxblood & brass luxe"
+    "palette": "light|orange|orange"
   },
   {
     "title": "Sub-Litho Kinetic Calibration",
@@ -1465,8 +1077,24 @@
     "signatureEffect": "progressive blur focus-pull",
     "video": "assets/sub-litho-kinetic-inline-process-demo.webm",
     "contract": "v2.1",
+    "slug": "sub-litho-kinetic",
     "siteFolder": "./sites/2026-08/sub-litho-kinetic",
-    "styleFamily": "noir monochrome film"
+    "href": "./sub-litho-kinetic/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./sub-litho-kinetic/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "sector": "trades / industrial",
+    "styleFamily": "phosphor amber / crt instrumentation",
+    "fonts": [
+      "Fira Code",
+      "JetBrains Mono"
+    ],
+    "palette": "dark|teal|orange"
   },
   {
     "title": "TendonForge",
@@ -1486,360 +1114,32 @@
     "signatureEffect": "magnetic proximity cursor element",
     "video": "assets/tendonforge-masked-type-fill.webm",
     "contract": "v2.1",
+    "slug": "tendonforge",
     "siteFolder": "./sites/2026-08/tendonforge",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Cryo-Biome Crypt",
-    "blurb": "Pre-morbid baseline microbiome banking preserved at -196°C in liquid nitrogen vapour cassettes, delivered as enteric-coated targeted bio-capsules.",
-    "hero": "assets/hero-cryo-vault.webp",
-    "layoutFamily": "diagonal-cut",
-    "tags": [
-      "clinical",
-      "diagnostics",
-      "biotech"
+    "href": "./tendonforge/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./tendonforge/home"
+      },
+      {
+        "name": "biomechanics",
+        "href": "./tendonforge/biomechanics"
+      },
+      {
+        "name": "pods",
+        "href": "./tendonforge/pods"
+      }
     ],
-    "created": "2026-08-25",
-    "standard": "v2",
-    "wordFloor": 650,
-    "qa": "v2-pass",
-    "videoPlacement": "hero background",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/the-cryo-biome-crypt-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-cryo-biome-crypt",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Cryo-Pelagic Cell",
-    "blurb": "Heavy-duty neuromuscular decompression and hyper-saline cold recovery engineered via an operational alliance between Shetland salmon-farm divers and Norwegian naval physiotherapists.",
-    "hero": "assets/hero-bunker-facility.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "recovery",
-      "clinical",
-      "rehabilitation"
+    "architecture": "triad multi-page",
+    "sector": "health / wellness",
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "IBM Plex Mono",
+      "Space Grotesk"
     ],
-    "created": "2026-08-18",
-    "standard": "v2",
-    "wordFloor": 650,
-    "videoPlacement": "modal feature",
-    "signatureEffect": "animated SVG line-draw",
-    "video": "assets/the-cryo-pelagic-cell-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-cryo-pelagic-cell",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Fenland Yeast Guild",
-    "blurb": "Uncultivated wild yeast cultures harvested strictly during three-night autumn fog windows in the Cambridgeshire black fens.",
-    "hero": "assets/hero-fenland-fog.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "fermentation",
-      "specialty-food",
-      "provenance"
-    ],
-    "created": "2026-08-17",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "videoPlacement": "footer ambient",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/the-fenland-yeast-guild-footer-ambient.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-fenland-yeast-guild",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Hardpan Outfitter",
-    "blurb": "Heavy-rated transit stowage and ground-recovery hardware engineered jointly by North Sea saturation divers and sub-Arctic rail crews.",
-    "hero": "assets/hero-sled-ballast.webp",
-    "layoutFamily": "asymmetric split",
-    "tags": [
-      "specialty-retail",
-      "engineering",
-      "gear"
-    ],
-    "created": "2026-08-14",
-    "standard": "v2",
-    "wordFloor": 1100,
-    "qa": "v2-pass",
-    "videoPlacement": "section transition band",
-    "signatureEffect": "text scramble decode on reveal",
-    "video": "assets/the-hardpan-outfitter-section-transition-band.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-hardpan-outfitter",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Outer-Isles Kelp-Weave Guild",
-    "blurb": "Hand-plaited storm-cast kelp cordage and salt-hardened natural packcloth crafted on the tidal rocks of North Uist to withstand continuous Atlantic gale saturation.",
-    "hero": "assets/hero-hebrides-kelp-shore.webp",
-    "layoutFamily": "kinetic ticker / marquee bands",
-    "tags": [
-      "expedition",
-      "gear",
-      "adventure"
-    ],
-    "created": "2026-08-29",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "marquee strip",
-    "signatureEffect": "animated SVG line-draw",
-    "video": "assets/the-outer-isles-kelp-weave-guild-marquee-strip.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-outer-isles-kelp-weave-guild",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Salt-Barrow Malt Shieling",
-    "blurb": "Heritage Bere barley steeped in North Sea intertidal brine and kilned over coastal salt-turf, restoring the unwashed maritime character lost to industrial malting.",
-    "hero": "assets/hero-islay-malt-floor.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "provenance",
-      "distillery",
-      "specialty-food"
-    ],
-    "created": "2026-08-24",
-    "standard": "v2",
-    "wordFloor": 1900,
-    "qa": "v2-pass",
-    "videoPlacement": "hover reveal",
-    "signatureEffect": "numeric counter roll-up",
-    "video": "assets/the-salt-barrow-malt-shieling-hover-reveal.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-salt-barrow-malt-shieling",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Sub-Solway Bismuth Foundries",
-    "blurb": "High-purity crystalline bismuth cast blocks and diamagnetic isolation masses engineered to eliminate micro-vibrational resonance and stray electromagnetic interference in precision apparatus.",
-    "hero": "assets/hero-solway-cavern.webp",
-    "layoutFamily": "ultra-minimal full-bleed",
-    "tags": [
-      "engineering",
-      "specialty-retail",
-      "precision"
-    ],
-    "created": "2026-08-28",
-    "standard": "v2",
-    "wordFloor": 1900,
-    "qa": "v2-pass",
-    "videoPlacement": "footer ambient",
-    "signatureEffect": "progressive blur focus-pull",
-    "video": "assets/the-sub-solway-bismuth-foundries-footer-ambient.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/the-sub-solway-bismuth-foundries",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "UHV-74 Precision",
-    "blurb": "Monolithic ultra-high vacuum vessels machined to sub-micron tolerances for particle physics research.",
-    "hero": "assets/hero-vacuum-chamber-cleanroom.webp",
-    "layoutFamily": "neo-brutalist masonry",
-    "tags": [
-      "precision",
-      "engineering",
-      "tooling"
-    ],
-    "created": "2026-08-30",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "hover reveal",
-    "signatureEffect": "masked scroll-through type",
-    "video": "assets/uhv-74-precision-hover-reveal.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-08/uhv-74-precision",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "ASH-07 Studio",
-    "blurb": "Hand-thrown Welsh stoneware clay aged sixty metres underground and wood-fired with raw volcanic basalt ash.",
-    "hero": "assets/hero-subterranean-potters-wheel.webp",
-    "layoutFamily": "neo-brutalist masonry",
-    "tags": [
-      "ceramics",
-      "wood-fired",
-      "ash-glaze",
-      "subterranean"
-    ],
-    "qa": "v2-pass",
-    "created": "2026-09-01",
-    "wordFloor": 650,
-    "standard": "v2",
-    "videoPlacement": "inline process demo",
-    "signatureEffect": "CSS 3D card tilt",
-    "video": "assets/ash-07-studio-inline-process-demo.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/ash-07-studio",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Drogue & Crate — Tactical Airdrop Expedition Hardware",
-    "blurb": "Heavy survival ordnance and forged tools fulfilled in nitrogen-purged parachute drop pods to exact grid coordinates.",
-    "hero": "assets/drogue-crate-hero-airdrop.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "specialty-retail",
-      "direct-to-consumer",
-      "apparel"
-    ],
-    "created": "2026-09-30",
-    "wordFloor": 650,
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "standard": "v2",
-    "video": "assets/drogue-and-crate-masked-type-fill.webm",
-    "siteFolder": "./sites/2026-09/drogue-and-crate",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "GrainFold",
-    "blurb": "Heritage sourdough stoneground and wood-fired inside a granite sea-powder house cut off twice daily by the tide.",
-    "hero": "assets/hero-wood-fired-scotch-oven.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "bakery",
-      "provenance",
-      "fermentation"
-    ],
-    "created": "2026-09-06",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "modal feature",
-    "signatureEffect": "sticky section pinning with cross-fade",
-    "video": "assets/grainfold-modal-feature.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/grainfold",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "IMPERIVM.SPQR",
-    "blurb": "The Civic Terminal of the Digital Rome",
-    "hero": "assets/hero-forum-cybernetics.webp",
-    "layoutFamily": "terminal / data-readout",
-    "tags": [
-      "government",
-      "cybernetic",
-      "military"
-    ],
-    "created": "2026-09-23",
-    "standard": "v2",
-    "videoPlacement": "modal feature",
-    "signatureEffect": "scroll-driven clip-path wipe",
-    "wordFloor": 500,
-    "video": "assets/imperivm-spqr-modal-feature.webm",
-    "qa": "v2-pass",
-    "siteFolder": "./sites/2026-09/imperivm-spqr",
-    "styleFamily": "oxblood & brass luxe"
-  },
-  {
-    "title": "Marrow & Manifold",
-    "blurb": "Caloric-dense, zero-gas metabolic broths and bioavailable marrow pastes engineered to eliminate high-pressure nervous syndrome tremors and metabolic wasting in 350-metre saturation environments.",
-    "hero": "assets/hero-saturation-chamber-interior.webp",
-    "layoutFamily": "brutalist stacked",
-    "tags": [
-      "nutrition",
-      "hyperbaric",
-      "commercial-diving",
-      "saturation"
-    ],
-    "created": "2026-09-06",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "hero background",
-    "signatureEffect": "text scramble decode on reveal",
-    "video": "assets/marrow-and-manifold-hero-background.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/marrow-and-manifold",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Road-Roller Press — Monumental Relief Printmaking",
-    "blurb": "Four-metre woodcuts inked with heavy pitch and pressed by eight tonnes of municipal compaction steel.",
-    "hero": "assets/the-road-roller-press-hero-street.webp",
-    "layoutFamily": "sticky-rail + content",
-    "tags": [
-      "printmaking",
-      "studio",
-      "publishing"
-    ],
-    "created": "2026-09-29",
-    "wordFloor": 650,
-    "videoPlacement": "split panel",
-    "signatureEffect": "progressive blur focus-pull",
-    "standard": "v2",
-    "video": "assets/the-road-roller-press-split-panel.webm",
-    "siteFolder": "./sites/2026-09/the-road-roller-press",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "The Sub-Oolite Salt-Cellar",
-    "blurb": "Triassic halite blocks and deep-mine dry-curing vaults engineered jointly by Cheshire brine-miners and Royal Navy cold-stores logistics officers.",
-    "hero": "assets/hero-salt-mine-gallery.webp",
-    "layoutFamily": "asymmetric split",
-    "tags": [
-      "specialty-retail",
-      "engineering",
-      "provenance"
-    ],
-    "created": "2026-09-03",
-    "wordFloor": 1100,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "split panel",
-    "signatureEffect": "magnetic proximity cursor element",
-    "video": "assets/the-sub-oolite-salt-cellar-split-panel.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/the-sub-oolite-salt-cellar",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "Trace & Tungsten",
-    "blurb": "Ballistic-grade timber extraction harnesses and drop-forged draft rigging engineered for heavy working horses.",
-    "hero": "assets/hero-clydesdale-ballistic-harness.webp",
-    "layoutFamily": "kinetic ticker / marquee bands",
-    "tags": [
-      "specialty-retail",
-      "direct-to-consumer",
-      "apparel"
-    ],
-    "created": "2026-09-03",
-    "wordFloor": 650,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "masked type fill",
-    "signatureEffect": "scroll-velocity marquee skew",
-    "video": "assets/trace-and-tungsten-masked-type-fill.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/trace-and-tungsten",
-    "styleFamily": "industrial safety-signage"
-  },
-  {
-    "title": "TraceMend",
-    "blurb": "Hand-built, open-hardware mesh repeaters and low-power telemetry nodes built to outlast Atlantic gales and sub-zero montane damp.",
-    "hero": "assets/hero-quarry-winding-house.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "hardware",
-      "networking",
-      "open-source"
-    ],
-    "created": "2026-09-02",
-    "wordFloor": 1900,
-    "standard": "v2",
-    "qa": "v2-pass",
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "numeric counter roll-up",
-    "video": "assets/tracemend-hero-inset-frame.webm",
-    "contract": "v2.1",
-    "siteFolder": "./sites/2026-09/tracemend",
-    "styleFamily": "industrial safety-signage"
+    "palette": "light|ink-blue|cyan"
   },
   {
     "title": "Culvertrak",
@@ -1861,26 +1161,22 @@
     "signatureEffect": "scroll-driven clip-path wipe",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/culvertrak"
-  },
-  {
-    "title": "Defilade — Sovereign Air-Gapped Edge Compute",
-    "blurb": "Offline neural inference clusters and write-once optical quartz media delivered under armed physical custody.",
-    "hero": "assets/defilade-hero-chassis.webp",
-    "layoutFamily": "overlapping card-stack",
-    "tags": [
-      "security",
-      "hardware",
-      "platform"
+    "slug": "culvertrak",
+    "siteFolder": "./sites/2026-10/culvertrak",
+    "href": "./culvertrak/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./culvertrak/home"
+      }
     ],
-    "created": "2026-10-02",
-    "wordFloor": 1100,
-    "signatureEffect": "magnetic proximity cursor element",
-    "standard": "v2",
-    "video": "assets/defilade-grid-tile.webm",
-    "videoPlacement": "grid tile",
-    "siteFolder": "./sites/2026-10/defilade",
-    "styleFamily": "industrial safety-signage"
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Wix Madefor Text",
+      "Young Serif"
+    ],
+    "palette": "light-green|ink-violet|orange"
   },
   {
     "title": "Dentdale Orthotic Castworks",
@@ -1902,7 +1198,22 @@
     "standard": "v2",
     "video": "assets/dentdale-orthotic-castworks-hover-reveal.webm",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/dentdale-orthotic-castworks"
+    "slug": "dentdale-orthotic-castworks",
+    "siteFolder": "./sites/2026-10/dentdale-orthotic-castworks",
+    "href": "./dentdale-orthotic-castworks/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./dentdale-orthotic-castworks/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Saira",
+      "Spline Sans Mono"
+    ],
+    "palette": "dark-blue|pale|orange"
   },
   {
     "title": "FlashCore",
@@ -1924,7 +1235,22 @@
     "signatureEffect": "numeric counter roll-up",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/flashcore"
+    "slug": "flashcore",
+    "siteFolder": "./sites/2026-10/flashcore",
+    "href": "./flashcore/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./flashcore/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Bitter",
+      "Jost"
+    ],
+    "palette": "light-warm|teal|orange"
   },
   {
     "title": "Govan Cold-Stitch Marine Salvage",
@@ -1946,7 +1272,30 @@
     "signatureEffect": "animated SVG line-draw",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/govan-cold-stitch-marine-salvage"
+    "slug": "govan-cold-stitch-marine-salvage",
+    "siteFolder": "./sites/2026-10/govan-cold-stitch-marine-salvage",
+    "href": "./govan-cold-stitch-marine-salvage/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./govan-cold-stitch-marine-salvage/home"
+      },
+      {
+        "name": "dossiers",
+        "href": "./govan-cold-stitch-marine-salvage/dossiers"
+      },
+      {
+        "name": "metallurgy",
+        "href": "./govan-cold-stitch-marine-salvage/metallurgy"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Libre Caslon Text",
+      "Six Caps"
+    ],
+    "palette": "dark|pale|red"
   },
   {
     "title": "Harp & Hawser",
@@ -1968,28 +1317,22 @@
     "signatureEffect": "text scramble decode on reveal",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/harp-and-hawser"
-  },
-  {
-    "title": "M-28 Lugger & Loom Guild",
-    "blurb": "Open-ocean sail-freight under hand-loomed flax: three Cornish gaff luggers and the Douarnenez weavers who clothe them, bartering tonnage since 1928.",
-    "hero": "assets/m-28-gaff-lugger-under-flax-canvas.webp",
-    "layoutFamily": "editorial magazine",
-    "styleFamily": "folk pattern craft",
-    "tone": "adventurous field",
-    "sector": "maritime / logistics & freight",
-    "tags": [
-      "freight",
-      "trade",
-      "fabrication"
+    "slug": "harp-and-hawser",
+    "siteFolder": "./sites/2026-10/harp-and-hawser",
+    "href": "./harp-and-hawser/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./harp-and-hawser/home"
+      }
     ],
-    "created": "2026-10-27",
-    "wordFloor": 1100,
-    "video": "assets/m-28-lugger-and-loom-guild-hero-inset-frame.webm",
-    "videoPlacement": "hero inset frame",
-    "signatureEffect": "CSS 3D card tilt",
-    "standard": "v2",
-    "siteFolder": "./sites/2026-10/m-28-lugger-and-loom-guild"
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Nunito Sans",
+      "Spectral"
+    ],
+    "palette": "light|cyan|red"
   },
   {
     "title": "Megabivvy — Colossal Alpine Expedition Architecture",
@@ -2008,8 +1351,24 @@
     "signatureEffect": "sticky section pinning with cross-fade",
     "standard": "v2",
     "qa": "v2-pass",
+    "slug": "megabivvy",
     "siteFolder": "./sites/2026-10/megabivvy",
-    "styleFamily": "industrial safety-signage"
+    "href": "./megabivvy/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./megabivvy/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "sector": "leisure / outdoors",
+    "styleFamily": "industrial safety-signage",
+    "fonts": [
+      "Fraunces",
+      "Work Sans"
+    ],
+    "palette": "light|ink-blue|orange"
   },
   {
     "title": "SiloShield Capping Solutions",
@@ -2031,7 +1390,22 @@
     "sector": "civic / infrastructure",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/siloshield-capping-solutions"
+    "slug": "siloshield-capping-solutions",
+    "siteFolder": "./sites/2026-10/siloshield-capping-solutions",
+    "href": "./siloshield-capping-solutions/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./siloshield-capping-solutions/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Geist Mono",
+      "Schibsted Grotesk"
+    ],
+    "palette": "light|ink|red"
   },
   {
     "title": "The Pit-Roast Hearthwrights",
@@ -2053,7 +1427,30 @@
     "signatureEffect": "masked scroll-through type",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-10/the-pit-roast-hearthwrights"
+    "slug": "the-pit-roast-hearthwrights",
+    "siteFolder": "./sites/2026-10/the-pit-roast-hearthwrights",
+    "href": "./the-pit-roast-hearthwrights/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./the-pit-roast-hearthwrights/home"
+      },
+      {
+        "name": "foundry-systems",
+        "href": "./the-pit-roast-hearthwrights/foundry-systems"
+      },
+      {
+        "name": "lineage-dispatch",
+        "href": "./the-pit-roast-hearthwrights/lineage-dispatch"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Rozha One",
+      "Urbanist"
+    ],
+    "palette": "dark-green|pink|orange"
   },
   {
     "title": "Caliche",
@@ -2075,7 +1472,22 @@
     "signatureEffect": "numeric counter roll-up",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/caliche"
+    "slug": "caliche",
+    "siteFolder": "./sites/2026-11/caliche",
+    "href": "./caliche/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./caliche/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Hepta Slab",
+      "Outfit"
+    ],
+    "palette": "light-warm|teal|orange"
   },
   {
     "title": "Cardiff Kerb-Gully & Bollard Works",
@@ -2097,7 +1509,30 @@
     "signatureEffect": "staggered letter-by-letter headline",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/cardiff-kerb-gully"
+    "slug": "cardiff-kerb-gully",
+    "siteFolder": "./sites/2026-11/cardiff-kerb-gully",
+    "href": "./cardiff-kerb-gully/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./cardiff-kerb-gully/home"
+      },
+      {
+        "name": "civic",
+        "href": "./cardiff-kerb-gully/civic"
+      },
+      {
+        "name": "pitstop",
+        "href": "./cardiff-kerb-gully/pitstop"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Bagel Fat One",
+      "Nunito"
+    ],
+    "palette": "light-warm|red|blue"
   },
   {
     "title": "Compass & Crowbar",
@@ -2119,7 +1554,22 @@
     "signatureEffect": "sticky section pinning with cross-fade",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/compass-and-crowbar"
+    "slug": "compass-and-crowbar",
+    "siteFolder": "./sites/2026-11/compass-and-crowbar",
+    "href": "./compass-and-crowbar/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./compass-and-crowbar/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Atkinson Hyperlegible",
+      "Major Mono Display"
+    ],
+    "palette": "dark-blue|pale|red"
   },
   {
     "title": "Dulse & Whey",
@@ -2141,7 +1591,30 @@
     "signatureEffect": "CSS 3D card tilt",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/dulse-and-whey"
+    "slug": "dulse-and-whey",
+    "siteFolder": "./sites/2026-11/dulse-and-whey",
+    "href": "./dulse-and-whey/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./dulse-and-whey/home"
+      },
+      {
+        "name": "larder",
+        "href": "./dulse-and-whey/larder"
+      },
+      {
+        "name": "tides",
+        "href": "./dulse-and-whey/tides"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Nunito Sans",
+      "Spectral"
+    ],
+    "palette": "light|cyan|red"
   },
   {
     "title": "IG-84",
@@ -2163,7 +1636,23 @@
     "signatureEffect": "progressive blur focus-pull",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/ig-84"
+    "slug": "ig-84",
+    "siteFolder": "./sites/2026-11/ig-84",
+    "href": "./ig-84/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./ig-84/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Funnel Display",
+      "Funnel Sans",
+      "Fragment Mono"
+    ],
+    "palette": "light|pale-green|neutral"
   },
   {
     "title": "Kedgelet",
@@ -2185,7 +1674,30 @@
     "signatureEffect": "masked scroll-through type",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/kedgelet"
+    "slug": "kedgelet",
+    "siteFolder": "./sites/2026-11/kedgelet",
+    "href": "./kedgelet/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./kedgelet/home"
+      },
+      {
+        "name": "dispatch",
+        "href": "./kedgelet/dispatch"
+      },
+      {
+        "name": "kits",
+        "href": "./kedgelet/kits"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Gantari",
+      "Prata"
+    ],
+    "palette": "dark-warm|red|orange"
   },
   {
     "title": "PegLow",
@@ -2207,7 +1719,30 @@
     "signatureEffect": "magnetic proximity cursor element",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/peglow"
+    "slug": "peglow",
+    "siteFolder": "./sites/2026-11/peglow",
+    "href": "./peglow/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./peglow/home"
+      },
+      {
+        "name": "field-notes",
+        "href": "./peglow/field-notes"
+      },
+      {
+        "name": "hides",
+        "href": "./peglow/hides"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Archivo",
+      "Archivo Narrow"
+    ],
+    "palette": "light|ink|red"
   },
   {
     "title": "Rule & Trammel",
@@ -2229,7 +1764,22 @@
     "signatureEffect": "drifting grain overlay",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/rule-and-trammel"
+    "slug": "rule-and-trammel",
+    "siteFolder": "./sites/2026-11/rule-and-trammel",
+    "href": "./rule-and-trammel/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./rule-and-trammel/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Bricolage Grotesque",
+      "DM Mono"
+    ],
+    "palette": "light-warm|blue|pink"
   },
   {
     "title": "ScionBind",
@@ -2251,7 +1801,23 @@
     "signatureEffect": "scroll-velocity marquee skew",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-11/scionbind"
+    "slug": "scionbind",
+    "siteFolder": "./sites/2026-11/scionbind",
+    "href": "./scionbind/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./scionbind/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Cormorant",
+      "Mulish",
+      "JetBrains Mono"
+    ],
+    "palette": "light-green|ink-green|red"
   },
   {
     "title": "A3-OUT",
@@ -2273,7 +1839,30 @@
     "signatureEffect": "progressive blur focus-pull",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/a3-out"
+    "slug": "a3-out",
+    "siteFolder": "./sites/2026-12/a3-out",
+    "href": "./a3-out/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./a3-out/home"
+      },
+      {
+        "name": "dispatch",
+        "href": "./a3-out/dispatch"
+      },
+      {
+        "name": "sheets",
+        "href": "./a3-out/sheets"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Libre Caslon Display",
+      "Libre Franklin"
+    ],
+    "palette": "light-green|ink-green|pink"
   },
   {
     "title": "B-14 Ice Freight",
@@ -2295,7 +1884,22 @@
     "standard": "v2",
     "video": "assets/b-14-ice-freight-footer-ambient.webm",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/b-14-ice-freight"
+    "slug": "b-14-ice-freight",
+    "siteFolder": "./sites/2026-12/b-14-ice-freight",
+    "href": "./b-14-ice-freight/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./b-14-ice-freight/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Fragment Mono",
+      "Unbounded"
+    ],
+    "palette": "light|ink|lime"
   },
   {
     "title": "Kajang",
@@ -2317,7 +1921,22 @@
     "standard": "v2",
     "video": "assets/kajang-inline-process-demo.webm",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/kajang"
+    "slug": "kajang",
+    "siteFolder": "./sites/2026-12/kajang",
+    "href": "./kajang/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./kajang/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Rozha One",
+      "Urbanist"
+    ],
+    "palette": "dark-green|pink|orange"
   },
   {
     "title": "M-900",
@@ -2338,7 +1957,23 @@
     "videoPlacement": "hover reveal",
     "signatureEffect": "sticky section pinning with cross-fade",
     "standard": "v2",
-    "siteFolder": "./sites/2026-12/m-900"
+    "qa": "v2-pass",
+    "slug": "m-900",
+    "siteFolder": "./sites/2026-12/m-900",
+    "href": "./m-900/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./m-900/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "DM Sans",
+      "DM Serif Display"
+    ],
+    "palette": "dark-warm|red|orange"
   },
   {
     "title": "Moray Tide-Welders",
@@ -2360,7 +1995,30 @@
     "signatureEffect": "magnetic proximity cursor element",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/moray-tide-welders"
+    "slug": "moray-tide-welders",
+    "siteFolder": "./sites/2026-12/moray-tide-welders",
+    "href": "./moray-tide-welders/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./moray-tide-welders/home"
+      },
+      {
+        "name": "kits",
+        "href": "./moray-tide-welders/kits"
+      },
+      {
+        "name": "windows",
+        "href": "./moray-tide-welders/windows"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Gabarito",
+      "Shrikhand"
+    ],
+    "palette": "light-warm|red|blue"
   },
   {
     "title": "N-17 Reedworks",
@@ -2382,7 +2040,30 @@
     "signatureEffect": "staggered letter-by-letter headline",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/n-17-reedworks"
+    "slug": "n-17-reedworks",
+    "siteFolder": "./sites/2026-12/n-17-reedworks",
+    "href": "./n-17-reedworks/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./n-17-reedworks/home"
+      },
+      {
+        "name": "outfalls",
+        "href": "./n-17-reedworks/outfalls"
+      },
+      {
+        "name": "species",
+        "href": "./n-17-reedworks/species"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Bricolage Grotesque",
+      "DM Mono"
+    ],
+    "palette": "light-warm|blue|pink"
   },
   {
     "title": "Peat & Pollen",
@@ -2404,7 +2085,22 @@
     "signatureEffect": "animated SVG line-draw",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/peat-and-pollen"
+    "slug": "peat-and-pollen",
+    "siteFolder": "./sites/2026-12/peat-and-pollen",
+    "href": "./peat-and-pollen/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./peat-and-pollen/home"
+      }
+    ],
+    "architecture": "dense flagship one-pager",
+    "fonts": [
+      "Saira",
+      "Spline Sans Mono"
+    ],
+    "palette": "dark-blue|pale-blue|orange"
   },
   {
     "title": "SanaStrigil",
@@ -2426,7 +2122,22 @@
     "signatureEffect": "text scramble decode on reveal",
     "standard": "v2",
     "qa": "v2-pass",
-    "siteFolder": "./sites/2026-12/sanastrigil"
+    "slug": "sanastrigil",
+    "siteFolder": "./sites/2026-12/sanastrigil",
+    "href": "./sanastrigil/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./sanastrigil/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Cabin",
+      "Zilla Slab"
+    ],
+    "palette": "mid-red|pale-warm|orange"
   },
   {
     "title": "The Plinth Yard",
@@ -2447,7 +2158,23 @@
     "signatureEffect": "CSS 3D card tilt",
     "standard": "v2",
     "video": "assets/the-plinth-yard-hero-background.webm",
-    "siteFolder": "./sites/2026-12/the-plinth-yard"
+    "qa": "v2-pass",
+    "slug": "the-plinth-yard",
+    "siteFolder": "./sites/2026-12/the-plinth-yard",
+    "href": "./the-plinth-yard/home",
+    "pageCount": 1,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./the-plinth-yard/home"
+      }
+    ],
+    "architecture": "focused one-pager",
+    "fonts": [
+      "Instrument Sans",
+      "Instrument Serif"
+    ],
+    "palette": "light-green|ink-warm|red"
   },
   {
     "title": "The Quiet Ledger",
@@ -2468,6 +2195,30 @@
     "videoPlacement": "grid tile",
     "signatureEffect": "scroll-driven clip-path wipe",
     "standard": "v2",
-    "siteFolder": "./sites/2026-12/the-quiet-ledger"
+    "qa": "v2-pass",
+    "slug": "the-quiet-ledger",
+    "siteFolder": "./sites/2026-12/the-quiet-ledger",
+    "href": "./the-quiet-ledger/home",
+    "pageCount": 3,
+    "pages": [
+      {
+        "name": "home",
+        "href": "./the-quiet-ledger/home"
+      },
+      {
+        "name": "audit",
+        "href": "./the-quiet-ledger/audit"
+      },
+      {
+        "name": "retainer",
+        "href": "./the-quiet-ledger/retainer"
+      }
+    ],
+    "architecture": "triad multi-page",
+    "fonts": [
+      "Libre Caslon Text",
+      "Six Caps"
+    ],
+    "palette": "dark|pale|red"
   }
 ]

@@ -81,10 +81,26 @@ if (runNode('check-site-contract.js', [slug]) !== 0) {
 if (runNode('check-variety.js', [slug]) !== 0) {
   failures.push('variety');
 }
-// Cross-site duplicates are deferred to the dedupe pass (see audit/REMEDIATION.md);
-// hotlinks and out-of-folder references still fail the gate.
-if (runNode('check-asset-isolation.js', [slug, '--defer-duplicates']) !== 0) {
+// Cross-site duplicates, hotlinks, and out-of-folder references all fail the ship gate.
+if (runNode('check-asset-isolation.js', [slug]) !== 0) {
   failures.push('asset-isolation');
+}
+
+const distDigestsPath = join(ROOT, 'dist', 'build-digests.json');
+if (existsSync(distDigestsPath)) {
+  try {
+    const { digests = {} } = JSON.parse(readFileSync(distDigestsPath, 'utf8'));
+    const built = digests[site.relativePath];
+    const current = siteSourceDigest(site.absolutePath);
+    if (built && built !== current) {
+      console.error(
+        `SHIP_FAIL: dist/ is stale for ${site.relativePath} (built ${shortDigest(built)}, on disk ${shortDigest(current)}) — run npm run build && npm run qa`
+      );
+      failures.push('dist-stale');
+    }
+  } catch {
+    /* ignore */
+  }
 }
 
 const reportPath = join(ROOT, 'qa-report.json');

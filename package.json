@@ -1,6 +1,6 @@
 {
   "name": "illegal-automation",
-  "version": "1.0.0",
+  "version": "1.14.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -14,7 +14,10 @@
     "optimize:webp": "node scripts/convert-webp.js",
     "optimize:html": "node scripts/optimize-html.js",
     "optimize:video": "node scripts/optimize-video.js",
+    "generate:videos": "node scripts/generate-videos.js",
     "sites:index": "node scripts/export-sites-index.js",
+    "prompt:build": "node scripts/export-sites-index.js",
+    "brief:generate": "node scripts/generate-daily-brief.js",
     "roll": "node scripts/roll.js",
     "check:copy-depth": "node scripts/check-copy-depth.js",
     "check:contract": "node scripts/check-site-contract.js",

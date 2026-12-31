@@ -1,64 +1,38 @@
-# Project Context — illegal-automation
+# Project Context — illegal-automation (v14)
 
-**Producer context** for Gemini Scheduled Action and project defaults. **Builder operating procedure** (pipeline, commands, QA gates): @AGENTS.md.
+**Producer context** for the v14 Brief Generator (Google Gemini Scheduled Action + optional GitHub Action) and project defaults. **Builder operating procedure**: @AGENTS.md.
 
 ## What this is
 
-A **Daily Builds** portfolio: one static Vite multi-page app that hosts many fictional brand websites under `sites/`, listed from the root hub (slow discovery strip + latest drop + archive filtered by `layoutFamily` / recent, sorted by `meta.created`). Push to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`.
+A curated **Daily Builds** portfolio: one static Vite 8 multi-page app hosting high-craft fictional brand websites (`1` to `5` pages each), discovered from `sites/<YYYY-MM>/<slug>/meta.json` and published at clean URLs:
+- **Hub:** `https://<owner>.github.io/<repo>/` (ticker + discovery carousel + latest drop + searchable/filterable archive by Pages, Layout, Design, Tag, and Recent)
+- **Sites:** `https://<owner>.github.io/<repo>/<slug>/home` and `/<slug>/<subpage>` — each automatically equipped with the subtle collapsed `<daily-build-hud>` stats pill (bottom-right, Shadow-DOM isolated).
 
-Daily creative briefs arrive from a **Google Gemini Scheduled Action** (operator may keep the live system prompt outside the repo). Checked-in snapshot: @./.agents/prompts/daily-brief-generator.md. Paste the generated brief into **Antigravity** or **Cursor** — auto-starts the build pipeline per @AGENTS.md (AGENTS wins if brief §2/§8 is thinner than current ship gates).
+## Producer Step (v14 Brief Generation — Two Supported Modes)
 
-### Sites index for Gemini (manual-weekly)
+1. **Mode A — Google Gemini Scheduled Action (1-Click Paste, Zero Manual Splicing):**
+   - Run `npm run prompt:build` (also runs automatically during `npm run build`).
+   - It regenerates `.agents/prompts/_sites-index.md` (fixing same-day off-by-one scheduling and bounding archive size to `O(1)` tokens), auto-compiles all 24 Layout Family, 20 Style Family, 6 Page Architecture, and 12 Video Slot tables directly from `scripts/lib/*.js`, and outputs **`_current_site_brief_generation_prompt.md`** — a single, complete, self-contained v14 prompt ready to copy (`Ctrl+A` → `Ctrl+C`) and paste straight into Google Gemini Scheduled Actions (~weekly).
+2. **Mode B — Repo-Native GitHub Action (`.github/workflows/daily-brief.yml` / `npm run brief:generate`):**
+   - Whenever `GEMINI_API_KEY` is added to GitHub Actions Secrets (or `.env` locally), `daily-brief.yml` rolls today's exact v14 row directly against live `main` (`zero` weekly pasting, `zero` skipped-day schedule drift) and generates `briefs/<YYYY-MM-DD>-<slug>.md`. (If `GEMINI_API_KEY` is not set, the workflow skips cleanly with `exit 0`.)
 
-Gemini has **no repo access**. At least weekly, regenerate @./.agents/prompts/_sites-index.md with `npm run sites:index` and paste **all four** blocks into your Saved Scheduled Action / live prompt: **Rotation schedule**, **Anti-repetition state**, **Existing sites** and **Roster**. Keep @./.agents/prompts/daily-brief-generator.md in sync. The Rotation schedule pre-rolls 14 days: layout, style family, fonts, video slot, effect, architecture, sector, tone, twist and naming. Gemini looks up today's row and uses it verbatim (`AGENTS.md` §16). That is the only cross-run memory Gemini gets. If a brief opens with `STALE ROTATION SCHEDULE`, the paste is overdue.
+## Stack & v14 Standards
 
-## Stack
-
-- **Build:** Vite 8 MPA (`base: './'` for GitHub Pages relative paths)
-- **Per site:** vanilla HTML, CSS, and JS — no React, no Tailwind, no per-site bundler
-- **Hub:** `index.html` + `hub.js` + `hub.css` — discovers `./sites/*/meta.json`, sorts by `created`, slow discovery strip + latest drop + archive (`layoutFamily` / recent filters)
-- **Assets:** WebP photos, SVG favicons; optimize via `scripts/convert-webp.js` and `scripts/optimize-html.js` (`--slug` supported)
-- **QA:** `scripts/qa_sweep.js` → `qa-report.json` (`summary` + `pages`); static `check:contract` / ship orchestrator `check:ship`
-
-## Site layout (v2)
-
-See @./.agents/rules/01-site-v2-standard.md and @./.agents/skills/design-and-build/SKILL.md. Sites are organized by creation date into chronological Year-Month subfolders:
-
-```
-sites/<YYYY-MM>/<kebab-slug>/
-  meta.json
-  index.html
-  style.css
-  main.js
-  assets/
-    favicon.svg
-    *.webp
-```
-
-Hub cards require `title`, `blurb`, `hero`, `created` (`YYYY-MM-DD`), plus `layoutFamily` / `standard` / `qa` at ship. See @./.agents/rules/01-site-v2-standard.md. Note: CLI commands dynamically resolve bare slugs regardless of bucket folder depth.
-
-## Defaults
-
-- **Locale:** `en-GB` unless the brief specifies otherwise (builder stubs follow this in `scaffold-site`)
-- **Tone:** fictional but credible brands; copy must be specific and useful, not generic AI filler
-- **Visual:** distinctive per brief — do not clone yesterday’s layout
-- **Fonts / hero craft:** per @.agents/rules/02-frontend-design.md
+- **Build:** Vite 8 MPA (`base: './'` + `dailyBuildsCleanUrlsAndHud` plugin in `vite.config.js`)
+- **Per site:** Vanilla HTML, CSS, and JS in `sites/<YYYY-MM>/<slug>/` (`1–5` HTML pages matching `meta.pageCount`)
+- **Taxonomies:** `24` Layout Families × `20` Visual Style Families (`60` disjoint Google Font pairings) × `6` Page Architectures (`1..5` pages) × `12` Video Placement Slots (`2` distinct videos per site) × `12` Signature Effects
+- **Media:** `8–12` bespoke WebP photos + custom `assets/favicon.svg` (linked in `<head>` and `<header>`/`<nav>`) + `2` site-private videos (`.webm` + `.mp4` + `-poster.webp` via `npm run generate:videos` [Veo API] or Google Flow + `npm run optimize:video -- --slug <slug> --both`)
+- **Ship Gate:** Digest-bound `check:ship` (`check:copy-depth` + `check:contract` + `check:variety` + `check:assets` + `dist/build-digests.json` freshness + 10-device `qa` + `qa:visual` contact sheets + `check:vision`)
 
 ## Agent entry points
 
-| File                                       | Role                                                                            |
-| ------------------------------------------ | ------------------------------------------------------------------------------- |
-| `AGENTS.md`                                | **Builder SOT** — pipeline, commands, QA gates                                  |
-| `GEMINI.md`                                | **Producer context** — this file                                                |
-| `.agents/rules/`                           | Persistent constraints (glob/model/always-on)                                   |
-| `.agents/skills/`                          | How-to expertise (parse → research-and-plan → scaffold → design → images → QA)  |
-| `.agents/workflows/`                       | Optional recovery slash commands only                                           |
-| `.agents/prompts/daily-brief-generator.md` | System prompt snapshot (live prompt may live outside repo)                      |
-| `.agents/prompts/_sites-index.md`          | Generated slug/title/layoutFamily index — paste into Scheduled Action (~weekly) |
-| `.agents/hooks.json`                       | Lightweight PostToolUse warnings (qa:v2-pass, non-WebP img)                     |
-
-Workspace customizations live under `.agents/` (Antigravity-native rules, skills, workflows, hooks). Portable plugins would use `.agents/plugins/<name>/` with a minimal `plugin.json` — **do not** duplicate this repo’s skills into a plugin bundle for single-repo use.
-
-## Alternate builder: Cursor
-
-Cursor is a supported alternate builder IDE — same @AGENTS.md + `.agents/skills/` pipeline as Antigravity.
+| File | Role |
+|---|---|
+| `AGENTS.md` | **Builder SOT** — two-turn v14 pipeline, commands, QA gates |
+| `GEMINI.md` | **Producer context** — this file |
+| `_current_site_brief_generation_prompt.md` | **1-click pasteable v14 Gemini Scheduled Action prompt** (generated by `npm run prompt:build`) |
+| `.agents/prompts/daily-brief-generator.md` | **Generated v14 prompt template snapshot** (`scripts/build-prompt.js`) |
+| `.agents/prompts/_sites-index.md` | **Generated 14-day schedule + ban state + compact archive** (`scripts/export-sites-index.js`) |
+| `.agents/rules/` | Persistent constraints (`00`..`04`) |
+| `.agents/skills/` | Builder skills (`parse-brief` → `research-and-plan` → `scaffold-site` → `design-and-build` → `acquire-images` → `qa-and-ship`) |
+| `public/site-hud.js` | Shadow-DOM `<daily-build-hud>` mini-UI injected into every site |

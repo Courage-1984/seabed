@@ -65,11 +65,12 @@ if (json) {
 
 for (const r of rows) {
   console.log(`${r.date}${r.nth > 1 ? `  (site #${r.nth} that day)` : ''}`);
-  console.log(`  architecture     ${r.architecture}`);
+  console.log(`  architecture     ${r.architecture} (${r.pageCount} page${r.pageCount > 1 ? 's' : ''}, floor ${r.wordFloor}w, ${r.imageRange} imgs)`);
   console.log(`  layout family    ${r.layoutFamily}`);
   console.log(`  style family     ${r.styleFamily}`);
   console.log(`  fonts            ${r.fonts.join(' + ')}`);
-  console.log(`  video placement  ${r.videoPlacement}`);
+  console.log(`  video 1 slot     ${r.videoPlacement}`);
+  console.log(`  video 2 slot     ${r.secondaryVideoPlacement}`);
   console.log(`  signature effect ${r.signatureEffect}`);
   console.log(`  sector           ${r.sector}`);
   console.log(`  tone             ${r.tone}`);

@@ -12,9 +12,9 @@
  */
 import puppeteer from 'puppeteer';
 import * as cheerio from 'cheerio';
-import { readdirSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
+import { readdirSync, readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'fs';
 import { join, resolve } from 'path';
-import { resolveSlugPath, findAllSiteDirs } from './lib/resolve-slug.js';
+import { resolveSlugPath, findAllSiteDirs, siteCleanRoute } from './lib/resolve-slug.js';
 import { resolveDevices, applyDevice, describeDevice } from './lib/device-matrix.js';
 import { pageFailed, accumulateCounts, failingDevices } from './lib/qa-verdict.js';
 import { siteSourceDigest, distDigest } from './lib/source-digest.js';
@@ -98,6 +98,34 @@ if (targetSlug) {
 const sitePages = findHtmlFiles(searchDir);
 const pages =
   targetSlug && opts.noHub ? sitePages : targetSlug ? ['index.html', ...sitePages] : ['index.html', ...sitePages];
+
+function cleanUrlForPage(pagePath) {
+  if (pagePath === 'index.html') return baseUrl;
+  const m = pagePath.match(/^sites\/[^/]+\/([^/]+)\/([^/]+\.html)$/i);
+  if (m) return `${baseUrl}${siteCleanRoute(m[1], m[2])}`;
+  return `${baseUrl}${pagePath}`;
+}
+
+function assertDistFreshForSlug() {
+  const digestPath = join(ROOT, 'dist', 'build-digests.json');
+  if (!existsSync(digestPath)) return;
+  try {
+    const { digests = {} } = JSON.parse(readFileSync(digestPath, 'utf8'));
+    const targets = targetSlug ? [resolveSlugPath(ROOT, targetSlug)].filter(Boolean) : findAllSiteDirs(ROOT);
+    for (const s of targets) {
+      const built = digests[s.relativePath];
+      const live = siteSourceDigest(s.absolutePath);
+      if (built && built !== live) {
+        console.error(
+          `QA Sweep error: dist/ is stale for ${s.relativePath} (built ${built.slice(0, 12)}, on disk ${live.slice(0, 12)}) — run npm run build first.`
+        );
+        process.exit(1);
+      }
+    }
+  } catch {
+    /* ignore malformed digest file */
+  }
+}
 
 function truncateSelector(sel, max = 120) {
   if (!sel || sel.length <= max) return sel;
@@ -191,6 +219,8 @@ async function runStaticChecks(url) {
       return;
     }
 
+    assertDistFreshForSlug();
+
     // Remove any previous report before doing anything. A crashed run used to
     // leave the last run's file sitting there, and anything reading it next --
     // check:ship, a batch runner -- would treat another site's results as this
@@ -227,9 +257,9 @@ async function runStaticChecks(url) {
     const defaultUserAgent = await browser.userAgent();
 
     async function checkPage(pagePath) {
-      console.log(`\nChecking ${pagePath}...`);
-      const url = pagePath === 'index.html' ? baseUrl : `${baseUrl}${pagePath}`;
-      const pageResult = { path: pagePath, views: {} };
+      const url = cleanUrlForPage(pagePath);
+      console.log(`\nChecking ${pagePath} (${url})...`);
+      const pageResult = { path: pagePath, url, views: {} };
 
       const staticResults = await runStaticChecks(url);
 
@@ -442,7 +472,9 @@ async function runStaticChecks(url) {
                     const w1 = children[0].getBoundingClientRect().width;
                     const w2 = children[1].getBoundingClientRect().width;
                     const total = el.getBoundingClientRect().width;
-                    if (total > 0 && Math.abs(w1 - w2) < 20 && Math.abs(w1 - total/2) < 40) {
+                    const r1 = total > 0 ? w1 / total : 0;
+                    const r2 = total > 0 ? w2 / total : 0;
+                    if (total > 480 && r1 >= 0.3 && r1 <= 0.7 && r2 >= 0.3 && r2 <= 0.7 && r1 + r2 >= 0.82) {
                       split5050Count++;
                     }
                   }
@@ -483,9 +515,9 @@ async function runStaticChecks(url) {
                 );
               }
             }
-            if (distinctClips.size > 1) {
+            if (distinctClips.size > 2) {
               problems.push(
-                `${distinctClips.size} distinct video clips (${[...distinctClips].join(', ')}) — every site ships exactly one`
+                `${distinctClips.size} distinct video clips (${[...distinctClips].join(', ')}) — sites ship at most 2 videos`
               );
             }
             // Warm every element first, then judge them. Waiting on each in turn

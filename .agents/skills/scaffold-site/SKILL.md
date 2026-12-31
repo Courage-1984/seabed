@@ -26,24 +26,31 @@ sites/<YYYY-MM>/<slug>/
   assets/
 ```
 
-### meta.json (stub)
+### meta.json (v14 stub)
 
 ```json
 {
   "title": "<Brand Name>",
   "blurb": "<One-line blurb from brief>",
-  "hero": "assets/hero.webp",
+  "hero": "assets/<slug>-<hero-subject>.webp",
+  "architecture": "<exact architecture from brief §3>",
+  "pageCount": <1..5 from brief §3>,
+  "wordFloor": <wordFloor from brief §3>,
   "layoutFamily": "<exact layout family from brief §3>",
   "styleFamily": "<exact style family from brief §3>",
   "tone": "<exact tone from brief §1>",
   "sector": "<exact sector from brief §1>",
+  "videoPlacement": "<exact video 1 slot from brief §3>",
+  "secondaryVideoPlacement": "<exact video 2 slot from brief §3>",
+  "signatureEffect": "<exact signature effect from brief §3>",
   "tags": ["<tag1>", "<tag2>"],
-  "created": "<YYYY-MM-DD UTC today>",
-  "standard": "v2"
+  "created": "<YYYY-MM-DD UTC brief date>",
+  "standard": "v2",
+  "promptVersion": "v14"
 }
 ```
 
-Omit `"qa": "v2-pass"` until @.agents/skills/qa-and-ship/SKILL.md gate passes. `layoutFamily` must be one of the **seventeen** names in @.agents/rules/01-site-v2-standard.md / `scripts/lib/layout-families.js`. Set `"created"` to today’s UTC date (`YYYY-MM-DD`). Generate 1-3 semantic tags categorizing the site (e.g. `ecommerce`, `industrial`, `medical`). When the brief §3 word floor is known, you may add `"wordFloor": <n>` now or at ship.
+Omit `"qa": "v2-pass"` until Turn 2 passes @.agents/skills/qa-and-ship/SKILL.md. `layoutFamily` must be one of the **24** names in `scripts/lib/layout-families.js`; `styleFamily` must be one of the **20** names in `scripts/lib/style-families.js`. Never use generic `assets/hero.webp` — always prefix with `<slug>-`.
 
 **Rotation check (mandatory, now — not at ship).** As soon as `meta.json` exists, write the brief §5 `:root` block into `style.css` (it must declare `--color-bg`, `--color-text`, `--color-primary`, `--color-accent` by exactly those names) and the §6 Google Fonts `<link>` into `index.html`. Then run:
 
@@ -67,7 +74,7 @@ Minimal valid document with proper SEO and semantic landmarks:
   <meta name="description" content="<One-line blurb from brief>">
   <meta property="og:title" content="<Brand Name>">
   <meta property="og:description" content="<One-line blurb from brief>">
-  <meta property="og:image" content="./assets/hero.webp">
+  <meta property="og:image" content="./assets/<slug>-<hero-subject>.webp">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./style.css">

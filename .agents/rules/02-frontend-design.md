@@ -21,7 +21,7 @@ Apply when creating or substantially editing HTML/CSS/JS under `sites/`.
 - Expressive, purposeful font pairs (e.g. Google Fonts). Do **not** use Inter, Roboto, Arial, or system-ui as the primary display face for new sites.
 - Do not rely on flat single-color backgrounds — use gradients, imagery, or subtle patterns.
 - Define a clear palette via CSS variables on `:root`. It must include `--color-bg`, `--color-text`, `--color-primary` and `--color-accent` by exactly those names, as HSL or hex. `check:variety` fingerprints the palette from them (`AGENTS.md` §16).
-- Palette, type, motifs and imagery follow the brief's **style family** (`scripts/lib/style-families.js`). Do not fall back to the grey ground + navy ink + amber accent house look unless the family is `industrial safety-signage`.
+- Palette, type, motifs and imagery follow the brief's **style family** (20 families in `scripts/lib/style-families.js`). Do not fall back to the grey ground + navy ink + amber accent house look unless the family is `industrial safety-signage`.
 - Define interactive states standardly (e.g., `--color-hover`, `--color-focus`).
 
 ## Sections and cards
@@ -42,14 +42,14 @@ Every site ships a real motion system. The full **motion budget** is canonical i
 
 Signature-effect pool and per-effect specs: `scripts/lib/signature-effects.js`.
 
-## Video Integration
+## Dual Video Integration (v14)
 
-Every site ships exactly one video, generated for that site alone. Placement is **seeded from the brief and constrained by the layout family** — never derived from the day of the month.
+Every v14 site ships **two distinct videos**, generated for that site alone, in the brief's two rolled non-clashing placement slots (`meta.videoPlacement` and `meta.secondaryVideoPlacement`).
 
 - Canonical rule: `AGENTS.md` §11.
-- Slot registry, per-slot implementation specs, and the layout→slot compatibility map: `scripts/lib/video-placements.js`.
-- The site must look and work perfectly with no video present; the video layers into a slot that already works.
-- Text over a video always needs an engineered scrim. This is the single most common legibility failure in this repo.
+- Slot registry, per-slot implementation specs, and the 24-layout compatibility map: `scripts/lib/video-placements.js`.
+- Both slots must look and work perfectly poster-first with no video present; videos layer into slots that already work.
+- Text over a video always needs an engineered scrim.
 
 ## Anti-patterns (avoid unless the brief explicitly demands them)
 
@@ -60,5 +60,6 @@ Every site ships exactly one video, generated for that site alone. Placement is 
 
 ## Responsive
 
-- Must work on desktop and mobile; no horizontal overflow (QA checks this).
-- Prefer `overflow-x: hidden` on `html`/`body` only as a safety net, not a substitute for fixing layout bugs.
+- Mobile-first down to `320px`; no horizontal overflow across all 10 devices in `scripts/lib/device-matrix.js`.
+- Use `overflow-x: clip` (never `overflow-x: hidden`, which kills `position: sticky` in descendants) on `body` only as a safety net, never as a substitute for fixing layout overflow.
+- Keep bottom-right free of critical fixed controls so the auto-injected `<daily-build-hud>` pill sits cleanly.

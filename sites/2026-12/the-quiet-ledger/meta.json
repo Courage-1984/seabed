@@ -16,5 +16,6 @@
   "video": "assets/the-quiet-ledger-grid-tile.webm",
   "videoPlacement": "grid tile",
   "signatureEffect": "scroll-driven clip-path wipe",
-  "standard": "v2"
+  "standard": "v2",
+  "qa": "v2-pass"
 }

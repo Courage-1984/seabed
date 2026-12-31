@@ -28,7 +28,27 @@ body {
   line-height: 1.5;
   min-height: 100vh;
   position: relative;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.hub-stats-summary {
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
 .hub-atmosphere {
@@ -275,9 +295,18 @@ body {
 .discovery-cell-meta-bottom {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 0.5rem;
   font-size: 0.75rem;
   color: var(--text-muted);
+}
+
+.discovery-cell-pages {
+  padding: 0.08rem 0.38rem;
+  border-radius: 3px;
+  background: rgba(196, 165, 116, 0.14);
+  color: var(--accent) !important;
+  font-weight: 600;
 }
 
 .discovery-cell-favicon {
@@ -364,24 +393,30 @@ body {
 }
 
 .discovery-auto-toggle {
-  background: rgba(20, 20, 20, 0.7);
+  background: rgba(20, 22, 26, 0.82);
   color: var(--text-muted);
-  border: 1px solid var(--border-color);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition:
+    background 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   backdrop-filter: blur(8px);
 }
 
-.discovery-auto-toggle:hover {
-  background: var(--bg-hover);
-  color: var(--primary);
-  border-color: var(--primary-dark);
+.discovery-auto-toggle:hover,
+.discovery-auto-toggle:focus-visible {
+  background: var(--card-bg);
+  color: var(--accent);
+  border-color: rgba(196, 165, 116, 0.55);
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .discovery-dot {
@@ -536,6 +571,13 @@ body {
   font-size: 1rem;
 }
 
+.latest-drop-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.65rem 0 0.75rem;
+}
+
 .latest-drop-date {
   font-size: 0.8rem;
   color: var(--text-muted);
@@ -575,6 +617,42 @@ body {
   margin-bottom: 1.25rem;
   border-bottom: 1px solid var(--line);
   padding-bottom: 1rem;
+}
+
+.hub-main-head-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.archive-search-wrap {
+  flex: 1 1 280px;
+  max-width: 400px;
+}
+
+.archive-search {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.55rem 0.9rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--text);
+  background: rgba(26, 28, 33, 0.85);
+  border: 1px solid rgba(232, 230, 225, 0.16);
+  border-radius: 6px;
+  transition: border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.archive-search::placeholder {
+  color: var(--text-muted);
+}
+
+.archive-search:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-color: var(--accent);
 }
 
 .hub-main-head h2 {
@@ -734,6 +812,20 @@ body {
   gap: 0.75rem;
 }
 
+.archive-card-meta-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.archive-card-buildno {
+  font-size: 0.75rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
 .archive-card-meta time {
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -772,6 +864,19 @@ body {
   border-radius: 3px;
   padding: 0.15rem 0.45rem;
   line-height: 1.3;
+}
+
+.archive-pill--pages {
+  background: rgba(196, 165, 116, 0.14);
+  border-color: rgba(196, 165, 116, 0.48);
+  color: #e6cca0;
+  font-weight: 600;
+}
+
+.archive-pill--style {
+  color: #d6d3cb;
+  border-color: rgba(232, 230, 225, 0.2);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 .archive-pill--muted {
@@ -880,20 +985,30 @@ body {
   100% { transform: translate3d(-50%, 0, 0); }
 }
 
+.btn-lucky:focus-visible,
+.discovery-nav:focus-visible,
+.discovery-filter-chip:focus-visible,
+.archive-filter-chip:focus-visible,
+.latest-drop-cta:focus-visible,
+.archive-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .ticker-item {
   display: inline-flex;
   align-items: center;
   padding: 0 2rem;
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   font-size: 0.85rem;
-  color: var(--color-text-dim);
+  color: var(--text-muted);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.2s cubic-bezier(0.22, 1, 0.36, 1);
   letter-spacing: 0.02em;
 }
 
 .ticker-item:hover {
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .ticker-favicon {
@@ -904,7 +1019,7 @@ body {
 }
 
 .ticker-accent {
-  color: var(--color-primary);
+  color: var(--accent);
   font-weight: 600;
   margin-right: 0.5rem;
 }

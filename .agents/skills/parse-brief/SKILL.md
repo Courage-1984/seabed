@@ -45,10 +45,12 @@ Still accept older briefs without §10.
 | Tone                 | From §1 / voice card                                                                                                      |
 | Voice card           | Do/don’t, reading level, rhythm                                                                                           |
 | Blurb                | Hub one-liner                                                                                                             |
-| Architecture         | landing / dense one-pager / multi-page + page files                                                                       |
-| Layout family        | Exact name from §3/§6 — one of the **seventeen** in @.agents/rules/01-site-v2-standard.md / `scripts/lib/layout-families.js` |
-| Layout signature     | Mandatory structural signature + forbidden pattern from §3/§6 (carry into design)                                         |
-| Style family + fonts | Exact name from §1/§3 — one of the fourteen in `scripts/lib/style-families.js` — plus the exact font pairing from §6       |
+| Architecture + pages | Exact v14 architecture (`1..5` pages) from `scripts/lib/brief-axes.js` + page files (`index.html` → `/<slug>/home`, `<subpage>.html` → `/<slug>/<subpage>`) |
+| Layout family        | Exact name from §3/§6 — one of the **twenty-four** in `scripts/lib/layout-families.js` |
+| Layout signature     | Mandatory structural signature + forbidden pattern from §3/§6 (carry into design) |
+| Style family + fonts | Exact name from §1/§3 — one of the **twenty** in `scripts/lib/style-families.js` — plus the exact font pairing from §6 |
+| Dual video slots     | Primary `videoPlacement` + secondary `secondaryVideoPlacement` from §3 (`scripts/lib/video-placements.js`) |
+| Signature effect     | Exact name from §3/§6 (`scripts/lib/signature-effects.js`) |
 | Tone / sector        | Exact names from §1 (`scripts/lib/brief-axes.js`); written to `meta.tone` / `meta.sector`                                  |
 | L/R split count      | From §3/§6 — hard cap ≤1 site-wide (sticky-rail is the special two-pane case)                                             |
 | Word floor / ceiling | From §3                                                                                                                   |
@@ -88,7 +90,7 @@ Word range: 1100–1450
 Verbatim: hero + 1 flagship (§4a)
 Directed: N sections (§4b) for builder
 Handoff: §10 present (Antigravity Handoff or Builder Handoff)
-Images: hero.webp (generate), …
+Images: <slug>-hero-plate.webp (generate), … (8–12 images + 2 video posters)
 ```
 
 Then hand off to `research-and-plan`.

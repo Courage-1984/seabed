@@ -7,7 +7,7 @@ description: Acquires hero and section images using PD/open license or Antigravi
 
 ## Goal
 
-Fill `sites/<slug>/assets/` with working imagery. Prefer the best source per asset. **Every photographic asset must ship as `.webp`.**
+Fill `sites/<YYYY-MM>/<slug>/assets/` with **8–12 bespoke working WebP photos** (plus `assets/favicon.svg` and the 2 video poster `.webp` files). **Every photographic asset must ship as `.webp`.**
 
 ## Decision tree (per asset)
 
@@ -20,10 +20,10 @@ Fill `sites/<slug>/assets/` with working imagery. Prefer the best source per ass
 ## WebP hard rule
 
 - After download or generation, run from repo root:
-  - `npm run optimize:webp`
-  - `npm run optimize:html`
+  - `npm run optimize:webp -- --slug <slug>`
+  - `npm run optimize:html -- --slug <slug>`
 - Update HTML/CSS/JS so live photo `src`s are **`.webp` only** (SVG allowed for favicon/icons).
-- `meta.json` `"hero"` must be `assets/<file>.webp` (no leading `./`).
+- `meta.json` `"hero"` must be `assets/<slug>-<subject>.webp` (no leading `./`, never generic `hero.webp`).
 - **Do not hand off** while hero or section photos still use `.png`, `.jpg`, or `.jpeg` as the live source — convert to `.webp` first.
 
 ## Asset isolation (hard rule)

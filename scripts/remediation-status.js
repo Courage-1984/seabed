@@ -141,7 +141,7 @@ for (const site of findAllSiteDirs(ROOT)) {
     metaVideo: Boolean(meta.video),
     metaPlacement: Boolean(meta.videoPlacement),
     metaEffect: Boolean(meta.signatureEffect),
-    flagged: meta.contract === 'v2.1',
+    flagged: meta.contract === 'v2.1' || (typeof meta.created === 'string' && meta.created >= '2026-09-07'),
   };
 
   const motionOk = gates.io && gates.prm;
