@@ -3,11 +3,70 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Daily Builds — Discovery Hub</title>
+    <title>Daily Builds — Curated Static Web Architecture</title>
     <meta
       name="description"
-      content="A curated portfolio of fictional brand websites built daily — explore 1-to-5 page builds across 24 layout families and 20 design registers."
+      content="A curated portfolio of fictional brand websites built daily — explore 1-to-5 page builds across 24 layout families and 20 design systems."
     />
+    <meta name="author" content="Daily Builds" />
+    <meta name="theme-color" content="#0c0d0f" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="canonical" href="https://courage-1984.github.io/seabed/" />
+
+    <!-- Favicons, Touch Icons & Web App Manifest -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png" />
+    <link rel="shortcut icon" href="./favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+
+    <!-- Open Graph / Facebook / LinkedIn / Discord / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Daily Builds" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content="https://courage-1984.github.io/seabed/" />
+    <meta property="og:title" content="Daily Builds — Curated Static Web Architecture" />
+    <meta
+      property="og:description"
+      content="Fictional brands, real craft — explore curated 1-to-5 page websites spanning 24 layout families, 20 design systems, bespoke WebP imagery, and dual motion loops."
+    />
+    <meta property="og:image" content="https://courage-1984.github.io/seabed/og-hub.png" />
+    <meta property="og:image:secure_url" content="https://courage-1984.github.io/seabed/og-hub.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Daily Builds portfolio showcase featuring custom CI emblem, taxonomy counts, and previews of the latest fictional brand builds."
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://courage-1984.github.io/seabed/" />
+    <meta name="twitter:title" content="Daily Builds — Curated Static Web Architecture" />
+    <meta
+      name="twitter:description"
+      content="Fictional brands, real craft — explore curated 1-to-5 page websites spanning 24 layout families and 20 design systems."
+    />
+    <meta name="twitter:image" content="https://courage-1984.github.io/seabed/og-hub.png" />
+    <meta
+      name="twitter:image:alt"
+      content="Daily Builds portfolio showcase featuring custom CI emblem and previews of the latest builds."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Daily Builds — Curated Static Web Architecture",
+        "url": "https://courage-1984.github.io/seabed/",
+        "description": "A curated portfolio of fictional brand websites built daily across 24 layout families, 20 design systems, and 1-to-5 page architectures.",
+        "image": "https://courage-1984.github.io/seabed/og-hub.png",
+        "inLanguage": "en-GB"
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -15,7 +74,6 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./hub.css" />
-    <link rel="icon" type="image/svg+xml" href="./public/favicon.svg" />
   </head>
   <body>
     <div id="news-ticker-container" class="news-ticker-container" aria-hidden="true">
@@ -35,7 +93,17 @@
     <div class="hub-atmosphere" aria-hidden="true"></div>
 
     <header class="hub-header">
-      <p class="hub-kicker">Curated Portfolio</p>
+      <div class="hub-brand-ci">
+        <svg class="hub-ci-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
+          <rect x="2" y="2" width="60" height="60" rx="10" fill="#0C0D0F" stroke="#C4A574" stroke-width="2.5" />
+          <rect x="7" y="7" width="50" height="50" rx="6" fill="none" stroke="#C4A574" stroke-opacity="0.32" stroke-width="1" />
+          <path d="M16 17h12c7.2 0 12 4.6 12 11.5S35.2 40 28 40H16V17zm5.2 4.6v13.8h6.4c4.3 0 7-2.6 7-6.9s-2.7-6.9-7-6.9h-6.4z" fill="#F3F1EC" />
+          <rect x="16" y="44" width="32" height="3.2" fill="#C4A574" />
+          <rect x="43" y="17" width="5" height="23" fill="#C4A574" />
+          <circle cx="45.5" cy="12.5" r="2.2" fill="#F3F1EC" />
+        </svg>
+        <p class="hub-kicker">Curated Portfolio</p>
+      </div>
       <h1>Daily Builds</h1>
       <p class="hub-lede">Fictional brands, real craft — distinct layouts, palettes, and multi-page worlds.</p>
       <p class="hub-stats-summary" id="hub-stats-summary" aria-live="polite"></p>
@@ -57,6 +125,68 @@
           </svg>
           I'm Feeling Lucky
         </button>
+
+        <div class="hub-share-wrap">
+          <button
+            id="btn-share-hub"
+            class="btn-share-hub"
+            type="button"
+            aria-expanded="false"
+            aria-controls="hub-share-menu"
+          >
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            Share Hub
+          </button>
+          <div id="hub-share-menu" class="hub-share-menu" role="menu" aria-label="Share Daily Builds Hub" hidden>
+            <button type="button" class="hub-share-item" data-hub-share="copy" role="menuitem">Copy Link</button>
+            <a
+              class="hub-share-item"
+              role="menuitem"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://twitter.com/intent/tweet?text=Daily%20Builds%20%E2%80%94%20Curated%20Static%20Web%20Architecture&url=https%3A%2F%2Fcourage-1984.github.io%2Fseabed%2F"
+              >Share on X</a
+            >
+            <a
+              class="hub-share-item"
+              role="menuitem"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fcourage-1984.github.io%2Fseabed%2F"
+              >LinkedIn</a
+            >
+            <a
+              class="hub-share-item"
+              role="menuitem"
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://wa.me/?text=Daily%20Builds%20%E2%80%94%20Curated%20Static%20Web%20Architecture%20https%3A%2F%2Fcourage-1984.github.io%2Fseabed%2F"
+              >WhatsApp</a
+            >
+            <a
+              class="hub-share-item"
+              role="menuitem"
+              href="mailto:?subject=Daily%20Builds%20%E2%80%94%20Curated%20Static%20Web%20Architecture&body=Explore%20curated%20daily%20brand%20websites%3A%20https%3A%2F%2Fcourage-1984.github.io%2Fseabed%2F"
+              >Email</a
+            >
+          </div>
+        </div>
       </div>
     </header>
 

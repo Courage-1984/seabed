@@ -26,6 +26,12 @@ class DailyBuildHud extends HTMLElement {
     const fonts = Array.isArray(data.fonts) && data.fonts.length ? data.fonts.join(' + ') : 'Custom stack';
     const tags = Array.isArray(data.tags) ? data.tags : [];
     const pages = Array.isArray(data.pages) ? data.pages : [];
+    const shareUrl = data.canonicalUrl || window.location.href;
+    const shareTitle = `${data.title || data.slug} — Daily Builds (${buildLabel})`;
+    const shareText = data.blurb ? `${shareTitle}: ${data.blurb}` : shareTitle;
+    const encUrl = encodeURIComponent(shareUrl);
+    const encText = encodeURIComponent(shareText);
+    const encSubject = encodeURIComponent(shareTitle);
 
     root.innerHTML = `
       <style>
@@ -233,6 +239,42 @@ class DailyBuildHud extends HTMLElement {
           border: 1px solid rgba(196, 165, 116, 0.28);
           color: #dec396;
         }
+        .hud-share {
+          margin-top: 10px;
+          padding-top: 9px;
+          border-top: 1px solid rgba(232, 230, 225, 0.1);
+        }
+        .hud-share-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 5px;
+          margin-top: 5px;
+        }
+        .hud-share-btn {
+          appearance: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          min-height: 32px;
+          padding: 0 9px;
+          border-radius: 6px;
+          border: 1px solid rgba(232, 230, 225, 0.16);
+          background: rgba(255, 255, 255, 0.05);
+          color: #f3f1ec;
+          text-decoration: none;
+          font-family: inherit;
+          font-size: 11px;
+          font-weight: 600;
+          cursor: pointer;
+        }
+        .hud-share-btn:hover,
+        .hud-share-btn:focus-visible {
+          border-color: #c4a574;
+          background: rgba(196, 165, 116, 0.18);
+          color: #ffffff;
+          outline: 2px solid #c4a574;
+          outline-offset: 1px;
+        }
         .hud-nav {
           display: grid;
           grid-template-columns: 1fr auto 1fr;
@@ -340,6 +382,16 @@ class DailyBuildHud extends HTMLElement {
               ? `<div class="hud-tags">${tags.map((t) => `<span class="hud-tag">#${this.#esc(t)}</span>`).join('')}</div>`
               : ''
           }
+          <div class="hud-share" aria-label="Share this build">
+            <span class="hud-label">Share This Build</span>
+            <div class="hud-share-row">
+              <button type="button" class="hud-share-btn" id="hud-share-native">Copy Link</button>
+              <a class="hud-share-btn" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=${encText}&amp;url=${encUrl}">X</a>
+              <a class="hud-share-btn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encUrl}">LinkedIn</a>
+              <a class="hud-share-btn" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=${encText}%20${encUrl}">WhatsApp</a>
+              <a class="hud-share-btn" href="mailto:?subject=${encSubject}&amp;body=${encText}%0A%0A${encUrl}">Email</a>
+            </div>
+          </div>
           <div class="hud-nav">
             <a class="hud-nav-link" ${
               data.prevSlug ? `href="../${this.#esc(data.prevSlug)}/home"` : 'aria-disabled="true"'
@@ -363,6 +415,30 @@ class DailyBuildHud extends HTMLElement {
     const toggle = root.getElementById('hud-toggle');
     const panel = root.getElementById('hud-panel');
     const closeBtn = root.getElementById('hud-close');
+    const shareBtn = root.getElementById('hud-share-native');
+
+    if (shareBtn) {
+      if (navigator.share) shareBtn.textContent = 'Share';
+      shareBtn.addEventListener('click', async () => {
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: shareTitle, text: data.blurb || shareTitle, url: shareUrl });
+            return;
+          } catch {
+            // Fall back to clipboard copy
+          }
+        }
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+          shareBtn.textContent = 'Copied!';
+        } catch {
+          shareBtn.textContent = 'Link Ready';
+        }
+        window.setTimeout(() => {
+          shareBtn.textContent = navigator.share ? 'Share' : 'Copy Link';
+        }, 1500);
+      });
+    }
 
     const setOpen = (open, returnFocus = false) => {
       panel.hidden = !open;

@@ -66,10 +66,82 @@ function rewriteInternalHtmlLinks(html, siblingFiles) {
   );
 }
 
+const SITE_ORIGIN = (process.env.SITE_ORIGIN || 'https://courage-1984.github.io/seabed').replace(/\/+$/, '');
+
+function escAttr(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/** Ensure every site page ships complete, absolute-HTTPS OG, Twitter Card, Canonical, and JSON-LD metadata. */
+function injectSiteSocialMeta(html, { info, slug, routeName }) {
+  const canonicalUrl = `${SITE_ORIGIN}/${slug}/${routeName}`;
+  const ogImageUrl = `${SITE_ORIGIN}/og/${slug}.jpg`;
+  const titleMatch = html.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  const descMatch = html.match(/<meta[^>]+name=["']description["'][^>]+content=["']([^"']+)["']/i);
+  const pageTitle = (titleMatch?.[1] || `${info?.title || slug} | Daily Builds`).replace(/\s+/g, ' ').trim();
+  const pageDesc = (descMatch?.[1] || info?.blurb || `${info?.title || slug} — a curated Daily Builds site.`).trim();
+  const imageAlt = `${info?.title || slug} — ${info?.layoutFamily || 'curated'} web build (${info?.styleFamily || 'Daily Builds'})`;
+
+  // Strip any partial/relative og:*, twitter:*, or canonical tags so we emit one clean canonical block
+  let out = html
+    .replace(/<link[^>]+rel=["']canonical["'][^>]*>\s*/gi, '')
+    .replace(/<meta[^>]+property=["']og:[^"']+["'][^>]*>\s*/gi, '')
+    .replace(/<meta[^>]+name=["']twitter:[^"']+["'][^>]*>\s*/gi, '');
+
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name: pageTitle,
+    url: canonicalUrl,
+    description: pageDesc,
+    image: ogImageUrl,
+    inLanguage: 'en-GB',
+    isPartOf: {
+      '@type': 'CollectionPage',
+      name: 'Daily Builds',
+      url: `${SITE_ORIGIN}/`,
+    },
+  }).replace(/</g, '\\u003c');
+
+  const socialHead = [
+    `<link rel="canonical" href="${escAttr(canonicalUrl)}" />`,
+    `<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png" />`,
+    `<meta property="og:type" content="website" />`,
+    `<meta property="og:site_name" content="Daily Builds" />`,
+    `<meta property="og:locale" content="en_GB" />`,
+    `<meta property="og:url" content="${escAttr(canonicalUrl)}" />`,
+    `<meta property="og:title" content="${escAttr(pageTitle)}" />`,
+    `<meta property="og:description" content="${escAttr(pageDesc)}" />`,
+    `<meta property="og:image" content="${escAttr(ogImageUrl)}" />`,
+    `<meta property="og:image:secure_url" content="${escAttr(ogImageUrl)}" />`,
+    `<meta property="og:image:type" content="image/jpeg" />`,
+    `<meta property="og:image:width" content="1200" />`,
+    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:alt" content="${escAttr(imageAlt)}" />`,
+    `<meta name="twitter:card" content="summary_large_image" />`,
+    `<meta name="twitter:url" content="${escAttr(canonicalUrl)}" />`,
+    `<meta name="twitter:title" content="${escAttr(pageTitle)}" />`,
+    `<meta name="twitter:description" content="${escAttr(pageDesc)}" />`,
+    `<meta name="twitter:image" content="${escAttr(ogImageUrl)}" />`,
+    `<meta name="twitter:image:alt" content="${escAttr(imageAlt)}" />`,
+    `<script type="application/ld+json">${jsonLd}</script>`,
+  ].join('\n  ');
+
+  if (/<\/head>/i.test(out)) {
+    out = out.replace(/<\/head>/i, `  ${socialHead}\n</head>`);
+  }
+  return out;
+}
+
 /**
  * Vite plugin providing:
  *  1. Clean site URLs: /<slug>/home and /<slug>/<subpage> (dev, preview, and dist/ for GitHub Pages)
- *  2. Automatic injection of the Shadow-DOM <daily-build-hud> mini-UI on every site page
+ *  2. Automatic complete absolute-HTTPS OG, Twitter Card, Canonical & JSON-LD metadata on every site page
+ *  3. Automatic injection of the Shadow-DOM <daily-build-hud> mini-UI with built-in social sharing
  */
 function dailyBuildsCleanUrlsAndHud() {
   let hudBySlug = new Map();
@@ -95,10 +167,16 @@ function dailyBuildsCleanUrlsAndHud() {
           pathname.startsWith('/sites/') ||
           pathname.startsWith('/scripts/') ||
           pathname.startsWith('/public/') ||
+          pathname.startsWith('/og/') ||
           pathname === '/hub.js' ||
           pathname === '/hub.css' ||
           pathname === '/sites.json' ||
-          pathname === '/site-hud.js'
+          pathname === '/site-hud.js' ||
+          pathname === '/og-hub.png' ||
+          pathname === '/site.webmanifest' ||
+          pathname.startsWith('/favicon') ||
+          pathname.startsWith('/apple-touch-icon') ||
+          pathname.startsWith('/icon-')
         ) {
           return next();
         }
@@ -173,6 +251,7 @@ function dailyBuildsCleanUrlsAndHud() {
         const [, , slug, htmlFile] = match;
         const site = resolveSlugPath(__dirname, slug);
         const pages = site ? listSitePages(site.absolutePath) : [{ file: 'index.html', routeName: 'home' }];
+        const routeName = pageRouteName(htmlFile);
         let out = rewriteInternalHtmlLinks(
           html,
           pages.map((p) => p.file)
@@ -180,15 +259,20 @@ function dailyBuildsCleanUrlsAndHud() {
 
         if (!hudBySlug.size) hudBySlug = loadHudRegistry();
         const info = hudBySlug.get(slug);
+
+        out = injectSiteSocialMeta(out, { info, slug, routeName });
+
         if (!info || out.includes('id="daily-build-hud-data"')) return out;
 
         const payload = {
           slug: info.slug,
           title: info.title,
+          blurb: info.blurb,
+          canonicalUrl: `${SITE_ORIGIN}/${info.slug}/${routeName}`,
           created: info.created,
           buildNumber: info.buildNumber,
           pageCount: info.pageCount || pages.length || 1,
-          currentPage: pageRouteName(htmlFile),
+          currentPage: routeName,
           pages: pages.map((p) => ({ name: p.routeName })),
           layoutFamily: info.layoutFamily,
           styleFamily: info.styleFamily,

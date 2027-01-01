@@ -449,7 +449,7 @@ Instruct the builder agent **verbatim** (filling `<slug>`, `<YYYY-MM>`, `<pageCo
 Follow AGENTS.md for the v14 two-turn build pipeline and QA gates.
 
 - Source folder: sites/<YYYY-MM>/<slug>/ as a flat static site (no nested package.json, no src/ or public/). Vite automatically publishes clean routes at /<slug>/home (from index.html) and /<slug>/<subpage> (from <subpage>.html) and injects the <daily-build-hud> stats pill — do NOT hand-code a duplicate build-stats badge.
-- Files: index.html, style.css, main.js (must import './style.css'), plus exact extra .html pages required by the §3 page architecture (<pageCount> HTML files total). Link sibling pages using clean relative routes (./home, ./<subpage>) or ./<subpage>.html (Vite rewrites sibling .html links automatically).
+- Files: index.html, style.css, main.js (must import './style.css'), plus exact extra .html pages required by the §3 page architecture (<pageCount> HTML files total). Link sibling pages using clean relative routes (./home, ./<subpage>) or ./<subpage>.html (Vite rewrites sibling .html links automatically). Every HTML page MUST include full Open Graph (og:type, og:title, og:description, og:image, og:image:alt) and Twitter Card (twitter:card="summary_large_image", twitter:title, twitter:description, twitter:image) metadata (Vite automatically upgrades them to absolute HTTPS URLs, 1200x630 social cards, JSON-LD, and <daily-build-hud> share controls on build).
 - Create meta.json with:
   - title, blurb, hero as assets/<slug>-<subject>.webp (NO leading ./, NO generic hero.webp)
   - "architecture": "<architecture>"

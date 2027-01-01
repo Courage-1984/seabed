@@ -15,6 +15,9 @@ videos_new/
 # Local daily brief & Turn 1 video-prompt handoff files
 briefs/
 
+# Auto-generated per-site 1200x630 OG cards (rebuilt cleanly during prebuild/deploy)
+public/og/
+
 # Stray ffmpeg two-pass logs (optimize-video.js writes these to the OS temp dir)
 ffmpeg2pass*.log
 

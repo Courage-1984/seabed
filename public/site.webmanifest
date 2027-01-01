@@ -1,0 +1,29 @@
+{
+  "name": "Daily Builds — Curated Static Web Architecture",
+  "short_name": "Daily Builds",
+  "description": "A curated portfolio of fictional brand websites built daily across 24 layout families, 20 design systems, and 1-to-5 page architectures.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0d0f",
+  "theme_color": "#0c0d0f",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

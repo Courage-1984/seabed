@@ -284,11 +284,28 @@ function checkSite(site) {
     for (const found of structural.hard) noteVersioned(found);
     for (const note of structural.soft) warnings.push(note);
 
-    // v14 UI branding check: header or nav must inline an <svg> or link favicon.svg
+    // v14 UI branding & full OG/Twitter social metadata checks
     if (isV14) {
       const headerNavBlocks = [...html.matchAll(/<(header|nav)\b[\s\S]*?<\/\1>/gi)].map((m) => m[0]).join('\n');
       if (headerNavBlocks && !/<svg\b|favicon\.svg/i.test(headerNavBlocks)) {
         issues.push(`${rel}: <header>/<nav> must inline or link favicon.svg as the primary brand mark`);
+      }
+
+      const requiredSocialMeta = [
+        ['meta description', /<meta[^>]+name=["']description["'][^>]+content=["'][^"']+["']/i],
+        ['og:title', /<meta[^>]+property=["']og:title["'][^>]+content=["'][^"']+["']/i],
+        ['og:description', /<meta[^>]+property=["']og:description["'][^>]+content=["'][^"']+["']/i],
+        ['og:image', /<meta[^>]+property=["']og:image["'][^>]+content=["'][^"']+["']/i],
+        ['og:type', /<meta[^>]+property=["']og:type["'][^>]+content=["'][^"']+["']/i],
+        ['twitter:card', /<meta[^>]+name=["']twitter:card["'][^>]+content=["']summary_large_image["']/i],
+        ['twitter:title', /<meta[^>]+name=["']twitter:title["'][^>]+content=["'][^"']+["']/i],
+        ['twitter:description', /<meta[^>]+name=["']twitter:description["'][^>]+content=["'][^"']+["']/i],
+        ['twitter:image', /<meta[^>]+name=["']twitter:image["'][^>]+content=["'][^"']+["']/i],
+      ];
+      for (const [label, re] of requiredSocialMeta) {
+        if (!re.test(html)) {
+          issues.push(`${rel}: missing required v14 social tag (${label})`);
+        }
       }
     }
 

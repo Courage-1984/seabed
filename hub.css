@@ -87,12 +87,28 @@ body {
   margin: 0 auto;
 }
 
+.hub-brand-ci {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.hub-ci-mark {
+  display: block;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+}
+
 .hub-kicker {
   font-size: 0.75rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.35rem;
   font-weight: 500;
 }
 
@@ -113,7 +129,10 @@ body {
 .hub-header-actions {
   margin-top: 1.5rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  align-items: center;
+  gap: 0.65rem;
 }
 
 .btn-lucky {
@@ -121,6 +140,7 @@ body {
   align-items: center;
   gap: 0.5rem;
   appearance: none;
+  min-height: 44px;
   background: var(--accent);
   color: #14110c;
   border: none;
@@ -146,6 +166,83 @@ body {
 
 .btn-lucky:active {
   transform: translateY(0);
+}
+
+.hub-share-wrap {
+  position: relative;
+}
+
+.btn-share-hub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  appearance: none;
+  min-height: 44px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+  border: 1px solid rgba(232, 230, 225, 0.2);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 0.6rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.btn-share-hub:hover,
+.btn-share-hub:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+  background: rgba(196, 165, 116, 0.1);
+}
+
+.hub-share-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  min-width: 170px;
+  padding: 0.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(232, 230, 225, 0.16);
+  background: rgba(14, 15, 19, 0.96);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.hub-share-menu[hidden] {
+  display: none;
+}
+
+.hub-share-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.75rem;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hub-share-item:hover,
+.hub-share-item:focus-visible {
+  background: rgba(196, 165, 116, 0.16);
+  color: #ffffff;
 }
 
 /* —— Discovery strip —— */

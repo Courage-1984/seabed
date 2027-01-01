@@ -938,3 +938,60 @@ if (btnLucky && sorted.length > 0) {
     }
   });
 }
+
+const btnShareHub = document.getElementById('btn-share-hub');
+const hubShareMenu = document.getElementById('hub-share-menu');
+if (btnShareHub && hubShareMenu) {
+  const hubCanonical =
+    document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.href;
+  const setShareOpen = (open) => {
+    hubShareMenu.hidden = !open;
+    btnShareHub.setAttribute('aria-expanded', String(open));
+  };
+
+  btnShareHub.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({
+          title: 'Daily Builds — Curated Static Web Architecture',
+          text: 'Explore curated daily fictional brand websites across 24 layout families and 20 design systems.',
+          url: hubCanonical,
+        });
+        return;
+      } catch {
+        // Fall through to popover menu if user cancels or share fails
+      }
+    }
+    setShareOpen(hubShareMenu.hidden);
+  });
+
+  const copyBtn = hubShareMenu.querySelector('[data-hub-share="copy"]');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(hubCanonical);
+        copyBtn.textContent = 'Link Copied!';
+      } catch {
+        copyBtn.textContent = hubCanonical;
+      }
+      window.setTimeout(() => {
+        copyBtn.textContent = 'Copy Link';
+        setShareOpen(false);
+      }, 1400);
+    });
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!hubShareMenu.hidden && !hubShareMenu.contains(e.target) && e.target !== btnShareHub) {
+      setShareOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !hubShareMenu.hidden) {
+      setShareOpen(false);
+      btnShareHub.focus();
+    }
+  });
+}

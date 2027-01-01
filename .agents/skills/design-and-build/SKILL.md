@@ -48,7 +48,7 @@ Before `acquire-images`:
 ## Requirements
 
 1. **Semantic HTML** — landmarks, heading hierarchy, button/link semantics.
-2. **Meta** — title, description, OG tags, `lang`, viewport.
+2. **Meta & Full Social Sharing (OG + Twitter Cards)** — Every HTML page must declare `<title>`, `meta[name="description"]`, `meta[name="theme-color"]`, full Open Graph (`og:type`, `og:site_name`, `og:title`, `og:description`, `og:image`, `og:image:alt`), and Twitter/X Card (`twitter:card="summary_large_image"`, `twitter:title`, `twitter:description`, `twitter:image`, `twitter:image:alt`) tags (`check:contract` enforces these on v14 sites). At build time, Vite automatically upgrades them to absolute HTTPS URLs (`canonical`, `og:url`, `1200×630` `og/<slug>.jpg` social card, `WebPage` JSON-LD) and injects `<daily-build-hud>` with built-in Web Share / Copy Link / X / LinkedIn / WhatsApp / Email sharing.
 3. **Brand-first hero** — per @.agents/rules/02-frontend-design.md (hero budget, first viewport).
 4. **CSS** — `:root` colour variables from §5, including `--color-bg`, `--color-text`, `--color-primary`, `--color-accent` by exactly those names; fluid type/spacing; breakpoints for 360–1440; **no horizontal overflow**.
 5. **Fonts** — §6 pairing only (it is the style family's rolled pairing); banned display faces per @.agents/rules/02-frontend-design.md.

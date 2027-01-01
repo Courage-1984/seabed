@@ -72,10 +72,18 @@ Minimal valid document with proper SEO and semantic landmarks:
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><Brand Name> | <Tagline></title>
   <meta name="description" content="<One-line blurb from brief>">
-  <meta property="og:title" content="<Brand Name>">
+  <meta name="theme-color" content="<--color-bg hex>">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Daily Builds">
+  <meta property="og:title" content="<Brand Name> | <Tagline>">
   <meta property="og:description" content="<One-line blurb from brief>">
   <meta property="og:image" content="./assets/<slug>-<hero-subject>.webp">
-  <meta property="og:type" content="website">
+  <meta property="og:image:alt" content="<Descriptive hero alt text>">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<Brand Name> | <Tagline>">
+  <meta name="twitter:description" content="<One-line blurb from brief>">
+  <meta name="twitter:image" content="./assets/<slug>-<hero-subject>.webp">
+  <meta name="twitter:image:alt" content="<Descriptive hero alt text>">
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./main.js" defer></script>
