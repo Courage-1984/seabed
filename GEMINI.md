@@ -13,8 +13,8 @@ A curated **Daily Builds** portfolio: one static Vite 8 multi-page app hosting h
 1. **Mode A — Google Gemini Scheduled Action (1-Click Paste, Zero Manual Splicing):**
    - Run `npm run prompt:build` (also runs automatically during `npm run build`).
    - It regenerates `.agents/prompts/_sites-index.md` (fixing same-day off-by-one scheduling and bounding archive size to `O(1)` tokens), auto-compiles all 24 Layout Family, 20 Style Family, 6 Page Architecture, and 12 Video Slot tables directly from `scripts/lib/*.js`, and outputs **`_current_site_brief_generation_prompt.md`** — a single, complete, self-contained v14 prompt ready to copy (`Ctrl+A` → `Ctrl+C`) and paste straight into Google Gemini Scheduled Actions (~weekly).
-2. **Mode B — Repo-Native GitHub Action (`.github/workflows/daily-brief.yml` / `npm run brief:generate`):**
-   - Whenever `GEMINI_API_KEY` is added to GitHub Actions Secrets (or `.env` locally), `daily-brief.yml` rolls today's exact v14 row directly against live `main` (`zero` weekly pasting, `zero` skipped-day schedule drift) and generates `briefs/<YYYY-MM-DD>-<slug>.md`. (If `GEMINI_API_KEY` is not set, the workflow skips cleanly with `exit 0`.)
+2. **Mode B — Local Antigravity App Morning Automation (`npm run brief:generate`):**
+   - With `GEMINI_API_KEY` in `.env`, the local Antigravity App **Daily Site Builder (Turn 1)** automation runs `npm run brief:generate` directly against live repo history (`zero` weekly pasting, `zero` skipped-day schedule drift), writes `briefs/<YYYY-MM-DD>-<slug>.md`, builds the entire Turn 1 site + WebP imagery, and saves the two Google Flow prompts to `briefs/<YYYY-MM-DD>-turn1-ready.md`.
 
 ## Stack & v14 Standards
 

@@ -2,7 +2,7 @@
 
 # Remediation campaign status
 
-Generated 2026-12-31T13:42:00.688Z from 55 sites.
+Generated 2027-01-01T11:34:55.497Z from 56 sites.
 
 Bringing every site up to the strict contract (video + motion budget + asset isolation),
 walking newest → oldest. A site is `DONE` once it carries `"contract": "v2.1"` in `meta.json`
@@ -10,12 +10,13 @@ and passes every gate. See `AGENTS.md` §11–§15 for what each gate means.
 
 ## Summary
 
-- **DONE**: 55
+- **DONE**: 56
 
 ## Sites (newest first)
 
 | created | slug | status | placement | signature effect | outstanding |
 |---------|------|--------|-----------|------------------|-------------|
+| 2027-01-01 | pleachbind | DONE | modal feature | animated SVG line-draw | — |
 | 2026-12-31 | the-plinth-yard | DONE | hero background | CSS 3D card tilt | — |
 | 2026-12-30 | moray-tide-welders | DONE | sticky rail loop | magnetic proximity cursor element | — |
 | 2026-12-29 | kajang | DONE | inline process demo | drifting grain overlay | — |

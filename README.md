@@ -5,8 +5,8 @@ Curated **Daily Builds** portfolio: a static Vite 8 multi-page app hosting high-
 ## How it works
 
 1. **Daily Brief Generation (v14):**
-   - **Google Gemini Scheduled Action:** Copy the auto-compiled single file [`_current_site_brief_generation_prompt.md`](_current_site_brief_generation_prompt.md) (rebuilt via `npm run prompt:build` ~weekly) straight into Gemini Scheduled Actions — all taxonomy tables and the 14-day rotation schedule are embedded automatically.
-   - **Optional Repo-Native GitHub Action:** Add `GEMINI_API_KEY` to GitHub Secrets (or `.env`) to generate daily briefs directly from live `main` via [`.github/workflows/daily-brief.yml`](.github/workflows/daily-brief.yml) (`npm run brief:generate`).
+   - **Local Antigravity App Automation (Recommended):** With `GEMINI_API_KEY` in `.env`, the local **Daily Site Builder (Turn 1)** automation runs `npm run brief:generate` every morning, builds the full multi-page site + bespoke WebP photos, runs Turn 1 QA, and writes both Google Flow prompts to `briefs/<YYYY-MM-DD>-turn1-ready.md`.
+   - **Manual / Gemini Web Fallback:** Copy the auto-compiled single file [`_current_site_brief_generation_prompt.md`](_current_site_brief_generation_prompt.md) (rebuilt via `npm run prompt:build`) if generating a brief manually.
 2. **Paste Brief in Antigravity or Cursor:** Auto-detects `# Website Build Brief — …` and runs Turn 1: `parse-brief` → `research-and-plan` → `scaffold-site` (+ early `check:variety`) → `design-and-build` (1–5 pages, layout structural signature, style family, motion system, 2 poster-first video slots) → `acquire-images` (8–12 bespoke WebPs + `favicon.svg`) → `--pre-video` contract & fast QA.
 3. **Dual Video Generation (Veo API or Google Flow):**
    - If `GEMINI_API_KEY` is in `.env`, `npm run generate:videos -- --slug <slug> --prompt1 "..." --prompt2 "..."` generates both clips via Google's Veo API and encodes them automatically.

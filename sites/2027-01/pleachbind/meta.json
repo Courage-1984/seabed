@@ -1,0 +1,26 @@
+{
+  "title": "PleachBind",
+  "blurb": "Heritage orchard espalier frameworks, pre-industrial pleaching, and 17th-century Wessex cleft-grafting for historic estates.",
+  "hero": "assets/pleachbind-hero.webp",
+  "architecture": "five-page flagship portal",
+  "pageCount": 5,
+  "wordFloor": 3000,
+  "layoutFamily": "accordion / expandable slab stack",
+  "styleFamily": "cyanotype blueprint",
+  "tone": "intimate artisan",
+  "sector": "agriculture / land & food production",
+  "video": "assets/pleachbind-modal-feature.webm",
+  "videoPlacement": "modal feature",
+  "secondaryVideo": "assets/pleachbind-section-transition-band.webm",
+  "secondaryVideoPlacement": "section transition band",
+  "signatureEffect": "animated SVG line-draw",
+  "tags": [
+    "horticulture",
+    "conservation-repair",
+    "land-management"
+  ],
+  "created": "2027-01-01",
+  "standard": "v2",
+  "promptVersion": "v14",
+  "qa": "v2-pass"
+}
