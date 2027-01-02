@@ -1,0 +1,26 @@
+{
+  "title": "Scapa Flow Cold-Stitch Castings",
+  "blurb": "Zero-heat structural recovery and cold-stitching for fractured monolithic cast iron components.",
+  "hero": "assets/scapa-flow-cold-stitch-hero.webp",
+  "architecture": "quad suite",
+  "pageCount": 4,
+  "wordFloor": 2500,
+  "layoutFamily": "annotated blueprint / hotspot canvas",
+  "styleFamily": "swiss international",
+  "tone": "sharp industrial",
+  "sector": "repair / restoration & salvage",
+  "video": "assets/scapa-flow-cold-stitch-hero-inset-frame.webm",
+  "videoPlacement": "hero inset frame",
+  "secondaryVideo": "assets/scapa-flow-cold-stitch-hover-reveal.webm",
+  "secondaryVideoPlacement": "hover reveal",
+  "signatureEffect": "numeric counter roll-up",
+  "tags": [
+    "repair",
+    "engineering",
+    "salvage"
+  ],
+  "created": "2027-01-02",
+  "standard": "v2",
+  "promptVersion": "v14",
+  "qa": "v2-pass"
+}

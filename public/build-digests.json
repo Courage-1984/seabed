@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T12:12:42.344Z",
+  "generatedAt": "2027-01-02T13:47:18.455Z",
   "digests": {
     "sites/2025-01/stake-and-bind": "ad7bd53886baf4e49584c991a10d7cbb09e3469d74b91a311e3418c00c63e2ac",
     "sites/2026-05/apex-altitude-lab": "7573c92a7cb594c311cf460fd8770404ae316bae687f36b1b9bf1fad42d9e910",
@@ -56,6 +56,7 @@
     "sites/2026-12/sanastrigil": "ebaca9128df2a83bd64452b46540759576969c7cd42107a9ddd8401e77befc37",
     "sites/2026-12/the-plinth-yard": "b6c55c89895bf8738ee707bd9cab4dc77e728a80be48d56afe55a065ad05e7a1",
     "sites/2026-12/the-quiet-ledger": "a00d5e1ca64da279dbf019e4b039d97838d59a512a91b040ac9b1795f6bbe0cb",
-    "sites/2027-01/pleachbind": "001f870f881be65af1f870ad1cd8fc18dd9ca60c8180ba1483146bbaa0651b9c"
+    "sites/2027-01/pleachbind": "001f870f881be65af1f870ad1cd8fc18dd9ca60c8180ba1483146bbaa0651b9c",
+    "sites/2027-01/scapa-flow-cold-stitch": "0be9dae9a92a4aa4421e8d5998ecb307b18cae8e48d9658477013fdcafa0c9a1"
   }
 }

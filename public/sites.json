@@ -2276,5 +2276,57 @@
       "Sometype Mono"
     ],
     "palette": "dark-blue|pale|red"
+  },
+  {
+    "title": "Scapa Flow Cold-Stitch Castings",
+    "blurb": "Zero-heat structural recovery and cold-stitching for fractured monolithic cast iron components.",
+    "hero": "assets/scapa-flow-cold-stitch-hero.webp",
+    "architecture": "quad suite",
+    "pageCount": 4,
+    "wordFloor": 2500,
+    "layoutFamily": "annotated blueprint / hotspot canvas",
+    "styleFamily": "swiss international",
+    "tone": "sharp industrial",
+    "sector": "repair / restoration & salvage",
+    "video": "assets/scapa-flow-cold-stitch-hero-inset-frame.webm",
+    "videoPlacement": "hero inset frame",
+    "secondaryVideo": "assets/scapa-flow-cold-stitch-hover-reveal.webm",
+    "secondaryVideoPlacement": "hover reveal",
+    "signatureEffect": "numeric counter roll-up",
+    "tags": [
+      "repair",
+      "engineering",
+      "salvage"
+    ],
+    "created": "2027-01-02",
+    "standard": "v2",
+    "promptVersion": "v14",
+    "qa": "v2-pass",
+    "slug": "scapa-flow-cold-stitch",
+    "siteFolder": "./sites/2027-01/scapa-flow-cold-stitch",
+    "href": "./scapa-flow-cold-stitch/home",
+    "pages": [
+      {
+        "name": "home",
+        "href": "./scapa-flow-cold-stitch/home"
+      },
+      {
+        "name": "dispatch",
+        "href": "./scapa-flow-cold-stitch/dispatch"
+      },
+      {
+        "name": "ledger",
+        "href": "./scapa-flow-cold-stitch/ledger"
+      },
+      {
+        "name": "methodology",
+        "href": "./scapa-flow-cold-stitch/methodology"
+      }
+    ],
+    "fonts": [
+      "Geist Mono",
+      "Schibsted Grotesk"
+    ],
+    "palette": "light|ink|red"
   }
 ]
